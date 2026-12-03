@@ -1,0 +1,65 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Introducción y justificación}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contexto de la organización}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problema y motivación}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objetivos}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Alcance y limitaciones}{3}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Desarrollo técnico}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Análisis de riesgos y superficie de ataque}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Inventario de activos}{5}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Superficie de ataque}{7}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Matriz de riesgos}{8}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Incidentes más probables}{11}{subsection.2.1.4}%
+\contentsline {section}{\numberline {2.2}Arquitectura de monitorización}{13}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Visión general}{13}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Segmentación de la red}{13}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Componentes tecnológicos}{15}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}SIEM: Wazuh}{16}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Telemetría de endpoints: Sysmon}{17}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Detección de intrusiones: Suricata}{17}{subsection.2.2.6}%
+\contentsline {subsection}{\numberline {2.2.7}Inteligencia de amenazas}{17}{subsection.2.2.7}%
+\contentsline {section}{\numberline {2.3}Implantación en laboratorio}{18}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Metodología}{18}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Máquinas virtuales y direccionamiento}{19}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Proxmox VE y red virtual}{21}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}OPNsense y Suricata}{21}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Wazuh en Docker}{22}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}Agentes y fuentes de eventos}{22}{subsection.2.3.6}%
+\contentsline {subsection}{\numberline {2.3.7}VirusTotal, FIM y respuesta activa}{22}{subsection.2.3.7}%
+\contentsline {subsection}{\numberline {2.3.8}Reglas de detección propias}{22}{subsection.2.3.8}%
+\contentsline {section}{\numberline {2.4}Triaje de alertas asistido por IA}{22}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Funcionamiento}{22}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Decisiones de diseño y salvaguardas}{22}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Selección del modelo}{22}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Validación con escenarios de ataque}{22}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Escenarios}{22}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Resultados}{22}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Playbooks de respuesta a incidentes}{23}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Organización de la respuesta}{23}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Playbook 1: ransomware}{23}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Playbook 2: phishing y fraude por correo}{23}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}Playbook 3: acceso no autorizado}{23}{subsection.2.6.4}%
+\contentsline {subsection}{\numberline {2.6.5}Simulacro}{24}{subsection.2.6.5}%
+\contentsline {section}{\numberline {2.7}Plan de concienciación}{24}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Procedimiento de notificación a autoridades}{24}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Estimación del coste de implantación}{25}{section.2.9}%
+\contentsline {chapter}{\numberline {3}Marco normativo aplicable}{26}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Protección de datos: RGPD y LOPDGDD}{26}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Directiva NIS2}{27}{section.3.2}%
+\contentsline {section}{\numberline {3.3}ISO/IEC 27001:2022}{28}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Reglamento de Inteligencia Artificial}{28}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Resumen}{29}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Conclusiones}{30}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Resultados obtenidos}{30}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Limitaciones}{30}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Líneas de mejora}{30}{section.4.3}%
+\contentsline {chapter}{Declaración de uso de IA generativa}{31}{chapter*.24}%
+\contentsline {chapter}{\numberline {5}Referencias bibliográficas}{32}{chapter.5}%
+\contentsline {chapter}{\numberline {A}Capturas y evidencias del laboratorio}{34}{appendix.Alph1}%
+\contentsline {chapter}{\numberline {B}Ficheros de configuración}{35}{appendix.Alph2}%
+\contentsline {chapter}{\numberline {C}Informes de los incidentes simulados}{36}{appendix.Alph3}%
+\contentsline {chapter}{\numberline {D}Playbooks en formato visual}{37}{appendix.Alph4}%
+\contentsline {chapter}{\numberline {E}Materiales de concienciación}{38}{appendix.Alph5}%
+\contentsline {chapter}{\numberline {F}Plantillas de notificación}{39}{appendix.Alph6}%
+\contentsline {chapter}{\numberline {G}Relación con los resultados de aprendizaje}{40}{appendix.Alph7}%
+\contentsfinish 

@@ -179,6 +179,23 @@
 % Celda de cabecera: texto monoespaciado en mayúsculas sobre fondo negro
 \newcommand{\cab}[1]{\textcolor{cabtexto}{\ttfamily\footnotesize\bfseries\textls[80]{\MakeUppercase{#1}}}}
 
+% Niveles de riesgo (matriz de riesgos): escala del color de acento y rojo para el nivel crítico
+\definecolor{rojo}{HTML}{E5484D}
+\colorlet{riesgobajo}{acento!12!fondo}
+\colorlet{riesgomedio}{acento!35!fondo}
+\colorlet{riesgoalto}{acento}
+\colorlet{riesgocritico}{rojo}
+% Etiqueta de nivel: \rcritico, \ralto, \rmedio, \rbajo
+\newcommand{\nivel}[3]{{\setlength{\fboxsep}{2.2pt}\colorbox{#1}{\textcolor{#2}{\ttfamily\scriptsize\bfseries\textls[60]{#3}}}}}
+\newcommand{\rcritico}{\nivel{riesgocritico}{white}{CRÍTICO}}
+\newcommand{\ralto}{\nivel{riesgoalto}{white}{ALTO}}
+\newcommand{\rmedio}{\nivel{riesgomedio}{tinta}{MEDIO}}
+\newcommand{\rbajo}{\nivel{riesgobajo}{tinta}{BAJO}}
+% Criticidad de los activos (femenino): \ccritica, \calta, \cmedia
+\newcommand{\ccritica}{\nivel{riesgocritico}{white}{CRÍTICA}}
+\newcommand{\calta}{\nivel{riesgoalto}{white}{ALTA}}
+\newcommand{\cmedia}{\nivel{riesgomedio}{tinta}{MEDIA}}
+
 % ---------------- Diagrama ----------------
 \usepackage{tikz}
 \usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc,babel}
@@ -463,18 +480,294 @@ Todas las pruebas ofensivas se realizan exclusivamente en el laboratorio, aislad
 Este capítulo recoge la propuesta técnica para Oleosierra. Parte del análisis de riesgos, define la arquitectura de monitorización, describe su implantación y validación en el laboratorio y la completa con los procedimientos organizativos (playbooks, concienciación y notificación) y con la estimación de costes.
 
 \section{Análisis de riesgos y superficie de ataque}
+\label{sec:riesgos}
+
+Antes de elegir herramientas hay que saber qué se protege, frente a qué amenazas y con qué prioridad. Esta sección analiza los riesgos de Oleosierra con una versión simplificada de MAGERIT~v3, la metodología de análisis y gestión de riesgos promovida por la Administración española (Ministerio de Hacienda y Administraciones Públicas, 2012). Se siguen cuatro pasos: identificar los activos y su valor, describir por dónde podría entrar un atacante, estimar el riesgo de cada amenaza como el producto de su probabilidad por su impacto y, por último, seleccionar los incidentes más probables, que son los que guían el diseño del SOC, las pruebas de validación y los playbooks. Este análisis sirve también como punto de partida para la evaluación de riesgos que exigen la Directiva NIS2 y la norma ISO/IEC 27001 (capítulo~\ref{cap:normativa}).
+
 \subsection{Inventario de activos}
-\guia{Enumera los activos de la empresa (controlador de dominio, carpeta de liquidaciones, copias de seguridad, puestos de trabajo, correo, sistema de la almazara) y su criticidad.}
+
+El inventario se centra en los activos que sostienen los dos procesos esenciales de la cooperativa: la recepción y molturación de la aceituna durante la campaña y la gestión económica (liquidaciones a los socios, pagos a proveedores y nóminas). Cada activo se valora en las tres dimensiones de la seguridad, confidencialidad (C), integridad (I) y disponibilidad (D), con una escala de 1 (daño despreciable) a 5 (daño muy grave). Su criticidad es la que corresponde a la dimensión con el valor más alto: 5, crítica; 4, alta; 3, media. La Tabla~\ref{tab:activos} recoge el resultado.
+
+\begin{table}[H]
+  \centering
+  \caption{Inventario y valoración de los activos de Oleosierra}
+  \label{tab:activos}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.4} P{1.75} P{2.2} P{0.4} P{0.4} P{0.4} P{1.45}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{ID} & \cab{Activo} & \cab{Qué soporta} & \cab{C} & \cab{I} & \cab{D} & \cab{Criticidad} \\
+    \rowcolor{filaalterna}
+    \textbf{A1} & Controlador de dominio y servidor de ficheros & Cuentas de usuario, carpetas compartidas y alojamiento de A2 y A3 & 4 & 5 & 5 & \ccritica \\
+    \textbf{A2} & Programa de gestión de entradas de aceituna & Pesaje en báscula, calidad y kilos entregados por cada socio & 3 & 5 & 5 & \ccritica \\
+    \rowcolor{filaalterna}
+    \textbf{A3} & Carpetas de liquidaciones y nóminas & Datos identificativos y bancarios de socios y plantilla & 5 & 5 & 3 & \ccritica \\
+    \textbf{A4} & NAS de copias de seguridad & Única vía de recuperación de A1, A2 y A3 & 5 & 5 & 4 & \ccritica \\
+    \rowcolor{filaalterna}
+    \textbf{A5} & Sistema de control de la almazara & Molturación y extracción del aceite durante la campaña & 2 & 5 & 5 & \ccritica \\
+    \textbf{A6} & Puestos de trabajo Windows (unos 25) & Administración, contabilidad, laboratorio y báscula & 3 & 3 & 4 & \calta \\
+    \rowcolor{filaalterna}
+    \textbf{A7} & Correo electrónico en la nube & Comunicación con socios, proveedores y clientes; recuperación de contraseñas & 4 & 4 & 3 & \calta \\
+    \textbf{A8} & Banca electrónica y proceso de pagos & Pagos a proveedores y liquidaciones a los socios & 4 & 5 & 3 & \ccritica \\
+    \rowcolor{filaalterna}
+    \textbf{A9} & Acceso remoto de la gestoría & Preparación de las nóminas por escritorio remoto & 4 & 4 & 2 & \calta \\
+    \textbf{A10} & Tienda en línea & Venta de aceite envasado y datos de los clientes & 3 & 3 & 3 & \cmedia \\
+    \rowcolor{filaalterna}
+    \textbf{A11} & Red local y conexión a Internet & Comunicación entre todos los equipos y con los servicios en la nube & 2 & 3 & 4 & \calta \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+Del inventario se extraen tres conclusiones que condicionan el resto del análisis:
+\begin{itemize}
+  \item \textbf{La disponibilidad es la dimensión dominante en campaña.} La báscula, el programa de entradas y la almazara tienen que funcionar sin interrupción de noviembre a febrero: cada día de parada deja la aceituna de los socios esperando y pierde calidad.
+  \item \textbf{Hay un punto único de fallo.} El mismo servidor aloja el dominio, el programa de entradas y las liquidaciones (A1, A2 y A3). Si se compromete ese equipo, se pierden a la vez la gestión de la campaña y los datos más sensibles.
+  \item \textbf{Las copias de seguridad no están protegidas.} El NAS (A4) es la única forma de recuperarse, pero está en la misma red y es accesible con las credenciales del dominio, por lo que un atacante que llegue al servidor puede cifrarlo o borrarlo también.
+\end{itemize}
+
 \subsection{Superficie de ataque}
-\guia{Describe por dónde podría entrar un atacante: superficie externa (correo, accesos remotos, web), humana (personal y temporeros), proveedores y acceso físico.}
+
+La superficie de ataque es el conjunto de puntos por los que un atacante puede entrar en la organización o actuar dentro de ella. En Oleosierra se distinguen cinco áreas.
+
+\textbf{Superficie externa.} Tres servicios son accesibles desde Internet. El más peligroso es el escritorio remoto de la gestoría: el puerto RDP está publicado directamente, sin VPN ni doble factor de autenticación, por lo que cualquiera puede localizarlo con un buscador de dispositivos conectados y probar contraseñas de forma automatizada. El segundo es el correo en la nube, que es el canal del phishing y del fraude y, además, sirve para restablecer las contraseñas de otros servicios, como la banca o el panel de la tienda. El tercero es la tienda en línea, alojada en un proveedor externo; su compromiso afectaría a los datos de los clientes y a la imagen de la marca, aunque, al no estar conectada a la red interna, no daría acceso directo a los sistemas de la cooperativa. ENISA (2025) señala el phishing y la explotación de servicios expuestos a Internet como las vías de acceso inicial más habituales, y Oleosierra presenta ambas.
+
+\textbf{Superficie humana.} Es la que más se explota, porque no requiere vulnerabilidades técnicas. El personal de administración y contabilidad gestiona los pagos y es el objetivo natural del fraude por correo, como demostró el intento de la última campaña. El personal de campaña, unas 50 personas que se incorporan cada noviembre, trabaja pocas semanas, no recibe formación y suele compartir cuentas genéricas en la báscula y el laboratorio que no se dan de baja al terminar la campaña; así, es imposible saber quién hizo qué. Por último, el técnico informático único, sobrecargado en campaña y sin procedimientos escritos, es a la vez una persona clave y un punto único de fallo.
+
+\textbf{Proveedores y terceros.} La gestoría, el proveedor informático externo, el fabricante del sistema de control de la almazara (cuyo mantenimiento suele requerir acceso remoto) y el proveedor de la tienda en línea tienen algún tipo de acceso a los sistemas de la cooperativa. Si uno de ellos se ve comprometido, el atacante hereda su acceso aprovechando una relación de confianza. Hoy no existe un inventario de estos accesos ni un registro de su uso.
+
+\textbf{Acceso físico.} Durante la campaña, el recinto recibe cada día a cientos de socios y transportistas. La báscula y el laboratorio están junto a la zona de recepción, con puestos y puertos USB al alcance de personas ajenas a la plantilla, y los dispositivos extraíbles se utilizan para intercambiar ficheros con los analizadores del laboratorio.
+
+\textbf{Superficie interna.} Una vez dentro, la red plana no opone ninguna barrera: desde cualquier puesto se alcanzan el servidor, el NAS y el sistema de la almazara. Esta superficie no abre nuevas puertas de entrada, pero multiplica el impacto de cualquier intrusión, porque permite el movimiento lateral hasta los activos críticos.
+
+La Tabla~\ref{tab:superficie} resume los puntos de entrada y los asocia con las técnicas de MITRE ATT\&CK que los aprovechan, la misma referencia que usan las reglas de Wazuh.
+
+\begin{table}[H]
+  \centering
+  \caption{Puntos de entrada y técnicas de MITRE ATT\&CK asociadas}
+  \label{tab:superficie}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.7} P{1.05} P{1.45} P{0.8}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Superficie} & \cab{Punto de entrada} & \cab{Debilidad actual} & \cab{Técnica ATT\&CK} \\
+    \rowcolor{filaalterna}
+    \textbf{Externa} & Escritorio remoto de la gestoría & Puerto RDP publicado en Internet, sin VPN ni doble factor & T1133, T1110 \\
+    \textbf{Externa} & Correo en la nube & Sin doble factor ni filtrado avanzado de suplantaciones & T1566, T1656 \\
+    \rowcolor{filaalterna}
+    \textbf{Externa} & Tienda en línea & Plataforma de un tercero con actualizaciones fuera del control de la cooperativa & T1190 \\
+    \textbf{Humana} & Administración y contabilidad & Acceso a la banca y a los pagos; sin formación frente al fraude & T1566, T1656 \\
+    \rowcolor{filaalterna}
+    \textbf{Humana} & Personal de campaña & Alta rotación, cuentas compartidas y sin formación & T1078 \\
+    \textbf{Proveedores} & Gestoría, proveedor informático y fabricante de la almazara & Accesos remotos sin inventariar ni registrar & T1199, T1133 \\
+    \rowcolor{filaalterna}
+    \textbf{Física} & Báscula y laboratorio & Puestos accesibles a terceros y puertos USB habilitados & T1091 \\
+    \textbf{Interna} & Red plana & Sin segmentación: un equipo comprometido alcanza el servidor, el NAS y la almazara & T1021 \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+El SOC no elimina por sí solo estos puntos de entrada, pero permite detectar su uso. La segmentación descrita en la sección~\ref{sec:arquitectura} reduce además la superficie interna. El correo y la tienda en línea, al estar en la nube, quedan fuera del alcance del laboratorio, por lo que su protección depende sobre todo de la configuración de los proveedores y de la concienciación del personal.
+
 \subsection{Matriz de riesgos}
-\guia{Explica la metodología (por ejemplo, MAGERIT simplificada: probabilidad × impacto) y presenta la matriz de riesgos con su nivel (bajo, medio, alto o crítico).}
-\imagen{capturas/matriz_riesgos.png}{Matriz de riesgos de Oleosierra (probabilidad × impacto)}{fig:matriz}
+
+Para cada amenaza se estima su \textbf{probabilidad} (P), es decir, con qué frecuencia cabe esperar que se materialice, y su \textbf{impacto} (I), el daño que causaría sobre los activos afectados, ambos con una escala de 1 a 5 (Tabla~\ref{tab:escalas}). El riesgo es el producto de ambos valores (R~=~P~$\times$~I), con un resultado entre 1 y 25 que se agrupa en cuatro niveles: \textbf{bajo} (1 a 4), \textbf{medio} (5 a 9), \textbf{alto} (10 a 16) y \textbf{crítico} (20 a 25). Las estimaciones tienen en cuenta los antecedentes de la propia cooperativa, el panorama de amenazas del sector y las debilidades identificadas en la superficie de ataque, y se hacen sobre la situación actual, sin ninguna de las medidas que propone este trabajo (riesgo inherente).
+
+\begin{table}[H]
+  \centering
+  \caption{Escalas de probabilidad e impacto}
+  \label{tab:escalas}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.5} P{1.15} P{1.35}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Valor} & \cab{Probabilidad} & \cab{Impacto} \\
+    \rowcolor{filaalterna}
+    \textbf{1} & \textbf{Muy baja:} menos de una vez cada diez años & \textbf{Muy bajo:} sin efecto apreciable en la actividad ni en los datos \\
+    \textbf{2} & \textbf{Baja:} una vez cada cinco a diez años & \textbf{Bajo:} molestias en un área durante unas horas; sin datos personales afectados \\
+    \rowcolor{filaalterna}
+    \textbf{3} & \textbf{Media:} una vez cada uno a cinco años & \textbf{Medio:} parada parcial de un día o pérdidas inferiores a 10.000~€ \\
+    \textbf{4} & \textbf{Alta:} al menos una vez al año; frecuente en el sector & \textbf{Alto:} parada de varios días fuera de campaña, pérdidas de hasta 100.000~€ o brecha de datos que hay que notificar \\
+    \rowcolor{filaalterna}
+    \textbf{5} & \textbf{Muy alta:} varias veces al año; ya se ha producido o intentado en la cooperativa & \textbf{Muy alto:} parada de la almazara en campaña, pérdidas superiores a 100.000~€ o brecha masiva de datos \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+La Tabla~\ref{tab:riesgos} recoge las doce amenazas analizadas, y la Figura~\ref{fig:matriz} las sitúa en la matriz de probabilidad e impacto. Aunque el SOC se orienta a los ataques deliberados, se incluye también un fallo accidental (R10), porque MAGERIT considera todo tipo de amenazas y porque las medidas que lo reducen, en especial las copias de seguridad, son las mismas que permiten recuperarse de un ataque.
+
+\begin{table}[H]
+  \centering
+  \caption{Registro de riesgos de Oleosierra (riesgo inherente)}
+  \label{tab:riesgos}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.4} P{3.25} P{1.0} P{0.4} P{0.4} P{0.4} P{1.15}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{ID} & \cab{Amenaza} & \cab{Activos} & \cab{P} & \cab{I} & \cab{R} & \cab{Nivel} \\
+    \rowcolor{filaalterna}
+    \textbf{R1} & Ransomware que cifra el servidor, los puestos y las copias del NAS & A1--A4, A6 & 4 & 5 & \textbf{20} & \rcritico \\
+    \textbf{R2} & Fraude por correo: suplantación de un proveedor para desviar un pago & A7, A8 & 5 & 4 & \textbf{20} & \rcritico \\
+    \rowcolor{filaalterna}
+    \textbf{R3} & Acceso no autorizado por el escritorio remoto con credenciales robadas o por fuerza bruta & A9, A1 & 4 & 4 & \textbf{16} & \ralto \\
+    \textbf{R4} & Robo de credenciales del correo mediante phishing & A7 & 4 & 3 & \textbf{12} & \ralto \\
+    \rowcolor{filaalterna}
+    \textbf{R5} & Robo y publicación de datos personales de socios y plantilla & A3 & 3 & 4 & \textbf{12} & \ralto \\
+    \textbf{R6} & Propagación de malware desde las oficinas al sistema de control de la almazara & A5, A11 & 2 & 5 & \textbf{10} & \ralto \\
+    \rowcolor{filaalterna}
+    \textbf{R7} & Compromiso de la tienda en línea por una vulnerabilidad de la plataforma & A10 & 3 & 3 & \textbf{9} & \rmedio \\
+    \textbf{R8} & Uso indebido de cuentas compartidas o con privilegios excesivos & A2, A6 & 3 & 3 & \textbf{9} & \rmedio \\
+    \rowcolor{filaalterna}
+    \textbf{R9} & Infección por un dispositivo USB en la báscula o el laboratorio & A6, A2 & 3 & 2 & \textbf{6} & \rmedio \\
+    \textbf{R10} & Fallo del servidor único o del NAS sin intervención de un atacante & A1, A4 & 2 & 4 & \textbf{8} & \rmedio \\
+    \rowcolor{filaalterna}
+    \textbf{R11} & Robo de un equipo o acceso físico no autorizado a un puesto & A6 & 2 & 2 & \textbf{4} & \rbajo \\
+    \textbf{R12} & Denegación de servicio contra la tienda en línea & A10 & 2 & 2 & \textbf{4} & \rbajo \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.6cm, y=1.0cm,
+    etq/.style={font=\sffamily\scriptsize\bfseries, align=center},
+    eje/.style={font=\ttfamily\tiny, text=suave, align=center}]
+  % ---- Celdas coloreadas según P x I ----
+  \foreach \p in {1,...,5}{
+    \foreach \i in {1,...,5}{
+      \pgfmathtruncatemacro{\pr}{\p*\i}
+      \ifnum\pr>19 \def\relleno{riesgocritico}\def\letra{white}%
+      \else\ifnum\pr>9 \def\relleno{riesgoalto}\def\letra{white}%
+      \else\ifnum\pr>4 \def\relleno{riesgomedio}\def\letra{tinta}%
+      \else\def\relleno{riesgobajo}\def\letra{tinta}\fi\fi\fi
+      \fill[\relleno] (\i-1,\p-1) rectangle (\i,\p);
+      \node[anchor=north east, inner sep=2.5pt, font=\ttfamily\tiny, text=\letra, opacity=0.7] at (\i,\p) {\pr};
+    }
+  }
+  % ---- Retícula ----
+  \foreach \k in {0,...,5}{
+    \draw[fondo, line width=1.5pt] (\k,0) -- (\k,5);
+    \draw[fondo, line width=1.5pt] (0,\k) -- (5,\k);
+  }
+  % ---- Riesgos (x = impacto, y = probabilidad) ----
+  \node[etq, text=white] at (4.5,3.5) {R1};
+  \node[etq, text=white] at (3.5,4.5) {R2};
+  \node[etq, text=white] at (3.5,3.5) {R3};
+  \node[etq, text=white] at (2.5,3.5) {R4};
+  \node[etq, text=white] at (3.5,2.5) {R5};
+  \node[etq, text=white] at (4.5,1.5) {R6};
+  \node[etq, text=tinta] at (2.5,2.5) {R7 · R8};
+  \node[etq, text=tinta] at (1.5,2.5) {R9};
+  \node[etq, text=tinta] at (3.5,1.5) {R10};
+  \node[etq, text=tinta] at (1.5,1.5) {R11 · R12};
+  % ---- Ejes ----
+  \foreach \k/\n in {1/Muy bajo,2/Bajo,3/Medio,4/Alto,5/Muy alto}
+    \node[eje, anchor=north] at (\k-0.5,-0.08) {\k\\\n};
+  \foreach \k/\n in {1/Muy baja,2/Baja,3/Media,4/Alta,5/Muy alta}
+    \node[eje, anchor=east] at (-0.06,\k-0.5) {\n\ \ \k};
+  \node[font=\ttfamily\scriptsize\bfseries, text=acento] at (2.5,-1.0) {\textls[200]{IMPACTO}};
+  \node[font=\ttfamily\scriptsize\bfseries, text=acento, rotate=90] at (-1.35,2.5) {\textls[200]{PROBABILIDAD}};
+  % ---- Leyenda ----
+  \node[anchor=west, font=\sffamily\scriptsize\bfseries] at (5.3,4.6) {Nivel de riesgo};
+  \foreach \c/\t/\y in {riesgocritico/Crítico (20--25)/3.9, riesgoalto/Alto (10--16)/3.2,
+                        riesgomedio/Medio (5--9)/2.5, riesgobajo/Bajo (1--4)/1.8}{
+    \fill[\c, draw=borde, line width=0.4pt] (5.35,\y-0.18) rectangle ++(0.22,0.36);
+    \node[anchor=west, font=\sffamily\scriptsize] at (5.62,\y) {\t};
+  }
+\end{tikzpicture}
+\caption{Matriz de riesgos de Oleosierra (probabilidad × impacto)}
+\label{fig:matriz}
+\end{figure}
+
+La matriz muestra dos riesgos críticos (R1 y R2) y cuatro altos (R3 a R6). Todos siguen el mismo patrón: el atacante entra por el correo o por el acceso remoto, y el daño se amplifica porque la red es plana y las copias de seguridad son alcanzables. Los riesgos medios y bajos afectan sobre todo a servicios de terceros (R7 y R12) o tienen un impacto más limitado.
+
+Según MAGERIT, cada riesgo puede \emph{mitigarse} con salvaguardas, \emph{transferirse} a un tercero (por ejemplo, mediante un seguro de ciberriesgos o un contrato con el proveedor), \emph{evitarse} eliminando la actividad que lo origina o \emph{aceptarse}. Se propone mitigar todos los riesgos críticos y altos combinando las capacidades del SOC con medidas complementarias que la cooperativa debe adoptar en paralelo (Tabla~\ref{tab:tratamiento}). Con ellas, el riesgo residual estimado de todos baja a nivel medio. Este riesgo residual debe ser aceptado formalmente por el consejo rector, como exigirá la Directiva NIS2 a los órganos de dirección. Los riesgos medios y bajos se aceptan con seguimiento periódico, salvo R12, que se transfiere al proveedor de la tienda mediante las condiciones del contrato de alojamiento.
+
+\begin{table}[H]
+  \centering
+  \caption{Tratamiento de los riesgos críticos y altos}
+  \label{tab:tratamiento}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.4} P{1.5} P{1.5} P{0.6}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{ID} & \cab{Detección y respuesta del SOC} & \cab{Medidas complementarias} & \cab{Residual} \\
+    \rowcolor{filaalterna}
+    \textbf{R1} & Sysmon (procesos, acceso a LSASS, borrado de instantáneas), FIM con VirusTotal, Suricata y respuesta activa & Copias 3-2-1 con una copia desconectada o inmutable, NAS en una red aislada y actualizaciones al día & \rmedio \\
+    \textbf{R2} & Playbook de fraude por correo y simulacros de phishing & Verificación telefónica de todo cambio de cuenta bancaria, doble autorización de pagos y SPF, DKIM y DMARC & \rmedio \\
+    \rowcolor{filaalterna}
+    \textbf{R3} & Alertas de fuerza bruta (evento 4625 y \texttt{sshd}), inicios de sesión anómalos y bloqueo por respuesta activa & Retirar RDP de Internet: VPN con doble factor para la gestoría, cuentas nominativas y horario restringido & \rmedio \\
+    \textbf{R4} & Detección del adjunto o enlace descargado (FIM y VirusTotal) y plan de concienciación & Doble factor en el correo y alertas del proveedor ante reglas de reenvío o accesos desde otros países & \rmedio \\
+    \rowcolor{filaalterna}
+    \textbf{R5} & FIM sobre las carpetas de liquidaciones y alertas de Suricata por conexiones salientes anómalas & Permisos mínimos por carpeta y cifrado de las copias & \rmedio \\
+    \textbf{R6} & Suricata entre VLAN y política de denegación por defecto en OPNsense & Red de la almazara en una VLAN propia y acceso del fabricante controlado y registrado & \rmedio \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
 \subsection{Incidentes más probables}
-\guia{A partir de la matriz, identifica y justifica los tres incidentes más probables en el sector: ransomware, phishing con fraude por correo y acceso no autorizado con credenciales robadas. Indica qué escenarios de prueba de la sección~\ref{sec:validacion} reproducen cada uno.}
+
+A partir de la matriz se seleccionan los tres incidentes que el SOC debe detectar y a los que debe responder en primer lugar. Se han aplicado tres criterios: que agrupen los riesgos de nivel más alto, que sean frecuentes en el sector según el panorama de amenazas de ENISA (2025) y los antecedentes de la comarca, y que puedan reproducirse y detectarse en el laboratorio.
+
+\textbf{1. Ransomware} (R1, con R5 y R6 como efectos asociados). Es el incidente de mayor impacto: cifraría a la vez el servidor, los puestos y, en la situación actual, las copias del NAS, y detendría la recepción de aceituna en plena campaña, como le ocurrió a la otra cooperativa de la comarca. La presión de la campaña hace que la víctima esté más dispuesta a pagar, lo que convierte al sector en un objetivo atractivo. Además, los grupos actuales practican la doble extorsión: antes de cifrar roban los datos (R5) y amenazan con publicarlos. En Oleosierra, la cadena típica sería la entrada por phishing o por el escritorio remoto, el robo de credenciales, el movimiento lateral por la red plana, el borrado de las copias y, por último, el cifrado. Los escenarios E5 a E7 de la sección~\ref{sec:validacion} reproducen distintas fases de esta cadena.
+
+\textbf{2. Phishing y fraude por correo} (R2 y R4). Es el incidente más probable: ya se ha intentado en la cooperativa, no requiere conocimientos técnicos avanzados y funciona contra cualquier organización que pague facturas. Presenta dos variantes. En la primera, el correo contiene un adjunto o un enlace malicioso que da al atacante acceso a un equipo o roba sus credenciales, y es la puerta de entrada de los otros dos incidentes. En la segunda, el fraude del proveedor suplantado, no hay ningún fichero malicioso: basta con convencer a una persona de que cambie la cuenta de pago, por lo que su detección depende sobre todo de los procedimientos y de la formación. El escenario E4 reproduce la primera variante; la segunda se aborda con el playbook correspondiente y con el simulacro del plan de concienciación.
+
+\textbf{3. Acceso no autorizado con credenciales robadas} (R3, con R4 y R8 como causas). El escritorio remoto expuesto permite a un atacante entrar con credenciales obtenidas por phishing, filtradas en otros servicios o adivinadas por fuerza bruta. Una vez dentro, utiliza cuentas válidas, por lo que su actividad se parece a la de un usuario legítimo y pasa desapercibida si nadie revisa los registros. Precisamente por eso es el incidente en el que un SIEM aporta más valor. Los escenarios E2 y E3 lo reproducen.
+
+Los tres incidentes no son independientes, sino fases de un mismo ataque (Figura~\ref{fig:cadena}): el phishing proporciona las credenciales, las credenciales dan acceso a la red y el acceso permite desplegar el ransomware. Por eso, detectar el ataque en sus primeras fases, que es el objetivo del SOC, evita las consecuencias más graves.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    fase/.style={draw=tinta!70, line width=0.7pt, fill=fondo, rounded corners=2pt,
+                 text width=3.1cm, minimum height=1.25cm, align=center, inner sep=4pt},
+    final/.style={fase, fill=riesgocritico, draw=riesgocritico, text=white},
+    paso/.style={draw=acento, line width=0.8pt, -{Stealth[length=2.2mm]}},
+    nota/.style={font=\ttfamily\tiny, text=acento, inner sep=2pt, align=center}
+  ]
+  \node[fase]                    (f1) {\textbf{Phishing y fraude}\\\textbf{por correo}\\[1pt]{\tiny T1566 · T1656}};
+  \node[fase, right=2.4cm of f1] (f2) {\textbf{Acceso no autorizado}\\[1pt]{\tiny T1133 · T1110 · T1078}};
+  \node[final, right=2.4cm of f2] (f3) {\textbf{Ransomware}\\[1pt]{\tiny T1021 · T1490 · T1486}};
+  \draw[paso] (f1) -- node[nota, above] {credenciales} (f2);
+  \draw[paso] (f2) -- node[nota, above] {acceso a la red} (f3);
+  \node[nota, below=3pt of f1] {Escenario E4 · Playbook 2};
+  \node[nota, below=3pt of f2] {Escenarios E2 y E3 · Playbook 3};
+  \node[nota, below=3pt of f3] {Escenarios E5 a E7 · Playbook 1};
+\end{tikzpicture}
+\caption{Relación entre los tres incidentes más probables}
+\label{fig:cadena}
+\end{figure}
+
+La Tabla~\ref{tab:incidentes} resume cada incidente con sus técnicas de MITRE ATT\&CK, las fuentes que lo detectan en el SOC, los escenarios que lo validan y el playbook que guía la respuesta (sección~\ref{sec:playbooks}).
+
+\begin{table}[H]
+  \centering
+  \caption{Incidentes más probables y su cobertura en la propuesta}
+  \label{tab:incidentes}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.9} P{0.65} P{1.3} P{1.35} P{1.0} P{0.8}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Incidente} & \cab{Riesgos} & \cab{Técnicas ATT\&CK} & \cab{Fuentes de detección} & \cab{Escenarios} & \cab{Playbook} \\
+    \rowcolor{filaalterna}
+    \textbf{Ransomware} & R1, R5, R6 & T1059.001, T1003.001, T1021.002, T1490, T1486 & Sysmon, FIM con VirusTotal, Suricata y respuesta activa & E5 a E7 & 1 \\
+    \textbf{Phishing y fraude por correo} & R2, R4 & T1566.001, T1566.002, T1656 & FIM con VirusTotal, Sysmon y avisos del personal & E4 & 2 \\
+    \rowcolor{filaalterna}
+    \textbf{Acceso no autorizado} & R3, R4, R8 & T1133, T1110, T1078, T1021.001 & Eventos 4624 y 4625, registros de \texttt{sshd}, Suricata y respuesta activa & E2 y E3 & 3 \\
+    \reglainf
+  \end{tabularx}
+\end{table}
 
 % ---------------------------------------------------------------------
 \section{Arquitectura de monitorización}
+\label{sec:arquitectura}
 \subsection{Visión general}
 
 La solución se despliega en un único servidor físico con Proxmox VE (Figura~\ref{fig:arquitectura}). OPNsense actúa como única puerta de enlace: separa la red del laboratorio de la red exterior (WAN) y enruta y filtra el tráfico entre cuatro VLAN, que viajan por un \emph{bridge} con soporte de VLAN. Suricata inspecciona el tráfico de las interfaces internas, y todos los eventos (los de los agentes instalados en los equipos y los del propio cortafuegos) convergen en Wazuh. Wazuh consulta la reputación de los ficheros sospechosos en VirusTotal y envía las alertas relevantes al modelo de lenguaje local, cuyo análisis vuelve al panel para que el analista decida.
@@ -683,25 +976,149 @@ La API pública de VirusTotal limita las consultas a 4 por minuto y 500 al día,
 
 % ---------------------------------------------------------------------
 \section{Implantación en laboratorio}
+\label{sec:implantacion}
+
+Esta sección describe cómo se ha construido en el laboratorio la arquitectura de la sección~\ref{sec:arquitectura}. Se explica qué se ha hecho, por qué y cómo se ha comprobado que funciona. El procedimiento paso a paso, con todos los comandos, se recoge en el manual de implantación que se entrega como documento independiente; las capturas que lo acreditan están en el anexo~\ref{anx:capturas} y los ficheros de configuración, en el anexo~\ref{anx:configuracion}.
+
 \subsection{Metodología}
-\guia{Describe las fases de la implantación y el hito de verificación de cada una.}
+\label{sub:metodologia}
+
+La implantación se ha organizado en ocho fases que siguen el orden de las dependencias entre componentes: no se puede filtrar el tráfico de una VLAN que no existe ni recoger los eventos de un agente si el SIEM no está en marcha. Cada fase termina con un \textbf{hito de verificación}, una prueba objetiva que demuestra que el componente funciona antes de construir nada sobre él. Si el hito no se supera, no se avanza a la fase siguiente; así, cuando aparece un fallo, se sabe que está en lo último que se ha añadido y no en una capa anterior.
+
+Se han aplicado además tres principios de trabajo:
+\begin{itemize}
+  \item \textbf{Punto de restauración por fase.} Al superar cada hito, se crea en Proxmox una instantánea (\emph{snapshot}) de las máquinas afectadas. Si una configuración posterior estropea el sistema, se vuelve al último estado bueno en segundos en lugar de reinstalar.
+  \item \textbf{Configuración reproducible.} Siempre que es posible, la configuración se guarda como fichero (el \texttt{docker-compose.yml} de Wazuh, el \texttt{ossec.conf} de los agentes, las reglas propias y la exportación de OPNsense) en lugar de hacerse solo a mano desde una interfaz gráfica. Así se puede reconstruir el laboratorio y trasladar la configuración a la cooperativa.
+  \item \textbf{Evidencias en cada hito.} Cada verificación se documenta con una captura o con la salida del comando que la prueba, que se incorpora al anexo~\ref{anx:capturas}.
+\end{itemize}
+
+La Tabla~\ref{tab:fases} recoge las fases, el trabajo de cada una y su hito de verificación.
+
+\begin{table}[H]
+  \centering
+  \caption{Fases de la implantación y hitos de verificación}
+  \label{tab:fases}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.6} P{1.45} P{1.5} P{0.45}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Fase} & \cab{Trabajo realizado} & \cab{Hito de verificación} & \cab{Sección} \\
+    \rowcolor{filaalterna}
+    \textbf{F1 · Host} & Instalación de Proxmox VE, almacenamiento y bridges \texttt{vmbr0} (WAN) y \texttt{vmbr1} (troncal con VLAN) & Panel web de Proxmox accesible y bridges creados con soporte de VLAN & \ref{sub:proxmox} \\
+    \textbf{F2 · Red y perímetro} & Máquina de OPNsense, interfaces VLAN, DHCP, DNS, NTP y reglas del cortafuegos & Cada VLAN obtiene dirección y salida a Internet; la VLAN 99 no alcanza la VLAN 10 & \ref{sub:opnsense} \\
+    \rowcolor{filaalterna}
+    \textbf{F3 · Equipos} & Creación de las máquinas Windows, Linux y Kali en su VLAN & Todas las máquinas reciben su dirección reservada y resuelven nombres; instantánea \emph{base} & \ref{sub:maquinas} \\
+    \textbf{F4 · SIEM} & Wazuh en Docker con certificados propios & Los tres contenedores en estado correcto y panel accesible por HTTPS & \ref{sub:wazuhdocker} \\
+    \rowcolor{filaalterna}
+    \textbf{F5 · Fuentes de eventos} & Agentes de Windows y Linux, Sysmon, syslog de OPNsense y Suricata en modo IDS & Agentes activos y un evento de prueba de cada fuente visible en el panel & \ref{sub:agentes} \\
+    \textbf{F6 · Detección y respuesta} & FIM con VirusTotal, respuesta activa y reglas propias & El fichero EICAR se detecta y se elimina; las reglas propias se disparan con eventos de prueba & \ref{sub:virustotal}, \ref{sub:reglas} \\
+    \rowcolor{filaalterna}
+    \textbf{F7 · Triaje con IA} & Ollama, modelo seleccionado e integración con Wazuh & Una alerta de prueba vuelve al panel con su análisis; si Ollama no responde, la alerta llega igualmente & \ref{sec:ia} \\
+    \textbf{F8 · Validación} & Escenarios E1 a E7, ajuste de reglas y paso de Suricata a modo IPS & Resultados registrados y comparados con los criterios de éxito & \ref{sec:validacion} \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+Las fases F1 a F3 construyen la infraestructura; F4 a F6, el SOC propiamente dicho; F7 añade la capa de inteligencia artificial, y F8 comprueba el conjunto. Suricata se activa en F5 solo como detector y no pasa a bloquear tráfico hasta F8, una vez ajustados los falsos positivos, por la razón expuesta en la sección~\ref{sec:arquitectura}.
+
 \subsection{Máquinas virtuales y direccionamiento}
-\guia{Tabla con las máquinas virtuales, su sistema operativo, dirección IP y recursos. Requisitos del host.}
+\label{sub:maquinas}
+
+Todo el laboratorio se ejecuta en un único servidor físico. Sus requisitos (Tabla~\ref{tab:host}) se han dimensionado para que las siete máquinas virtuales funcionen a la vez durante los escenarios de ataque, y coinciden con los del servidor que se propone adquirir para la cooperativa en la estimación de costes.
+
+\begin{table}[H]
+  \centering
+  \caption{Requisitos mínimos del servidor físico}
+  \label{tab:host}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.7} P{0.9} P{1.4}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Componente} & \cab{Requisito} & \cab{Justificación} \\
+    \rowcolor{filaalterna}
+    \textbf{Procesador} & 8 núcleos y 16 hilos con VT-x/AMD-V y VT-d/AMD-Vi & Virtualización por hardware; la segunda extensión permite asignar una GPU a una máquina virtual \\
+    \textbf{Memoria} & 64~GB & Suma de la memoria de las máquinas (54~GB) más un margen para Proxmox \\
+    \rowcolor{filaalterna}
+    \textbf{Almacenamiento} & SSD NVMe de 1~TB & Indexación de eventos de Wazuh, discos de las máquinas, instantáneas e imágenes ISO \\
+    \textbf{Red} & Una interfaz Gigabit Ethernet & Las VLAN son internas y viajan por el bridge virtual; solo la WAN usa la interfaz física \\
+    \rowcolor{filaalterna}
+    \textbf{GPU (opcional)} & NVIDIA con al menos 8~GB de VRAM & Acelera el modelo de lenguaje mediante \emph{passthrough}; sin ella, el modelo funciona en CPU, más despacio \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+La Tabla~\ref{tab:maquinas} recoge las máquinas virtuales, su sistema operativo, su dirección y los recursos asignados.
+
+\begin{table}[H]
+  \centering
+  \caption{Máquinas virtuales del laboratorio}
+  \label{tab:maquinas}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{1.15} P{1.75} P{0.75} P{1.35} P{0.65} P{0.65} P{0.7}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Máquina} & \cab{Sistema operativo} & \cab{VLAN} & \cab{Dirección IP} & \cab{vCPU} & \cab{RAM} & \cab{Disco} \\
+    \rowcolor{filaalterna}
+    \textbf{opnsense} & OPNsense 26.x & WAN y troncal & WAN: DHCP del centro; .1 en cada VLAN & 2 & 4~GB & 32~GB \\
+    \textbf{wazuh-aio} & Ubuntu Server 24.04 LTS con Docker & 10 & 10.10.10.10 & 4 & 16~GB & 150~GB \\
+    \rowcolor{filaalterna}
+    \textbf{ollama} & Ubuntu Server 24.04 LTS & 10 & 10.10.10.20 & 6 & 12~GB & 100~GB \\
+    \textbf{win11} & Windows 11 Pro & 20 & 10.10.20.11 & 2 & 8~GB & 64~GB \\
+    \rowcolor{filaalterna}
+    \textbf{winsrv} & Windows Server 2022 & 20 & 10.10.20.12 & 2 & 8~GB & 64~GB \\
+    \textbf{ubuntu-web} & Ubuntu Server 24.04 LTS & 30 & 10.10.30.10 & 2 & 2~GB & 32~GB \\
+    \rowcolor{filaalterna}
+    \textbf{kali} & Kali Linux (rolling) & 99 & 10.10.99.10 & 2 & 4~GB & 64~GB \\
+    \rowcolor{zona}
+    \textbf{Total} & & & & \textbf{20} & \textbf{54~GB} & \textbf{506~GB} \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+Los recursos se han repartido según el consumo real de cada componente:
+\begin{itemize}
+  \item \textbf{wazuh-aio} recibe más memoria que ninguna otra máquina porque el indexador (basado en OpenSearch) reserva una parte importante de la RAM para su máquina virtual Java y es el componente que más sufre si le falta. Su disco es el mayor porque almacena los índices de alertas y eventos.
+  \item \textbf{ollama} recibe más núcleos porque, sin GPU, la inferencia del modelo se ejecuta en la CPU y su velocidad depende directamente del número de núcleos. Un modelo de 7--8 mil millones de parámetros cuantizado a 4 bits ocupa unos 5~GB, por lo que 12~GB dejan margen para el contexto y el sistema.
+  \item \textbf{win11} necesita firmware UEFI y un TPM~2.0, que Proxmox proporciona de forma virtual. En las máquinas Windows se instalan los controladores VirtIO para el disco y la red y el agente de invitado de QEMU.
+  \item \textbf{opnsense} necesita poca CPU en el laboratorio, pero se le asignan 4~GB porque Suricata carga en memoria las reglas ET Open.
+\end{itemize}
+
+En total se asignan 20 vCPU sobre 16 hilos físicos. Esta ligera sobreasignación es aceptable porque las cargas no coinciden: la máquina Kali solo se enciende durante las pruebas, y el modelo de lenguaje solo consume CPU cuando analiza una alerta. Los 54~GB de memoria dejan 10~GB para el propio Proxmox. Los discos se crean en un almacenamiento LVM-thin, que solo ocupa el espacio realmente escrito y admite instantáneas; se ha preferido a ZFS porque este reserva una parte importante de la RAM como caché, que en este servidor necesitan las máquinas.
+
+El \textbf{plan de direccionamiento} usa el bloque privado 10.10.0.0/16, dividido en una subred /24 por VLAN, en la que el tercer octeto coincide con el identificador de la VLAN (10.10.\emph{20}.0/24 para la VLAN~20). Así, al leer una alerta se sabe de un vistazo de qué zona procede cada dirección. En todas las subredes:
+\begin{itemize}
+  \item la dirección \textbf{.1} es la interfaz de OPNsense, que actúa como puerta de enlace;
+  \item las direcciones se asignan por DHCP desde OPNsense, con una \textbf{reserva por dirección MAC} para cada máquina, de modo que siempre recibe la misma IP pero la configuración está centralizada en un único punto;
+  \item OPNsense resuelve los nombres (DNS con Unbound) y sirve la hora (NTP) a todas las máquinas.
+\end{itemize}
+
+La sincronización horaria merece una mención especial. Un SIEM correlaciona eventos de distintas máquinas por su marca de tiempo; si los relojes difieren unos minutos, una secuencia de ataque puede aparecer desordenada o no llegar a correlacionarse. Por eso, todas las máquinas toman la hora de la misma fuente.
+
 \subsection{Proxmox VE y red virtual}
+\label{sub:proxmox}
 \guia{Instalación del host, bridges con soporte de VLAN y snapshots.}
 \subsection{OPNsense y Suricata}
+\label{sub:opnsense}
 \guia{Interfaces VLAN, DHCP y DNS, reglas del cortafuegos, pruebas de segmentación y configuración de Suricata.}
 \subsection{Wazuh en Docker}
+\label{sub:wazuhdocker}
 \guia{Preparación del host, certificados, Docker Compose y acceso al panel.}
 \subsection{Agentes y fuentes de eventos}
+\label{sub:agentes}
 \guia{Agentes de Windows y Linux, Sysmon, syslog de OPNsense y decodificadores de Suricata.}
 \subsection{VirusTotal, FIM y respuesta activa}
+\label{sub:virustotal}
 \guia{Directorios monitorizados, integración con la API, respuesta activa y prueba con EICAR.}
 \subsection{Reglas de detección propias}
+\label{sub:reglas}
 \guia{Reglas y decodificadores propios con su técnica de MITRE ATT\&CK.}
 
 % ---------------------------------------------------------------------
 \section{Triaje de alertas asistido por IA}
+\label{sec:ia}
 \subsection{Funcionamiento}
 \guia{Describe la integración entre Wazuh y Ollama: qué alertas se envían al modelo, cómo se construye el prompt y cómo vuelve el análisis al panel. Incluye un diagrama del flujo.}
 \subsection{Decisiones de diseño y salvaguardas}
@@ -719,6 +1136,7 @@ La API pública de VirusTotal limita las consultas a 4 por minuto y 500 al día,
 
 % ---------------------------------------------------------------------
 \section{Playbooks de respuesta a incidentes}
+\label{sec:playbooks}
 \subsection{Organización de la respuesta}
 \guia{Define los niveles de escalado (L1, L2 y L3), quién interviene en cada uno y la matriz RACI de responsabilidades. Sigue las fases de NIST SP 800-61r3.}
 \subsection{Playbook 1: ransomware}
@@ -855,6 +1273,7 @@ La Tabla~\ref{tab:normativa} resume qué normas afectan a Oleosierra, si son obl
   \item International Organization for Standardization. (2022). \textit{Information security, cybersecurity and privacy protection --- Information security management systems --- Requirements} (Norma ISO/IEC 27001:2022). \url{https://www.iso.org/standard/27001}
   \item Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. (2018). \textit{Boletín Oficial del Estado}, 294. \url{https://www.boe.es/eli/es/lo/2018/12/05/3}
   \item Microsoft. (s.~f.). \textit{Sysmon}. Microsoft Learn. \url{https://learn.microsoft.com/es-es/sysinternals/downloads/sysmon}
+  \item Ministerio de Hacienda y Administraciones Públicas. (2012). \textit{MAGERIT -- versión 3.0. Metodología de análisis y gestión de riesgos de los sistemas de información. Libro I: Método}. Portal de Administración Electrónica. \url{https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Magerit.html}
   \item MITRE Corporation. (s.~f.). \textit{MITRE ATT\&CK}. \url{https://attack.mitre.org}
   \item OPNsense. (s.~f.). \textit{OPNsense documentation: Intrusion prevention system}. \url{https://docs.opnsense.org}
   \item Proofpoint. (s.~f.). \textit{Emerging Threats Open ruleset}. \url{https://rules.emergingthreats.net}
@@ -872,9 +1291,11 @@ La Tabla~\ref{tab:normativa} resume qué normas afectan a Oleosierra, si son obl
 \appendix
 \renewcommand{\appendixname}{Anexo}
 \chapter{Capturas y evidencias del laboratorio}
+\label{anx:capturas}
 \guia{Capturas de pantalla ordenadas por capítulo, cada una con su pie de figura.}
 
 \chapter{Ficheros de configuración}
+\label{anx:configuracion}
 \guia{Extractos comentados o enlace al repositorio con: docker-compose.yml, bloques relevantes de ossec.conf, reglas y decodificadores propios, script custom-ollama y exportación de las reglas de OPNsense. No incluyas la clave de la API de VirusTotal.}
 
 \chapter{Informes de los incidentes simulados}
