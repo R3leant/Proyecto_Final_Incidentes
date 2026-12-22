@@ -206,7 +206,7 @@
 
 % ---------------- Huecos para imágenes ----------------
 % \imagen{archivo}{pie de figura}{etiqueta}
-% Guarda la imagen junto a main.tex (o en una carpeta, p. ej. capturas/proxmox.png).
+% Guarda la imagen junto a main.tex (o en una carpeta, p. ej. images/proxmox.png).
 % Mientras no exista, aparece un recuadro con el nombre del archivo que falta.
 \newcommand{\imagen}[3]{%
   \begin{figure}[H]
@@ -423,7 +423,7 @@ La actividad es muy estacional. La campaña de recolección, de noviembre a febr
   \end{tabularx}
 \end{table}
 
-La informática de la cooperativa ha crecido sin planificación. Un único servidor con Windows Server hace de controlador de dominio y de servidor de ficheros, y aloja el programa de gestión de entradas de aceituna y las carpetas con las liquidaciones de los socios. Unos 25 puestos de trabajo con Windows dan servicio a administración, contabilidad, laboratorio de calidad y báscula. El correo electrónico está contratado en la nube y la tienda en línea, alojada en un proveedor externo. Las copias de seguridad se guardan en un NAS conectado a la misma red. El sistema de control de la almazara, de su fabricante, comparte esa red plana con las oficinas, y la gestoría accede por escritorio remoto para preparar las nóminas.
+La informática de la cooperativa ha crecido sin planificación. Un único servidor con Windows Server hace de controlador de dominio y de servidor de ficheros, y aloja el programa de gestión de entradas de aceituna y las carpetas con las liquidaciones de los socios. Unos 25 puestos de trabajo con Windows dan servicio a administración, contabilidad, laboratorio de calidad y báscula. El correo electrónico está contratado en la nube y la tienda en línea, alojada en un proveedor externo. Las copias de seguridad del servidor Windows se hacen en un disco duro externo, conectado a él de forma permanente. El sistema de control de la almazara, de su fabricante, comparte esa red plana con las oficinas, y la gestoría accede por escritorio remoto para preparar las nóminas.
 
 No existe un departamento de seguridad. Un único técnico informático, que también atiende las incidencias diarias, se apoya en un proveedor externo para las tareas complejas. No hay ningún sistema que vigile lo que ocurre en la red ni un procedimiento escrito para actuar ante un incidente.
 
@@ -431,7 +431,7 @@ La cooperativa trata, además, una cantidad importante de datos personales: dato
 
 \section{Problema y motivación}
 
-Las pymes del sector agroalimentario son un objetivo cada vez más frecuente. Disponen de liquidez y tienen poca tolerancia a las paradas, pero su madurez en ciberseguridad suele ser baja. El panorama de amenazas de ENISA sitúa el ransomware y el phishing entre las amenazas más relevantes para las organizaciones europeas (European Union Agency for Cybersecurity [ENISA], 2025), y ambos encajan con las debilidades de Oleosierra: una red plana, un acceso remoto expuesto, copias de seguridad alcanzables desde la red y personal sin formación específica.
+Las pymes del sector agroalimentario son un objetivo cada vez más frecuente. Disponen de liquidez y tienen poca tolerancia a las paradas, pero su madurez en ciberseguridad suele ser baja. El panorama de amenazas de ENISA sitúa el ransomware y el phishing entre las amenazas más relevantes para las organizaciones europeas (European Union Agency for Cybersecurity [ENISA], 2025), y ambos encajan con las debilidades de Oleosierra: una red plana, un acceso remoto expuesto, copias de seguridad siempre conectadas al servidor y personal sin formación específica.
 
 En la última campaña, la cooperativa sufrió dos avisos. La administración recibió un correo que suplantaba a un proveedor de envases y pedía cambiar la cuenta bancaria para el pago de una factura; el fraude se detectó por casualidad, al llamar al proveedor. Semanas después, otra cooperativa de la comarca tuvo que parar su almazara durante varios días por un ataque de ransomware. A raíz de ambos hechos, el consejo rector solicitó una propuesta para mejorar su capacidad de detectar y responder a incidentes.
 
@@ -451,7 +451,7 @@ Detectar no es suficiente: también hay que interpretar. Un SIEM genera un volum
   \item Desplegar la infraestructura virtual del laboratorio en Proxmox VE, con la red segmentada en cuatro VLAN.
   \item Configurar OPNsense como cortafuegos perimetral e inter-VLAN con una política de mínimo privilegio, y Suricata como sistema de detección de intrusiones (y después de prevención) con las reglas ET Open.
   \item Desplegar Wazuh en un nodo único sobre Docker y centralizar en él los eventos de los agentes de Windows y Linux, la telemetría de Sysmon y los registros de OPNsense y Suricata.
-  \item Integrar VirusTotal con la monitorización de integridad de ficheros para detectar ficheros maliciosos y eliminarlos mediante respuesta activa.
+  \item Combinar la monitorización de integridad de ficheros con la inteligencia de amenazas de Wazuh para detectar ficheros maliciosos y eliminarlos mediante respuesta activa.
   \item Desarrollar una integración entre Wazuh y un modelo de lenguaje local (Ollama) que enriquezca las alertas, y evaluar si reduce el trabajo de triaje sin dejar ataques sin detectar.
   \item Validar la solución con siete escenarios de ataque controlados asociados a MITRE ATT\&CK y ajustar las reglas de detección.
   \item Elaborar los playbooks de respuesta, el plan de concienciación y el procedimiento de notificación a las autoridades.
@@ -460,7 +460,7 @@ Detectar no es suficiente: también hay que interpretar. Un SIEM genera un volum
 
 \section{Alcance y limitaciones}
 
-El trabajo comprende el diseño completo del SOC y su validación en un laboratorio. El laboratorio, montado en un único servidor con Proxmox VE, reproduce de forma simplificada la red de la cooperativa con siete máquinas virtuales repartidas en cuatro VLAN: el cortafuegos OPNsense con Suricata; el SIEM y el servidor de IA en la red del SOC; un puesto con Windows~11 y un servidor con Windows Server 2022, que representan los equipos de oficina y el servidor central de la cooperativa; un servidor Linux con servicios web y SSH; y una máquina Kali Linux aislada que simula a un adversario externo. El manual de implantación paso a paso se entrega como documento independiente.
+El trabajo comprende el diseño completo del SOC y su validación en un laboratorio. El laboratorio, montado en un único servidor con Proxmox VE, reproduce de forma simplificada la red de la cooperativa con ocho máquinas virtuales repartidas en cuatro VLAN: el cortafuegos OPNsense con Suricata; el SIEM y el servidor de IA en la red del SOC; un puesto con Windows~11, el equipo desde el que se administra el SOC y un servidor con Windows Server 2022, que representan los equipos de oficina y el servidor central de la cooperativa; un servidor Linux con servicios web y SSH; y una máquina Kali Linux aislada que simula a un adversario externo. El manual de implantación paso a paso se entrega como documento independiente.
 
 Quedan fuera del alcance:
 \begin{itemize}
@@ -472,7 +472,7 @@ Quedan fuera del alcance:
   \item la vigilancia de los servicios en la nube (correo y tienda en línea).
 \end{itemize}
 
-Todas las pruebas ofensivas se realizan exclusivamente en el laboratorio, aislado de otras redes mediante OPNsense, y sobre sistemas bajo control del alumno. A VirusTotal solo se envían los hashes de los ficheros, no su contenido, y los registros que analiza la IA no salen del laboratorio. Tanto la empresa como sus datos son ficticios. Por tanto, los resultados demuestran la viabilidad de la propuesta, pero deberían confirmarse en un entorno real antes de su implantación definitiva.
+Todas las pruebas ofensivas se realizan exclusivamente en el laboratorio, aislado de otras redes mediante OPNsense, y sobre sistemas bajo control del alumno. Los hashes de los ficheros se comparan en el propio servidor y los registros que analiza la IA no salen del laboratorio. Tanto la empresa como sus datos son ficticios. Por tanto, los resultados demuestran la viabilidad de la propuesta, pero deberían confirmarse en un entorno real antes de su implantación definitiva.
 
 % ============================ 2 =====================================
 \chapter{Desarrollo técnico}
@@ -503,7 +503,7 @@ El inventario se centra en los activos que sostienen los dos procesos esenciales
     \textbf{A2} & Programa de gestión de entradas de aceituna & Pesaje en báscula, calidad y kilos entregados por cada socio & 3 & 5 & 5 & \ccritica \\
     \rowcolor{filaalterna}
     \textbf{A3} & Carpetas de liquidaciones y nóminas & Datos identificativos y bancarios de socios y plantilla & 5 & 5 & 3 & \ccritica \\
-    \textbf{A4} & NAS de copias de seguridad & Única vía de recuperación de A1, A2 y A3 & 5 & 5 & 4 & \ccritica \\
+    \textbf{A4} & Disco duro externo con las copias del servidor & Única vía de recuperación de A1, A2 y A3 & 5 & 5 & 4 & \ccritica \\
     \rowcolor{filaalterna}
     \textbf{A5} & Sistema de control de la almazara & Molturación y extracción del aceite durante la campaña & 2 & 5 & 5 & \ccritica \\
     \textbf{A6} & Puestos de trabajo Windows (unos 25) & Administración, contabilidad, laboratorio y báscula & 3 & 3 & 4 & \calta \\
@@ -523,7 +523,7 @@ Del inventario se extraen tres conclusiones que condicionan el resto del anális
 \begin{itemize}
   \item \textbf{La disponibilidad es la dimensión dominante en campaña.} La báscula, el programa de entradas y la almazara tienen que funcionar sin interrupción de noviembre a febrero: cada día de parada deja la aceituna de los socios esperando y pierde calidad.
   \item \textbf{Hay un punto único de fallo.} El mismo servidor aloja el dominio, el programa de entradas y las liquidaciones (A1, A2 y A3). Si se compromete ese equipo, se pierden a la vez la gestión de la campaña y los datos más sensibles.
-  \item \textbf{Las copias de seguridad no están protegidas.} El NAS (A4) es la única forma de recuperarse, pero está en la misma red y es accesible con las credenciales del dominio, por lo que un atacante que llegue al servidor puede cifrarlo o borrarlo también.
+  \item \textbf{Las copias de seguridad no están protegidas.} El disco duro externo (A4) es la única forma de recuperarse, pero está siempre conectado al servidor, por lo que un atacante que lo controle puede cifrar o borrar también las copias. Además, una avería eléctrica, un robo o un incendio afectarían a la vez al original y a la copia.
 \end{itemize}
 
 \subsection{Superficie de ataque}
@@ -538,7 +538,7 @@ La superficie de ataque es el conjunto de puntos por los que un atacante puede e
 
 \textbf{Acceso físico.} Durante la campaña, el recinto recibe cada día a cientos de socios y transportistas. La báscula y el laboratorio están junto a la zona de recepción, con puestos y puertos USB al alcance de personas ajenas a la plantilla, y los dispositivos extraíbles se utilizan para intercambiar ficheros con los analizadores del laboratorio.
 
-\textbf{Superficie interna.} Una vez dentro, la red plana no opone ninguna barrera: desde cualquier puesto se alcanzan el servidor, el NAS y el sistema de la almazara. Esta superficie no abre nuevas puertas de entrada, pero multiplica el impacto de cualquier intrusión, porque permite el movimiento lateral hasta los activos críticos.
+\textbf{Superficie interna.} Una vez dentro, la red plana no opone ninguna barrera: desde cualquier puesto se alcanzan el servidor, que tiene conectado el disco de copias, y el sistema de la almazara. Esta superficie no abre nuevas puertas de entrada, pero multiplica el impacto de cualquier intrusión, porque permite el movimiento lateral hasta los activos críticos.
 
 La Tabla~\ref{tab:superficie} resume los puntos de entrada y los asocia con las técnicas de MITRE ATT\&CK que los aprovechan, la misma referencia que usan las reglas de Wazuh.
 
@@ -563,7 +563,7 @@ La Tabla~\ref{tab:superficie} resume los puntos de entrada y los asocia con las 
     \textbf{Proveedores} & Gestoría, proveedor informático y fabricante de la almazara & Accesos remotos sin inventariar ni registrar & T1199, T1133 \\
     \rowcolor{filaalterna}
     \textbf{Física} & Báscula y laboratorio & Puestos accesibles a terceros y puertos USB habilitados & T1091 \\
-    \textbf{Interna} & Red plana & Sin segmentación: un equipo comprometido alcanza el servidor, el NAS y la almazara & T1021 \\
+    \textbf{Interna} & Red plana & Sin segmentación: un equipo comprometido alcanza el servidor, con su disco de copias, y la almazara & T1021 \\
     \reglainf
   \end{tabularx}
 \end{table}
@@ -609,7 +609,7 @@ La Tabla~\ref{tab:riesgos} recoge las doce amenazas analizadas, y la Figura~\ref
     \rowcolor{cabecera}
     \cab{ID} & \cab{Amenaza} & \cab{Activos} & \cab{P} & \cab{I} & \cab{R} & \cab{Nivel} \\
     \rowcolor{filaalterna}
-    \textbf{R1} & Ransomware que cifra el servidor, los puestos y las copias del NAS & A1--A4, A6 & 4 & 5 & \textbf{20} & \rcritico \\
+    \textbf{R1} & Ransomware que cifra el servidor, los puestos y el disco externo de copias & A1--A4, A6 & 4 & 5 & \textbf{20} & \rcritico \\
     \textbf{R2} & Fraude por correo: suplantación de un proveedor para desviar un pago & A7, A8 & 5 & 4 & \textbf{20} & \rcritico \\
     \rowcolor{filaalterna}
     \textbf{R3} & Acceso no autorizado por el escritorio remoto con credenciales robadas o por fuerza bruta & A9, A1 & 4 & 4 & \textbf{16} & \ralto \\
@@ -622,7 +622,7 @@ La Tabla~\ref{tab:riesgos} recoge las doce amenazas analizadas, y la Figura~\ref
     \textbf{R8} & Uso indebido de cuentas compartidas o con privilegios excesivos & A2, A6 & 3 & 3 & \textbf{9} & \rmedio \\
     \rowcolor{filaalterna}
     \textbf{R9} & Infección por un dispositivo USB en la báscula o el laboratorio & A6, A2 & 3 & 2 & \textbf{6} & \rmedio \\
-    \textbf{R10} & Fallo del servidor único o del NAS sin intervención de un atacante & A1, A4 & 2 & 4 & \textbf{8} & \rmedio \\
+    \textbf{R10} & Fallo del servidor único o del disco de copias sin intervención de un atacante & A1, A4 & 2 & 4 & \textbf{8} & \rmedio \\
     \rowcolor{filaalterna}
     \textbf{R11} & Robo de un equipo o acceso físico no autorizado a un puesto & A6 & 2 & 2 & \textbf{4} & \rbajo \\
     \textbf{R12} & Denegación de servicio contra la tienda en línea & A10 & 2 & 2 & \textbf{4} & \rbajo \\
@@ -682,7 +682,7 @@ La Tabla~\ref{tab:riesgos} recoge las doce amenazas analizadas, y la Figura~\ref
 \label{fig:matriz}
 \end{figure}
 
-La matriz muestra dos riesgos críticos (R1 y R2) y cuatro altos (R3 a R6). Todos siguen el mismo patrón: el atacante entra por el correo o por el acceso remoto, y el daño se amplifica porque la red es plana y las copias de seguridad son alcanzables. Los riesgos medios y bajos afectan sobre todo a servicios de terceros (R7 y R12) o tienen un impacto más limitado.
+La matriz muestra dos riesgos críticos (R1 y R2) y cuatro altos (R3 a R6). Todos siguen el mismo patrón: el atacante entra por el correo o por el acceso remoto, y el daño se amplifica porque la red es plana y las copias de seguridad están al alcance de quien controle el servidor. Los riesgos medios y bajos afectan sobre todo a servicios de terceros (R7 y R12) o tienen un impacto más limitado.
 
 Según MAGERIT, cada riesgo puede \emph{mitigarse} con salvaguardas, \emph{transferirse} a un tercero (por ejemplo, mediante un seguro de ciberriesgos o un contrato con el proveedor), \emph{evitarse} eliminando la actividad que lo origina o \emph{aceptarse}. Se propone mitigar todos los riesgos críticos y altos combinando las capacidades del SOC con medidas complementarias que la cooperativa debe adoptar en paralelo (Tabla~\ref{tab:tratamiento}). Con ellas, el riesgo residual estimado de todos baja a nivel medio. Este riesgo residual debe ser aceptado formalmente por el consejo rector, como exigirá la Directiva NIS2 a los órganos de dirección. Los riesgos medios y bajos se aceptan con seguimiento periódico, salvo R12, que se transfiere al proveedor de la tienda mediante las condiciones del contrato de alojamiento.
 
@@ -697,11 +697,11 @@ Según MAGERIT, cada riesgo puede \emph{mitigarse} con salvaguardas, \emph{trans
     \rowcolor{cabecera}
     \cab{ID} & \cab{Detección y respuesta del SOC} & \cab{Medidas complementarias} & \cab{Residual} \\
     \rowcolor{filaalterna}
-    \textbf{R1} & Sysmon (procesos, acceso a LSASS, borrado de instantáneas), FIM con VirusTotal, Suricata y respuesta activa & Copias 3-2-1 con una copia desconectada o inmutable, NAS en una red aislada y actualizaciones al día & \rmedio \\
+    \textbf{R1} & Sysmon (procesos, acceso a LSASS, borrado de instantáneas), FIM con inteligencia de amenazas, Suricata y respuesta activa & Copias 3-2-1 con un segundo disco externo que se alterna con el primero, de modo que uno esté siempre desconectado y fuera de la sede, y actualizaciones al día & \rmedio \\
     \textbf{R2} & Playbook de fraude por correo y simulacros de phishing & Verificación telefónica de todo cambio de cuenta bancaria, doble autorización de pagos y SPF, DKIM y DMARC & \rmedio \\
     \rowcolor{filaalterna}
     \textbf{R3} & Alertas de fuerza bruta (evento 4625 y \texttt{sshd}), inicios de sesión anómalos y bloqueo por respuesta activa & Retirar RDP de Internet: VPN con doble factor para la gestoría, cuentas nominativas y horario restringido & \rmedio \\
-    \textbf{R4} & Detección del adjunto o enlace descargado (FIM y VirusTotal) y plan de concienciación & Doble factor en el correo y alertas del proveedor ante reglas de reenvío o accesos desde otros países & \rmedio \\
+    \textbf{R4} & Detección del adjunto o enlace descargado (FIM e inteligencia de amenazas) y plan de concienciación & Doble factor en el correo y alertas del proveedor ante reglas de reenvío o accesos desde otros países & \rmedio \\
     \rowcolor{filaalterna}
     \textbf{R5} & FIM sobre las carpetas de liquidaciones y alertas de Suricata por conexiones salientes anómalas & Permisos mínimos por carpeta y cifrado de las copias & \rmedio \\
     \textbf{R6} & Suricata entre VLAN y política de denegación por defecto en OPNsense & Red de la almazara en una VLAN propia y acceso del fabricante controlado y registrado & \rmedio \\
@@ -713,7 +713,7 @@ Según MAGERIT, cada riesgo puede \emph{mitigarse} con salvaguardas, \emph{trans
 
 A partir de la matriz se seleccionan los tres incidentes que el SOC debe detectar y a los que debe responder en primer lugar. Se han aplicado tres criterios: que agrupen los riesgos de nivel más alto, que sean frecuentes en el sector según el panorama de amenazas de ENISA (2025) y los antecedentes de la comarca, y que puedan reproducirse y detectarse en el laboratorio.
 
-\textbf{1. Ransomware} (R1, con R5 y R6 como efectos asociados). Es el incidente de mayor impacto: cifraría a la vez el servidor, los puestos y, en la situación actual, las copias del NAS, y detendría la recepción de aceituna en plena campaña, como le ocurrió a la otra cooperativa de la comarca. La presión de la campaña hace que la víctima esté más dispuesta a pagar, lo que convierte al sector en un objetivo atractivo. Además, los grupos actuales practican la doble extorsión: antes de cifrar roban los datos (R5) y amenazan con publicarlos. En Oleosierra, la cadena típica sería la entrada por phishing o por el escritorio remoto, el robo de credenciales, el movimiento lateral por la red plana, el borrado de las copias y, por último, el cifrado. Los escenarios E5 a E7 de la sección~\ref{sec:validacion} reproducen distintas fases de esta cadena.
+\textbf{1. Ransomware} (R1, con R5 y R6 como efectos asociados). Es el incidente de mayor impacto: cifraría a la vez el servidor, los puestos y, en la situación actual, las copias del disco externo, y detendría la recepción de aceituna en plena campaña, como le ocurrió a la otra cooperativa de la comarca. La presión de la campaña hace que la víctima esté más dispuesta a pagar, lo que convierte al sector en un objetivo atractivo. Además, los grupos actuales practican la doble extorsión: antes de cifrar roban los datos (R5) y amenazan con publicarlos. En Oleosierra, la cadena típica sería la entrada por phishing o por el escritorio remoto, el robo de credenciales, el movimiento lateral por la red plana, el borrado de las copias y, por último, el cifrado. Los escenarios E5 a E7 de la sección~\ref{sec:validacion} reproducen distintas fases de esta cadena.
 
 \textbf{2. Phishing y fraude por correo} (R2 y R4). Es el incidente más probable: ya se ha intentado en la cooperativa, no requiere conocimientos técnicos avanzados y funciona contra cualquier organización que pague facturas. Presenta dos variantes. En la primera, el correo contiene un adjunto o un enlace malicioso que da al atacante acceso a un equipo o roba sus credenciales, y es la puerta de entrada de los otros dos incidentes. En la segunda, el fraude del proveedor suplantado, no hay ningún fichero malicioso: basta con convencer a una persona de que cambie la cuenta de pago, por lo que su detección depende sobre todo de los procedimientos y de la formación. El escenario E4 reproduce la primera variante; la segunda se aborda con el playbook correspondiente y con el simulacro del plan de concienciación.
 
@@ -757,8 +757,8 @@ La Tabla~\ref{tab:incidentes} resume cada incidente con sus técnicas de MITRE A
     \rowcolor{cabecera}
     \cab{Incidente} & \cab{Riesgos} & \cab{Técnicas ATT\&CK} & \cab{Fuentes de detección} & \cab{Escenarios} & \cab{Playbook} \\
     \rowcolor{filaalterna}
-    \textbf{Ransomware} & R1, R5, R6 & T1059.001, T1003.001, T1021.002, T1490, T1486 & Sysmon, FIM con VirusTotal, Suricata y respuesta activa & E5 a E7 & 1 \\
-    \textbf{Phishing y fraude por correo} & R2, R4 & T1566.001, T1566.002, T1656 & FIM con VirusTotal, Sysmon y avisos del personal & E4 & 2 \\
+    \textbf{Ransomware} & R1, R5, R6 & T1059.001, T1003.001, T1021.002, T1490, T1486 & Sysmon, FIM con inteligencia de amenazas, Suricata y respuesta activa & E5 a E7 & 1 \\
+    \textbf{Phishing y fraude por correo} & R2, R4 & T1566.001, T1566.002, T1656 & FIM con inteligencia de amenazas, Sysmon y avisos del personal & E4 & 2 \\
     \rowcolor{filaalterna}
     \textbf{Acceso no autorizado} & R3, R4, R8 & T1133, T1110, T1078, T1021.001 & Eventos 4624 y 4625, registros de \texttt{sshd}, Suricata y respuesta activa & E2 y E3 & 3 \\
     \reglainf
@@ -770,7 +770,7 @@ La Tabla~\ref{tab:incidentes} resume cada incidente con sus técnicas de MITRE A
 \label{sec:arquitectura}
 \subsection{Visión general}
 
-La solución se despliega en un único servidor físico con Proxmox VE (Figura~\ref{fig:arquitectura}). OPNsense actúa como única puerta de enlace: separa la red del laboratorio de la red exterior (WAN) y enruta y filtra el tráfico entre cuatro VLAN, que viajan por un \emph{bridge} con soporte de VLAN. Suricata inspecciona el tráfico de las interfaces internas, y todos los eventos (los de los agentes instalados en los equipos y los del propio cortafuegos) convergen en Wazuh. Wazuh consulta la reputación de los ficheros sospechosos en VirusTotal y envía las alertas relevantes al modelo de lenguaje local, cuyo análisis vuelve al panel para que el analista decida.
+La solución se despliega en un único servidor físico con Proxmox VE (Figura~\ref{fig:arquitectura}). OPNsense actúa como única puerta de enlace: separa la red del laboratorio de la red exterior (WAN) y enruta y filtra el tráfico entre cuatro VLAN, que viajan por un \emph{bridge} con soporte de VLAN. Suricata inspecciona el tráfico de las interfaces internas, y todos los eventos (los de los agentes instalados en los equipos y los del propio cortafuegos) convergen en Wazuh. Wazuh compara los ficheros nuevos con su base de indicadores de amenazas (Wazuh CTI) y envía las alertas relevantes al modelo de lenguaje local, cuyo análisis vuelve al panel para que el analista decida.
 
 \begin{figure}[htbp]
 \centering
@@ -798,17 +798,18 @@ La solución se despliega en un único servidor físico con Proxmox VE (Figura~\
   \node[rotulo] (r99) at (12.9,0) {VLAN 99 · Atacante\\[1pt]{\ttfamily\mdseries\tiny 10.10.99.0/24 · aislada}};
 
   % ---- Equipos (cada uno debajo de su rótulo o del equipo anterior) ----
-  \node[equipo, below=4mm of r10]    (wazuh)  {\textbf{wazuh-aio} · .10\\[1pt]Wazuh 4.14 (Docker)\\[1pt]{\tiny manager · indexer · panel}};
+  \node[equipo, below=4mm of r10]    (wazuh)  {\textbf{wazuh-aio} · .10\\[1pt]Wazuh 5.0 (Docker)\\[1pt]{\tiny manager · indexer · panel}};
   \node[equipo, below=8mm of wazuh]  (ollama) {\textbf{ollama} · .20\\[1pt]Ollama + LLM 7--8B\\[1pt]{\tiny API REST :11434}};
-  \node[equipo, below=4mm of r20]    (win11)  {\textbf{win11} · .11\\[1pt]Windows 11 Pro\\[1pt]{\tiny Sysmon · FIM $\rightarrow$ VirusTotal}};
+  \node[equipo, below=4mm of r20]    (win11)  {\textbf{win11} · .101\\[1pt]Windows 11 Pro\\[1pt]{\tiny Sysmon · FIM · respuesta activa}};
   \node[equipo, below=8mm of win11]  (winsrv) {\textbf{winsrv} · .12\\[1pt]Windows Server 2022\\[1pt]{\tiny Sysmon · eventos 4625}};
-  \node[equipo, below=4mm of r30]    (web)    {\textbf{ubuntu-web} · .10\\[1pt]Ubuntu Server 24.04\\[1pt]{\tiny web + SSH · respuesta activa}};
+  \node[equipo, draw=acento, line width=1.1pt, below=8mm of winsrv] (admin) {\textbf{pc-administrador} · .50\\[1pt]Windows 10 (VM 566)\\[1pt]{\tiny administración del SOC}};
+  \node[equipo, below=4mm of r30]    (web)    {\textbf{ubuntu-web} · .101\\[1pt]Ubuntu Server 24.04\\[1pt]{\tiny web + SSH · respuesta activa}};
   \node[equipo, below=4mm of r99]    (kali)   {\textbf{kali} · .10\\[1pt]Kali Linux\\[1pt]{\tiny nmap · hydra}};
 
   % ---- Zonas: se ajustan automáticamente a su contenido ----
   \begin{scope}[on background layer]
     \node[zona, fit=(r10)(wazuh)(ollama)] (z10) {};
-    \node[zona, fit=(r20)(win11)(winsrv)] (z20) {};
+    \node[zona, fit=(r20)(win11)(winsrv)(admin)] (z20) {};
     \node[zona, fit=(r30)(web)]           (z30) {};
     \node[zona, fit=(r99)(kali)]          (z99) {};
   \end{scope}
@@ -820,7 +821,7 @@ La solución se despliega en un único servidor físico con Proxmox VE (Figura~\
   \coordinate (tr) at (0,1.45);
   \draw[tinta, line width=2pt] ($(z10.north west |- tr)+(0.3,0)$) -- ($(z99.north east |- tr)+(-0.3,0)$);
   \foreach \z in {z10,z20,z30,z99} \draw[enlace] (\z.north) -- (\z.north |- tr);
-  \node[nota, anchor=south east] at ($(z99.north east |- tr)+(-0.3,0)$) {vmbr1 · trunk 802.1Q (VLAN 10/20/30/99)};
+  \node[nota, anchor=south east] at ($(z99.north east |- tr)+(-0.3,0)$) {vmbr32 · trunk 802.1Q (VLAN 10/20/30/99)};
 
   % ---- Cortafuegos ----
   \node[equipo, fill=acento, text=white, text width=4.8cm, minimum height=1.0cm] (fw) at (6.45,2.75)
@@ -829,20 +830,21 @@ La solución se despliega en un único servidor físico con Proxmox VE (Figura~\
 
   % ---- Exterior ----
   \node[externo] (inet) at (6.45,4.75) {Internet / red del centro\\[1pt]{\tiny WAN · vmbr0}};
-  \node[externo] (vt)   at (12.1,4.75) {\textbf{VirusTotal API v3}\\[1pt]{\tiny reputación de hashes}};
+  \node[externo] (cti)  at (12.1,4.75) {\textbf{Wazuh CTI}\\[1pt]{\tiny indicadores de amenazas}};
   \draw[enlace] (inet) -- (fw);
-  \draw[flujo] (fw.east) -| node[nota, pos=0, anchor=south west, xshift=3pt] {hashes · 443/TCP} (vt.south);
+  \draw[flujo] (fw.east) -| node[nota, pos=0, anchor=south west, xshift=3pt] {descarga · 443/TCP} (cti.south);
 
   % ---- Leyenda de flujos (debajo de las VLAN 30 y 99) ----
   \node[draw=borde, fill=fondo, rounded corners=2pt, anchor=north, text width=7.9cm,
         align=left, font=\sffamily\tiny, inner sep=5pt] (leyenda)
         at ($(z30.south)!0.5!(z99.south)+(0,-0.4)$)
-    {\textbf{\color{acento}Flujos principales (controlados por OPNsense)}\\[3pt]
-     Agentes $\rightarrow$ wazuh-aio: 1514/TCP (eventos) y 1515/TCP (registro)\\[1pt]
-     OPNsense y Suricata $\rightarrow$ wazuh-aio: syslog 514/UDP\\[1pt]
-     wazuh-aio $\rightarrow$ ollama: 11434/TCP (solo desde 10.10.10.10)\\[1pt]
-     wazuh-aio $\rightarrow$ VirusTotal: 443/TCP (solo hashes)\\[1pt]
-     Kali $\rightarrow$ VLAN 20 y 30: tráfico de ataque inspeccionado por Suricata};
+    {\textbf{\color{acento}Flujos principales}\\[3pt]
+     pc-administrador $\rightarrow$ todas las VLAN: administración (panel, SSH y OPNsense)\\[1pt]
+     Agentes de VLAN 20 y 30 $\rightarrow$ wazuh-aio: 1517/TCP (inscripción y eventos)\\[1pt]
+     Suricata (OPNsense) $\rightarrow$ wazuh-aio: alertas por syslog, 514/UDP\\[1pt]
+     wazuh-aio $\rightarrow$ Internet: 80 y 443/TCP (Wazuh CTI y actualizaciones)\\[1pt]
+     Kali $\rightarrow$ VLAN 20 y 30: ataques de prueba inspeccionados por Suricata\\[1pt]
+     wazuh-aio $\rightarrow$ ollama: 11434/TCP, dentro de la VLAN 10 (no pasa por OPNsense)};
 
   % ---- Host Proxmox: rodea todo lo que se ejecuta en el servidor ----
   \begin{scope}[on background layer]
@@ -872,7 +874,7 @@ Cada VLAN representa una zona de la red de la cooperativa (Tabla~\ref{tab:vlan})
     \cab{VLAN} & \cab{Red} & \cab{Equipos y función} \\
     \rowcolor{filaalterna}
     \textbf{10 · SOC} & 10.10.10.0/24 & SIEM (wazuh-aio) y servidor de IA (ollama) \\
-    \textbf{20 · Endpoints Windows} & 10.10.20.0/24 & Puesto de usuario y servidor Windows: red de oficina \\
+    \textbf{20 · Endpoints Windows} & 10.10.20.0/24 & Puesto de usuario (win11), servidor Windows (winsrv) y equipo de administración (pc-administrador): red de oficina \\
     \rowcolor{filaalterna}
     \textbf{30 · Servidores} & 10.10.30.0/24 & Servidor Linux con servicios web y SSH \\
     \textbf{99 · Atacante} & 10.10.99.0/24 & Kali Linux, aislada del SOC \\
@@ -880,33 +882,44 @@ Cada VLAN representa una zona de la red de la cooperativa (Tabla~\ref{tab:vlan})
   \end{tabularx}
 \end{table}
 
-OPNsense aplica una política de \textbf{denegación por defecto}: solo se permiten los flujos imprescindibles y se registra todo lo demás (Tabla~\ref{tab:politica}). La red del SOC es la más protegida: el modelo de lenguaje solo es accesible desde el SIEM, y la máquina atacante no puede alcanzar ningún equipo de monitorización.
+OPNsense aplica una política de \textbf{denegación por defecto}: solo se permiten los flujos de la Tabla~\ref{tab:politica} y lo que se bloquea queda registrado. Las reglas se evalúan en la interfaz por la que entra el tráfico, en orden, y se aplica la primera que coincide.
 
 \begin{table}[H]
   \centering
-  \caption{Política de filtrado entre VLAN en OPNsense}
+  \caption{Política de filtrado de OPNsense}
   \label{tab:politica}
   \footnotesize
-  \estilotabla[1.5]
-  \begin{tabularx}{\linewidth}{P{1.05} P{0.85} P{0.95} P{0.75} P{1.4}}
+  \estilotabla[1.4]
+  \begin{tabularx}{\linewidth}{P{1.0} P{1.05} P{0.85} P{0.7} P{1.4}}
     \reglasup
     \rowcolor{cabecera}
     \cab{Origen} & \cab{Destino} & \cab{Puerto / servicio} & \cab{Acción} & \cab{Justificación} \\
     \rowcolor{filaalterna}
-    VLAN 20 y 30 (agentes) & wazuh-aio & 1514 y 1515/TCP & Permitir & Envío de eventos y registro de agentes \\
-    OPNsense & wazuh-aio & 514/UDP (syslog) & Permitir & Registros del cortafuegos y alertas de Suricata \\
+    pc-administrador (10.10.20.50) & Cualquiera & Cualquiera & Permitir y registrar & Único equipo de administración: panel de Wazuh, SSH y OPNsense \\
+    Cada VLAN & OPNsense (.1 de su VLAN) & 53/TCP-UDP y 123/UDP & Permitir & DNS y hora \\
     \rowcolor{filaalterna}
-    Equipo de administración (VLAN 10) & wazuh-aio & 443/TCP & Permitir & Acceso al panel de Wazuh \\
-    wazuh-aio & ollama & 11434/TCP & Permitir & API del modelo; inaccesible desde otras VLAN \\
+    wazuh-aio & Internet & 80 y 443/TCP & Permitir & Wazuh CTI y actualizaciones \\
+    VLAN 20 y 30 & wazuh-aio & 1517/TCP & Permitir & Inscripción de los agentes y envío de eventos \\
     \rowcolor{filaalterna}
-    wazuh-aio & Internet (VirusTotal) & 443/TCP & Permitir & Consulta de hashes y actualizaciones \\
-    VLAN 99 (Kali) & VLAN 20 y 30 & Servicios expuestos & Permitir (solo en pruebas) & Escenarios de ataque inspeccionados por Suricata \\
+    VLAN 20 y 30 & Internet & Cualquiera & Permitir & Navegación y actualizaciones; no incluye las redes privadas \\
+    VLAN 99 (Kali) & VLAN 10 (SOC) & Cualquiera & Denegar y registrar & Proteger la infraestructura de monitorización \\
     \rowcolor{filaalterna}
-    VLAN 99 (Kali) & VLAN 10 (SOC) & Cualquiera & Denegar & Proteger la infraestructura de monitorización \\
-    Cualquier VLAN & Cualquier destino & Resto & Denegar y registrar & Mínimo privilegio y trazabilidad \\
+    VLAN 99 (Kali) & VLAN 20 y 30 & Cualquiera & Permitir (solo para pruebas) & Escenarios de ataque inspeccionados por Suricata \\
+    Cualquier VLAN & Cualquiera & Resto & Denegar y registrar & Mínimo privilegio y trazabilidad \\
+    \rowcolor{filaalterna}
+    Red del centro (10.6.0.0/16) & OPNsense (WAN) & 443/TCP & Permitir (solo laboratorio) & Acceso inicial a la interfaz web \\
     \reglainf
   \end{tabularx}
 \end{table}
+
+De esta política se deduce quién llega a cada zona:
+\begin{itemize}
+  \item \textbf{A la red del SOC} solo entran los agentes, por el puerto 1517, y \texttt{pc-administrador}. Ningún otro equipo puede abrir el panel de Wazuh ni conectarse por SSH a \texttt{wazuh-aio}.
+  \item \textbf{La máquina atacante} no alcanza el SOC ni Internet, solo las VLAN 20 y 30.
+  \item \textbf{Las VLAN 20 y 30} no se comunican entre sí, salvo desde \texttt{pc-administrador}.
+\end{itemize}
+
+Dos flujos del diagrama no necesitan regla. Las alertas de Suricata las envía el propio OPNsense, y las reglas anteriores filtran lo que entra por sus interfaces, no lo que él origina. El tráfico entre \texttt{wazuh-aio} y \texttt{ollama} no sale de la VLAN~10, así que el cortafuegos no lo ve: el acceso al modelo se limitará en la propia máquina \texttt{ollama}.
 
 \subsection{Componentes tecnológicos}
 
@@ -927,12 +940,12 @@ Todos los componentes son gratuitos o de código abierto, lo que elimina el cost
     \textbf{OPNsense} & 26.x (rama estable) & Cortafuegos, enrutamiento entre VLAN, DHCP y DNS; envía sus registros a Wazuh por syslog \\
     \rowcolor{filaalterna}
     \textbf{Suricata} & Integrado en OPNsense & Detección de intrusiones en red con reglas ET Open: primero como IDS y después como IPS \\
-    \textbf{Wazuh} & 4.14.x (Docker, nodo único) & SIEM/XDR: decodificadores y reglas, FIM, evaluación de configuración, detección de vulnerabilidades, MITRE ATT\&CK y respuesta activa \\
+    \textbf{Wazuh} & 5.0.0 (Docker, nodo único) & SIEM/XDR: decodificadores y reglas, FIM, evaluación de configuración, detección de vulnerabilidades, MITRE ATT\&CK y respuesta activa \\
     \rowcolor{filaalterna}
     \textbf{Docker Engine y Compose} & Versión estable & Despliegue reproducible del manager, el indexer y el dashboard con volúmenes persistentes \\
     \textbf{Sysmon} & Versión vigente & Telemetría avanzada de Windows: procesos, conexiones de red, registro y acceso a procesos sensibles \\
     \rowcolor{filaalterna}
-    \textbf{VirusTotal API v3} & API pública & Reputación de los hashes de los ficheros detectados por la monitorización de integridad \\
+    \textbf{Wazuh CTI} & Open Feed (incluido en Wazuh) & Indicadores de amenazas con los que se comparan los hashes de los ficheros detectados por la monitorización de integridad \\
     \textbf{Ollama y LLM} & Modelo de 7--8B cuantizado & Análisis y explicación de alertas en local mediante su API REST \\
     \rowcolor{filaalterna}
     \textbf{Kali Linux y Atomic Red Team} & Versiones vigentes & Generación controlada de actividad maliciosa alineada con MITRE ATT\&CK \\
@@ -950,17 +963,17 @@ Las fuentes de eventos son:
 \begin{itemize}
   \item \textbf{Agentes de Windows} (win11 y winsrv): registros de seguridad, como los inicios de sesión fallidos (evento 4625), y la telemetría de Sysmon.
   \item \textbf{Agente de Linux} (ubuntu-web): registros del sistema y de autenticación (\texttt{sshd}).
-  \item \textbf{OPNsense y Suricata}: registros del cortafuegos y alertas del IDS, recibidos por syslog.
-  \item \textbf{VirusTotal}: resultado de la consulta de reputación de los ficheros nuevos o modificados.
+  \item \textbf{OPNsense y Suricata}: alertas del IDS, recibidas por syslog. Los registros del cortafuegos se añadirán por la misma vía.
+  \item \textbf{Wazuh CTI}: coincidencias entre los hashes de los ficheros nuevos o modificados y los indicadores de amenazas conocidos.
 \end{itemize}
 
 \subsection{Telemetría de endpoints: Sysmon}
 
-Los registros nativos de Windows no recogen con detalle lo que ejecuta un atacante. Sysmon, de Microsoft Sysinternals, añade eventos de creación de procesos con su línea de comandos (evento~1), conexiones de red (evento~3), acceso a la memoria de otros procesos, como LSASS (evento~10), y modificaciones del registro (evento~13). Se parte de una configuración comunitaria contrastada (SwiftOnSecurity o sysmon-modular), que filtra el ruido habitual del sistema y conserva los eventos útiles para la detección.
+Los registros nativos de Windows no recogen con detalle lo que ejecuta un atacante. Sysmon, de Microsoft Sysinternals, añade eventos de creación de procesos con su línea de comandos (evento~1), conexiones de red (evento~3), acceso a la memoria de otros procesos, como LSASS (evento~10), y modificaciones del registro (evento~13). Se parte de una configuración comunitaria contrastada (la de SwiftOnSecurity), que filtra el ruido habitual del sistema y conserva los eventos útiles para la detección.
 
 \subsection{Detección de intrusiones: Suricata}
 
-Suricata, integrado en OPNsense, inspecciona el tráfico de las interfaces internas, es decir, el que circula entre las VLAN. Utiliza el conjunto de reglas \textbf{ET Open} de Emerging Threats, que detecta escaneos, ataques a servicios, tráfico de malware conocido y comunicaciones con infraestructuras maliciosas, y se actualiza de forma programada desde el propio cortafuegos. Sus alertas llegan a Wazuh por syslog.
+Suricata, integrado en OPNsense, inspecciona el tráfico de las interfaces internas, es decir, el que circula entre las VLAN. Utiliza el conjunto de reglas \textbf{ET Open} de Emerging Threats, que detecta escaneos, ataques a servicios, tráfico de malware conocido y comunicaciones con infraestructuras maliciosas, y se actualiza de forma programada desde el propio cortafuegos. Sus alertas salen de OPNsense por syslog hacia un recolector de \texttt{wazuh-aio}, donde las lee un agente de Wazuh.
 
 Suricata se activa primero en modo \textbf{IDS}, que solo alerta, para identificar y ajustar las reglas que generan falsos positivos. Una vez ajustadas, pasa a modo \textbf{IPS}, en el que bloquea en línea el tráfico malicioso. Así se evita que el sistema de prevención corte tráfico legítimo, algo especialmente grave en plena campaña.
 
@@ -969,87 +982,56 @@ Suricata se activa primero en modo \textbf{IDS}, que solo alerta, para identific
 La propuesta combina dos fuentes de inteligencia de amenazas:
 \begin{itemize}
   \item \textbf{ET Open}, en la red: las firmas de Suricata incorporan indicadores de amenazas conocidas.
-  \item \textbf{VirusTotal}, en los equipos: cuando la monitorización de integridad detecta un fichero nuevo o modificado en un directorio de riesgo, Wazuh envía su hash a VirusTotal. Si varios motores antivirus lo identifican como malicioso, se genera una alerta y la respuesta activa elimina el fichero.
+  \item \textbf{Wazuh CTI}, en los equipos: cuando la monitorización de integridad detecta un fichero nuevo o modificado en un directorio de riesgo, Wazuh compara su hash con una base de indicadores de amenazas. Si coincide, se genera un hallazgo de nivel alto y la respuesta activa elimina el fichero.
 \end{itemize}
 
-La API pública de VirusTotal limita las consultas a 4 por minuto y 500 al día, por lo que solo se monitorizan los directorios de mayor riesgo (Descargas y carpetas temporales). Además, sus condiciones de uso no permiten emplearla en servicios comerciales, de modo que en la implantación real en la cooperativa habría que contratar la API de pago o sustituirla por una fuente gratuita que lo permita. Esta decisión se tiene en cuenta en la estimación de costes.
+Wazuh CTI reúne indicadores de varias fuentes, entre ellas ThreatFox, de abuse.ch. La base se guarda en el propio servidor y se actualiza cada hora, por lo que no hay límite de consultas ni se envían hashes a terceros. Se utiliza el canal gratuito (\emph{Open Feed}); el de pago recibe antes los indicadores nuevos. Una base de este tipo solo reconoce ficheros ya catalogados: que no haya coincidencia no significa que un fichero sea limpio. Por eso se combina con el antivirus de los equipos, Sysmon y las reglas de comportamiento.
 
 % ---------------------------------------------------------------------
 \section{Implantación en laboratorio}
 \label{sec:implantacion}
 
-Esta sección describe cómo se ha construido en el laboratorio la arquitectura de la sección~\ref{sec:arquitectura}. Se explica qué se ha hecho, por qué y cómo se ha comprobado que funciona. El procedimiento paso a paso, con todos los comandos, se recoge en el manual de implantación que se entrega como documento independiente; las capturas que lo acreditan están en el anexo~\ref{anx:capturas} y los ficheros de configuración, en el anexo~\ref{anx:configuracion}.
+Esta sección describe cómo se ha construido en el laboratorio la arquitectura de la sección~\ref{sec:arquitectura} y qué objetivos específicos de la sección~1.3 se han cumplido con cada fase. El procedimiento paso a paso se recoge en el manual de implantación, que se entrega como documento independiente; las capturas están en el anexo~\ref{anx:capturas} y los ficheros de configuración, en el anexo~\ref{anx:configuracion}.
 
 \subsection{Metodología}
 \label{sub:metodologia}
 
-La implantación se ha organizado en ocho fases que siguen el orden de las dependencias entre componentes: no se puede filtrar el tráfico de una VLAN que no existe ni recoger los eventos de un agente si el SIEM no está en marcha. Cada fase termina con un \textbf{hito de verificación}, una prueba objetiva que demuestra que el componente funciona antes de construir nada sobre él. Si el hito no se supera, no se avanza a la fase siguiente; así, cuando aparece un fallo, se sabe que está en lo último que se ha añadido y no en una capa anterior.
-
-Se han aplicado además tres principios de trabajo:
-\begin{itemize}
-  \item \textbf{Punto de restauración por fase.} Al superar cada hito, se crea en Proxmox una instantánea (\emph{snapshot}) de las máquinas afectadas. Si una configuración posterior estropea el sistema, se vuelve al último estado bueno en segundos en lugar de reinstalar.
-  \item \textbf{Configuración reproducible.} Siempre que es posible, la configuración se guarda como fichero (el \texttt{docker-compose.yml} de Wazuh, el \texttt{ossec.conf} de los agentes, las reglas propias y la exportación de OPNsense) en lugar de hacerse solo a mano desde una interfaz gráfica. Así se puede reconstruir el laboratorio y trasladar la configuración a la cooperativa.
-  \item \textbf{Evidencias en cada hito.} Cada verificación se documenta con una captura o con la salida del comando que la prueba, que se incorpora al anexo~\ref{anx:capturas}.
-\end{itemize}
-
-La Tabla~\ref{tab:fases} recoge las fases, el trabajo de cada una y su hito de verificación.
+La implantación se organiza en ocho fases que siguen el orden de las dependencias entre componentes: no se puede filtrar el tráfico de una VLAN que no existe ni recoger los eventos de un agente si el SIEM no está en marcha. Cada fase se comprueba antes de construir sobre ella y deja cumplido uno de los objetivos específicos (OE) de la sección~1.3, como recoge la Tabla~\ref{tab:fases}. Al terminar cada fase se crea en Proxmox una instantánea de las máquinas afectadas para poder volver a un estado correcto, y la configuración se conserva como fichero siempre que es posible, de modo que el laboratorio pueda reconstruirse y trasladarse a la cooperativa.
 
 \begin{table}[H]
   \centering
-  \caption{Fases de la implantación y hitos de verificación}
+  \caption{Fases de la implantación y objetivos específicos cumplidos}
   \label{tab:fases}
   \footnotesize
   \estilotabla[1.5]
   \begin{tabularx}{\linewidth}{P{0.6} P{1.45} P{1.5} P{0.45}}
     \reglasup
     \rowcolor{cabecera}
-    \cab{Fase} & \cab{Trabajo realizado} & \cab{Hito de verificación} & \cab{Sección} \\
+    \cab{Fase} & \cab{Trabajo realizado} & \cab{Objetivo cumplido} & \cab{Sección} \\
     \rowcolor{filaalterna}
-    \textbf{F1 · Host} & Instalación de Proxmox VE, almacenamiento y bridges \texttt{vmbr0} (WAN) y \texttt{vmbr1} (troncal con VLAN) & Panel web de Proxmox accesible y bridges creados con soporte de VLAN & \ref{sub:proxmox} \\
-    \textbf{F2 · Red y perímetro} & Máquina de OPNsense, interfaces VLAN, DHCP, DNS, NTP y reglas del cortafuegos & Cada VLAN obtiene dirección y salida a Internet; la VLAN 99 no alcanza la VLAN 10 & \ref{sub:opnsense} \\
+    \textbf{F1 · Host} & Proxmox VE (nodo \texttt{marisma004}) y bridges \texttt{vmbr0} (WAN) y \texttt{vmbr32} (troncal con VLAN) & \textbf{OE2.} Infraestructura virtual con la red segmentada en cuatro VLAN & \ref{sub:proxmox} \\
+    \textbf{F2 · Red y perímetro} & OPNsense con interfaces VLAN, DHCP, DNS, NTP, reglas de filtrado y Suricata en modo IDS & \textbf{OE3.} Cortafuegos con mínimo privilegio y Suricata con reglas ET Open & \ref{sub:opnsense} \\
     \rowcolor{filaalterna}
-    \textbf{F3 · Equipos} & Creación de las máquinas Windows, Linux y Kali en su VLAN & Todas las máquinas reciben su dirección reservada y resuelven nombres; instantánea \emph{base} & \ref{sub:maquinas} \\
-    \textbf{F4 · SIEM} & Wazuh en Docker con certificados propios & Los tres contenedores en estado correcto y panel accesible por HTTPS & \ref{sub:wazuhdocker} \\
+    \textbf{F3 · Equipos} & Máquinas Windows, Linux y Kali, cada una en su VLAN & \textbf{OE2.} Máquinas del laboratorio desplegadas en sus VLAN & \ref{sub:maquinas} \\
+    \textbf{F4 · SIEM} & Wazuh en Docker con certificados propios & \textbf{OE4.} Wazuh desplegado en un nodo único sobre Docker & \ref{sub:wazuhdocker} \\
     \rowcolor{filaalterna}
-    \textbf{F5 · Fuentes de eventos} & Agentes de Windows y Linux, Sysmon, syslog de OPNsense y Suricata en modo IDS & Agentes activos y un evento de prueba de cada fuente visible en el panel & \ref{sub:agentes} \\
-    \textbf{F6 · Detección y respuesta} & FIM con VirusTotal, respuesta activa y reglas propias & El fichero EICAR se detecta y se elimina; las reglas propias se disparan con eventos de prueba & \ref{sub:virustotal}, \ref{sub:reglas} \\
+    \textbf{F5 · Fuentes de eventos} & Agentes de Windows y Linux, Sysmon, syslog de OPNsense y Suricata & \textbf{OE4.} Eventos de todas las fuentes centralizados en Wazuh & \ref{sub:agentes} \\
+    \textbf{F6 · Detección y respuesta} & FIM con inteligencia de amenazas, respuesta activa y reglas propias & \textbf{OE5.} Detección de ficheros maliciosos y eliminación por respuesta activa & \ref{sub:malware}, \ref{sub:reglas} \\
     \rowcolor{filaalterna}
-    \textbf{F7 · Triaje con IA} & Ollama, modelo seleccionado e integración con Wazuh & Una alerta de prueba vuelve al panel con su análisis; si Ollama no responde, la alerta llega igualmente & \ref{sec:ia} \\
-    \textbf{F8 · Validación} & Escenarios E1 a E7, ajuste de reglas y paso de Suricata a modo IPS & Resultados registrados y comparados con los criterios de éxito & \ref{sec:validacion} \\
+    \textbf{F7 · Triaje con IA} & Ollama, modelo seleccionado e integración con Wazuh & \textbf{OE6.} Integración con el modelo de lenguaje local y evaluación del triaje & \ref{sec:ia} \\
+    \textbf{F8 · Validación} & Escenarios E1 a E7, ajuste de reglas y paso de Suricata a modo IPS & \textbf{OE7.} Solución validada con siete escenarios y reglas ajustadas & \ref{sec:validacion} \\
     \reglainf
   \end{tabularx}
 \end{table}
 
-Las fases F1 a F3 construyen la infraestructura; F4 a F6, el SOC propiamente dicho; F7 añade la capa de inteligencia artificial, y F8 comprueba el conjunto. Suricata se activa en F5 solo como detector y no pasa a bloquear tráfico hasta F8, una vez ajustados los falsos positivos, por la razón expuesta en la sección~\ref{sec:arquitectura}.
+Las fases F1 a F3 construyen la infraestructura; F4 a F6, el SOC propiamente dicho; F7 añade la inteligencia artificial y F8 comprueba el conjunto. Suricata funciona solo como detector hasta F8, cuando se ajustan los falsos positivos y pasa a bloquear tráfico, por la razón expuesta en la sección~\ref{sec:arquitectura}.
 
 \subsection{Máquinas virtuales y direccionamiento}
 \label{sub:maquinas}
 
-Todo el laboratorio se ejecuta en un único servidor físico. Sus requisitos (Tabla~\ref{tab:host}) se han dimensionado para que las siete máquinas virtuales funcionen a la vez durante los escenarios de ataque, y coinciden con los del servidor que se propone adquirir para la cooperativa en la estimación de costes.
+Todo el laboratorio se ejecuta en un único servidor, dimensionado para que las ocho máquinas funcionen a la vez durante los ataques: 8 núcleos y 16 hilos con VT-x/AMD-V y VT-d/AMD-Vi, 64~GB de memoria, un SSD NVMe de 1~TB, una interfaz Gigabit y, opcionalmente, una GPU NVIDIA con al menos 8~GB de VRAM para acelerar el modelo de lenguaje (sin ella funciona en CPU, más despacio). Son los mismos requisitos del servidor propuesto para la cooperativa en la estimación de costes.
 
-\begin{table}[H]
-  \centering
-  \caption{Requisitos mínimos del servidor físico}
-  \label{tab:host}
-  \footnotesize
-  \estilotabla[1.5]
-  \begin{tabularx}{\linewidth}{P{0.7} P{0.9} P{1.4}}
-    \reglasup
-    \rowcolor{cabecera}
-    \cab{Componente} & \cab{Requisito} & \cab{Justificación} \\
-    \rowcolor{filaalterna}
-    \textbf{Procesador} & 8 núcleos y 16 hilos con VT-x/AMD-V y VT-d/AMD-Vi & Virtualización por hardware; la segunda extensión permite asignar una GPU a una máquina virtual \\
-    \textbf{Memoria} & 64~GB & Suma de la memoria de las máquinas (54~GB) más un margen para Proxmox \\
-    \rowcolor{filaalterna}
-    \textbf{Almacenamiento} & SSD NVMe de 1~TB & Indexación de eventos de Wazuh, discos de las máquinas, instantáneas e imágenes ISO \\
-    \textbf{Red} & Una interfaz Gigabit Ethernet & Las VLAN son internas y viajan por el bridge virtual; solo la WAN usa la interfaz física \\
-    \rowcolor{filaalterna}
-    \textbf{GPU (opcional)} & NVIDIA con al menos 8~GB de VRAM & Acelera el modelo de lenguaje mediante \emph{passthrough}; sin ella, el modelo funciona en CPU, más despacio \\
-    \reglainf
-  \end{tabularx}
-\end{table}
-
-La Tabla~\ref{tab:maquinas} recoge las máquinas virtuales, su sistema operativo, su dirección y los recursos asignados.
+\textbf{Adaptación respecto al diseño.} En la implantación se ha utilizado el nodo \texttt{marisma004} del clúster Proxmox del centro de formación, compartido con otros alumnos, por lo que el hipervisor no se ha instalado desde cero y el bridge troncal se llama \texttt{vmbr32}. Las máquinas se crean en el pool \texttt{ceti06}. En OPNsense el DHCP lo sirve Kea y el rango dinámico de cada VLAN es .100--.199. El resto del diseño no cambia.
 
 \begin{table}[H]
   \centering
@@ -1062,59 +1044,727 @@ La Tabla~\ref{tab:maquinas} recoge las máquinas virtuales, su sistema operativo
     \rowcolor{cabecera}
     \cab{Máquina} & \cab{Sistema operativo} & \cab{VLAN} & \cab{Dirección IP} & \cab{vCPU} & \cab{RAM} & \cab{Disco} \\
     \rowcolor{filaalterna}
-    \textbf{opnsense} & OPNsense 26.x & WAN y troncal & WAN: DHCP del centro; .1 en cada VLAN & 2 & 4~GB & 32~GB \\
+    \textbf{opnsense} & OPNsense 26.x & WAN y troncal & WAN: DHCP del centro (10.4.0.41); .1 en cada VLAN & 2 & 4~GB & 32~GB \\
     \textbf{wazuh-aio} & Ubuntu Server 24.04 LTS con Docker & 10 & 10.10.10.10 & 4 & 16~GB & 150~GB \\
     \rowcolor{filaalterna}
     \textbf{ollama} & Ubuntu Server 24.04 LTS & 10 & 10.10.10.20 & 6 & 12~GB & 100~GB \\
-    \textbf{win11} & Windows 11 Pro & 20 & 10.10.20.11 & 2 & 8~GB & 64~GB \\
+    \textbf{win11} & Windows 11 Pro & 20 & 10.10.20.101 & 2 & 8~GB & 64~GB \\
     \rowcolor{filaalterna}
     \textbf{winsrv} & Windows Server 2022 & 20 & 10.10.20.12 & 2 & 8~GB & 64~GB \\
-    \textbf{ubuntu-web} & Ubuntu Server 24.04 LTS & 30 & 10.10.30.10 & 2 & 2~GB & 32~GB \\
+    \textbf{pc-administrador} & Windows 10 & 20 & 10.10.20.50 & 3 & 4~GB & 50~GB \\
     \rowcolor{filaalterna}
+    \textbf{ubuntu-web} & Ubuntu Server 24.04 LTS & 30 & 10.10.30.101 & 2 & 2~GB & 32~GB \\
     \textbf{kali} & Kali Linux (rolling) & 99 & 10.10.99.10 & 2 & 4~GB & 64~GB \\
     \rowcolor{zona}
-    \textbf{Total} & & & & \textbf{20} & \textbf{54~GB} & \textbf{506~GB} \\
+    \textbf{Total} & & & & \textbf{23} & \textbf{58~GB} & \textbf{556~GB} \\
     \reglainf
   \end{tabularx}
 \end{table}
 
-Los recursos se han repartido según el consumo real de cada componente:
-\begin{itemize}
-  \item \textbf{wazuh-aio} recibe más memoria que ninguna otra máquina porque el indexador (basado en OpenSearch) reserva una parte importante de la RAM para su máquina virtual Java y es el componente que más sufre si le falta. Su disco es el mayor porque almacena los índices de alertas y eventos.
-  \item \textbf{ollama} recibe más núcleos porque, sin GPU, la inferencia del modelo se ejecuta en la CPU y su velocidad depende directamente del número de núcleos. Un modelo de 7--8 mil millones de parámetros cuantizado a 4 bits ocupa unos 5~GB, por lo que 12~GB dejan margen para el contexto y el sistema.
-  \item \textbf{win11} necesita firmware UEFI y un TPM~2.0, que Proxmox proporciona de forma virtual. En las máquinas Windows se instalan los controladores VirtIO para el disco y la red y el agente de invitado de QEMU.
-  \item \textbf{opnsense} necesita poca CPU en el laboratorio, pero se le asignan 4~GB porque Suricata carga en memoria las reglas ET Open.
-\end{itemize}
+Los recursos se reparten según el consumo de cada componente. \texttt{wazuh-aio} recibe la mayor memoria y disco porque el indexador (basado en OpenSearch) reserva buena parte de la RAM y almacena los índices de alertas. \texttt{ollama} recibe más núcleos porque, sin GPU, la inferencia se ejecuta en CPU; un modelo de 7--8 mil millones de parámetros cuantizado a 4 bits ocupa unos 5~GB, por lo que 12~GB dejan margen. \texttt{win11} necesita UEFI y TPM~2.0 virtual, que proporciona Proxmox. \texttt{opnsense} necesita poca CPU, pero 4~GB porque Suricata carga en memoria las reglas ET Open.
 
-En total se asignan 20 vCPU sobre 16 hilos físicos. Esta ligera sobreasignación es aceptable porque las cargas no coinciden: la máquina Kali solo se enciende durante las pruebas, y el modelo de lenguaje solo consume CPU cuando analiza una alerta. Los 54~GB de memoria dejan 10~GB para el propio Proxmox. Los discos se crean en un almacenamiento LVM-thin, que solo ocupa el espacio realmente escrito y admite instantáneas; se ha preferido a ZFS porque este reserva una parte importante de la RAM como caché, que en este servidor necesitan las máquinas.
+Las 23 vCPU sobre 16 hilos físicos suponen una ligera sobreasignación aceptable, porque las cargas no coinciden (Kali solo se enciende durante las pruebas y el modelo solo consume CPU al analizar una alerta). Los 58~GB de memoria dejan 6~GB para Proxmox. Los discos usan LVM-thin, que solo ocupa el espacio escrito y admite instantáneas.
 
-El \textbf{plan de direccionamiento} usa el bloque privado 10.10.0.0/16, dividido en una subred /24 por VLAN, en la que el tercer octeto coincide con el identificador de la VLAN (10.10.\emph{20}.0/24 para la VLAN~20). Así, al leer una alerta se sabe de un vistazo de qué zona procede cada dirección. En todas las subredes:
-\begin{itemize}
-  \item la dirección \textbf{.1} es la interfaz de OPNsense, que actúa como puerta de enlace;
-  \item las direcciones se asignan por DHCP desde OPNsense, con una \textbf{reserva por dirección MAC} para cada máquina, de modo que siempre recibe la misma IP pero la configuración está centralizada en un único punto;
-  \item OPNsense resuelve los nombres (DNS con Unbound) y sirve la hora (NTP) a todas las máquinas.
-\end{itemize}
-
-La sincronización horaria merece una mención especial. Un SIEM correlaciona eventos de distintas máquinas por su marca de tiempo; si los relojes difieren unos minutos, una secuencia de ataque puede aparecer desordenada o no llegar a correlacionarse. Por eso, todas las máquinas toman la hora de la misma fuente.
+El \textbf{plan de direccionamiento} usa el bloque 10.10.0.0/16 dividido en una subred /24 por VLAN, con el tercer octeto igual al identificador de la VLAN (10.10.\emph{20}.0/24 para la VLAN~20), de modo que al leer una alerta se sabe de qué zona procede cada dirección. En todas ellas, la dirección .1 es la interfaz de OPNsense (puerta de enlace, DNS con Unbound y NTP) y las máquinas obtienen la suya por DHCP. Tienen dirección fija las que otras usan como destino o como origen en una regla: \texttt{wazuh-aio} y \texttt{pc-administrador}, con una reserva por MAC en OPNsense, y \texttt{winsrv}, configurada en el propio servidor. Todas las máquinas toman la hora de la misma fuente, porque un SIEM correlaciona los eventos por su marca de tiempo y relojes desfasados desordenarían una secuencia de ataque.
 
 \subsection{Proxmox VE y red virtual}
 \label{sub:proxmox}
-\guia{Instalación del host, bridges con soporte de VLAN y snapshots.}
+
+La fase F1 prepara el hipervisor y la red virtual. El nodo \texttt{marisma004} ejecuta Proxmox VE 9.2 sobre dos procesadores Intel Xeon Gold 6138 (80 CPU lógicas) con 503~GiB de memoria, arranca en UEFI y guarda los discos en LVM-thin (Figura~\ref{fig:pve-nodo}). Al ser un nodo compartido, con el 89\,\% de la memoria ya en uso, las máquinas del laboratorio se van encendiendo según las necesita cada fase.
+
+\imagen{images/proxmox_resumen_nodo.png}{Resumen del nodo \texttt{marisma004} de Proxmox VE}{fig:pve-nodo}
+
+El diseño necesita dos bridges. El de la WAN ya existía (\texttt{vmbr0}, sobre la tarjeta física \texttt{eno3}, con la dirección 10.4.0.154/16 de la red del centro) y se reutiliza. El interno se crea como \texttt{vmbr32}, con estos valores:
+\begin{itemize}
+  \item \textbf{Sin dirección IP ni puertos físicos.} Es una red puramente virtual: el hipervisor queda fuera de las redes de los equipos y el tráfico del laboratorio, incluido el de ataque, solo puede salir del servidor a través de OPNsense.
+  \item \textbf{VLAN aware activado.} Permite que viajen tramas 802.1Q y que cada máquina se asigne a una VLAN; OPNsense recibe todas por una única interfaz troncal.
+  \item \textbf{Inicio automático} y un comentario que lo identifica entre los demás bridges del nodo.
+\end{itemize}
+
+En el asistente de Proxmox (\emph{Create: Linux Bridge}) basta con rellenar el nombre, marcar \emph{Autostart} y \emph{VLAN aware}, dejar vacíos los campos de dirección y de \emph{Bridge ports} y escribir el comentario (Figura~\ref{fig:pve-crear}).
+
+\imagen{images/proxmox_crear_bridge.png}{Formulario de creación del bridge \texttt{vmbr32}: sin direcciones ni puertos, con \emph{Autostart} y \emph{VLAN aware}}{fig:pve-crear}
+
+Modificar la red de un nodo exige el permiso \texttt{Sys.\allowbreak Modify}, que la cuenta del alumno (\texttt{ceti06\allowbreak @pve}) no tiene y que afecta a todos los usuarios, por lo que este cambio se realiza con la cuenta de administración (\texttt{root\allowbreak @pam}), limitado a la creación de un único bridge y sin tocar los existentes. Proxmox no aplica el cambio de inmediato: lo deja como \emph{pending change} y muestra la comparación del fichero \texttt{/etc/network/interfaces} antes de aplicarlo. Esa comparación solo contiene el bloque nuevo (\texttt{auto vmbr32}, \texttt{iface vmbr32 inet manual} y \texttt{bridge-ports none}), sin modificar los bridges existentes (Figura~\ref{fig:pve-pend}). El cambio se aplica con \texttt{ifupdown2} (botón \emph{Apply Configuration}) sin reiniciar el nodo.
+
+\imagen{images/proxmox_cambios_pendientes.png}{Cambios pendientes en la red del nodo: el único bloque añadido es el de \texttt{vmbr32}}{fig:pve-pend}
+
+Tras aplicarlo, \texttt{vmbr32} figura como activo, con inicio automático y con la columna \emph{VLAN aware} en «Yes» (Figura~\ref{fig:pve-vlan}).
+
+\imagen{images/proxmox_bridge_vlan_aware.png}{Bridge \texttt{vmbr32} activo y con soporte de VLAN}{fig:pve-vlan}
+
+Con la base de red lista, queda resuelta la primera parte del \textbf{OE2}: existe una red virtual que transporta las cuatro VLAN.
+
 \subsection{OPNsense y Suricata}
 \label{sub:opnsense}
-\guia{Interfaces VLAN, DHCP y DNS, reglas del cortafuegos, pruebas de segmentación y configuración de Suricata.}
+
+La fase F2 crea el cortafuegos que separa las cuatro VLAN, les da dirección, nombres y hora, aplica la política de la Tabla~\ref{tab:politica} y activa Suricata como detector de intrusiones.
+
+\textbf{Máquina e instalación.} La máquina (identificador 597, pool \texttt{ceti06}) usa 2 vCPU, 4~GB de RAM y un disco de 32~GB, con dos tarjetas VirtIO (Figura~\ref{fig:opn-hw}): \texttt{net0} en \texttt{vmbr0}, que es la WAN, y \texttt{net1} en \texttt{vmbr32} \textbf{sin etiqueta de VLAN}, que es el troncal. Al no etiquetarla, OPNsense recibe las tramas de todas las VLAN y es él quien las separa. Se instala con el asistente de la ISO (teclado español, sistema de ficheros UFS por tener un solo disco, sin \emph{swap}) y se asignan \texttt{vtnet0} como WAN, por DHCP, y \texttt{vtnet1} como interfaz interna. La WAN obtiene la dirección 10.4.0.41/16 y el sistema queda con el nombre \texttt{opnsense}, el dominio \texttt{oleosierra.lab} y la zona horaria \texttt{Europe/Madrid}.
+
+\imagen{images/proxmox_vm_opnsense_hardware.png}{Hardware de la máquina \texttt{opnsense}: WAN en \texttt{vmbr0} y troncal en \texttt{vmbr32}}{fig:opn-hw}
+
+Al terminar el arranque, la consola muestra la versión instalada (OPNsense 26.1.6\_2, amd64), la WAN con la dirección que le ha dado el DHCP del centro (10.4.0.41/16) y la LAN con la dirección que trae por defecto (192.168.1.1/24), que se sustituye después por las cuatro VLAN (Figura~\ref{fig:opn-consola}). Desde este menú se asignan las interfaces (opción 1) y se fijan sus direcciones (opción 2); el resto de la configuración se hace desde la interfaz web.
+
+\imagen{images/opnsense_menu_consola.png}{Consola de OPNsense tras la instalación: WAN por DHCP (10.4.0.41/16) y LAN por defecto sobre \texttt{vtnet1}}{fig:opn-consola}
+
+Para la configuración inicial, desde un equipo de la red del centro (10.6.0.0/16), se hacen tres ajustes en la WAN, solo para el laboratorio: desmarcar \emph{Block private networks}, permitir TCP al puerto 443 de la WAN desde esa red y activar \emph{Disable reply-to} en esa regla para que las respuestas salgan por la misma interfaz por la que llegó la petición. Después, el cortafuegos se administra desde \texttt{pc-administrador}, en \texttt{https://10.10.20.1}, y en una implantación real este acceso por la WAN se retiraría.
+
+\textbf{Interfaces VLAN.} Sobre \texttt{vtnet1} se crea un dispositivo VLAN por etiqueta (10, 20, 30 y 99) y se asigna cada uno a una interfaz con IPv4 estática: SOC (10.10.10.1/24), ENDPOINTS (10.10.20.1/24), SERVIDORES (10.10.30.1/24) y ATACANTE (10.10.99.1/24). La vista \emph{Interfaces: Overview} confirma que las cuatro están activas y que la dirección .1 de cada una aparece también en las rutas del propio cortafuegos (Figura~\ref{fig:opn-ifaces}).
+
+\imagen{images/opnsense_interfaces_vlan.png}{Interfaces de OPNsense: WAN por DHCP y las cuatro VLAN (SOC, ENDPOINTS, SERVIDORES y ATACANTE) con IPv4 estática sobre \texttt{vtnet1}}{fig:opn-ifaces}
+
+\textbf{DHCP, DNS y hora.} El servidor DHCP es Kea DHCPv4, con una subred por VLAN, un pool .100--.199 (el tramo .2--.99 queda para las direcciones fijas) y la propia dirección .1 como puerta de enlace, DNS y servidor NTP. Se desactiva antes Dnsmasq, que trae OPNsense por defecto y ocuparía el mismo puerto 67. En los ajustes generales de Kea se activa el servicio en las cuatro interfaces (ATACANTE, ENDPOINTS, SERVIDORES y SOC), con un tiempo de concesión de 86\,400~s (24~horas), la opción \emph{Firewall rules} marcada para que Kea abra automáticamente el tráfico DHCP, y socket de tipo \emph{raw} (Figura~\ref{fig:kea-general}). Después se define una subred por VLAN, cada una con su descripción y su pool (Figura~\ref{fig:kea-subredes}).
+
+\imagen{images/opnsense_kea_general.png}{Ajustes generales de Kea DHCPv4: servicio activo en las cuatro interfaces internas}{fig:kea-general}
+
+\imagen{images/opnsense_kea_subredes.png}{Subredes de Kea: una por VLAN, con pool .100--.199}{fig:kea-subredes}
+
+Unbound ofrece DNS en todas las interfaces, por el puerto 53, y con el tipo de zona local \emph{transparent}, de modo que los nombres locales se resuelven en el cortafuegos y el resto se resuelven de forma recursiva (Figura~\ref{fig:unbound}). DNSSEC y DNS64 quedan desactivados, porque no se necesitan en el laboratorio. El servicio NTP de OPNsense sirve la hora. Las reservas por MAC se crean en F3, al construir cada máquina.
+
+\imagen{images/opnsense_unbound.png}{Configuración de Unbound DNS: activo en todas las interfaces por el puerto 53}{fig:unbound}
+
+\textbf{Reglas del cortafuegos.} OPNsense bloquea por defecto lo que no coincide con una regla y evalúa las reglas en la interfaz de entrada. Se eliminan las dos reglas «permitir todo» de la LAN inicial y se definen alias para las máquinas del SOC, los puertos web (80 y 443), el puerto del agente de Wazuh~5 (1517/TCP, por el que el agente se inscribe y envía sus eventos; los antiguos 1514 y 1515 solo los usan los agentes 4.x y no se abren) y las redes privadas, de modo que negar estas últimas equivale a «Internet». La Tabla~\ref{tab:opn-alias} recoge los alias y la Figura~\ref{fig:opn-alias} los muestra en el panel.
+
+\begin{table}[H]
+  \centering
+  \caption{Alias usados en las reglas}
+  \label{tab:opn-alias}
+  \footnotesize
+  \estilotabla[1.4]
+  \begin{tabularx}{\linewidth}{P{1.0} P{0.6} P{1.4}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Alias} & \cab{Tipo} & \cab{Contenido} \\
+    \rowcolor{filaalterna}
+    \texttt{wazuh\_aio} & Equipo & 10.10.10.10 \\
+    \texttt{ollama} & Equipo & 10.10.10.20 (definido, sin usar en ninguna regla) \\
+    \rowcolor{filaalterna}
+    \texttt{puertos\_web} & Puertos & 80 y 443 \\
+    \texttt{puertos\_agente\_wazuh} & Puertos & 1517 \\
+    \rowcolor{filaalterna}
+    \texttt{redes\_privadas} & Redes & Rangos privados: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\imagen{images/opnsense_alias.png}{Alias definidos en OPNsense; los que empiezan por \texttt{\_\_} los crea el sistema}{fig:opn-alias}
+
+La Tabla~\ref{tab:opn-reglas} detalla las 21 reglas de las interfaces internas, en el orden en que se evalúan y tal como aparecen en \emph{Firewall: Rules} (Figuras~\ref{fig:opn-reglas} y~\ref{fig:opn-reglas2}), más la regla de la WAN (Figura~\ref{fig:opn-reglas-wan}). Cumplen la política de la Tabla~\ref{tab:politica}.
+
+\begin{table}[H]
+  \centering
+  \caption{Reglas implantadas en OPNsense, por orden de evaluación}
+  \label{tab:opn-reglas}
+  \scriptsize
+  \estilotabla[1.3]
+  \begin{tabularx}{\linewidth}{P{0.35} P{0.9} P{1.15} P{1.3} P{1.3} P{1.0}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{N.º} & \cab{Interfaz} & \cab{Origen} & \cab{Destino} & \cab{Puerto} & \cab{Acción} \\
+    \rowcolor{filaalterna}
+    \textbf{1} & ENDPOINTS & 10.10.20.50 & Cualquiera & Cualquiera & Permitir y registrar \\
+    \textbf{2} & ATACANTE & Red ATACANTE & IP de OPNsense en la VLAN & 53/TCP-UDP & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{3} & SOC & Red SOC & IP de OPNsense en la VLAN & 53/TCP-UDP & Permitir \\
+    \textbf{4} & SERVIDORES & Red SERVIDORES & IP de OPNsense en la VLAN & 53/TCP-UDP & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{5} & ENDPOINTS & Red ENDPOINTS & IP de OPNsense en la VLAN & 53/TCP-UDP & Permitir \\
+    \textbf{6} & ATACANTE & Red ATACANTE & IP de OPNsense en la VLAN & 123/UDP & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{7} & SOC & Red SOC & IP de OPNsense en la VLAN & 123/UDP & Permitir \\
+    \textbf{8} & ENDPOINTS & Red ENDPOINTS & IP de OPNsense en la VLAN & 123/UDP & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{9} & SERVIDORES & Red SERVIDORES & IP de OPNsense en la VLAN & 123/UDP & Permitir \\
+    \textbf{10} & SOC & \texttt{wazuh\_aio} & Todo salvo \texttt{redes\_privadas} & \texttt{puertos\_web} (TCP) & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{11} & ENDPOINTS & Red ENDPOINTS & \texttt{wazuh\_aio} & 1517/TCP & Permitir \\
+    \textbf{12} & SERVIDORES & Red SERVIDORES & \texttt{wazuh\_aio} & 1517/TCP & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{13} & ATACANTE & Red ATACANTE & Red SOC & Cualquiera & Bloquear y registrar \\
+    \textbf{14} & SERVIDORES & Red SERVIDORES & Todo salvo \texttt{redes\_privadas} & Cualquiera & Permitir \\
+    \rowcolor{filaalterna}
+    \textbf{15} & ENDPOINTS & Red ENDPOINTS & Todo salvo \texttt{redes\_privadas} & Cualquiera & Permitir \\
+    \textbf{16} & ATACANTE & Red ATACANTE & Red ENDPOINTS & Cualquiera & Permitir (pruebas) \\
+    \rowcolor{filaalterna}
+    \textbf{17} & ATACANTE & Red ATACANTE & Red SERVIDORES & Cualquiera & Permitir (pruebas) \\
+    \textbf{18} & ATACANTE & Cualquiera & Cualquiera & Cualquiera & Bloquear y registrar \\
+    \rowcolor{filaalterna}
+    \textbf{19} & SOC & Cualquiera & Cualquiera & Cualquiera & Bloquear y registrar \\
+    \textbf{20} & SERVIDORES & Cualquiera & Cualquiera & Cualquiera & Bloquear y registrar \\
+    \rowcolor{filaalterna}
+    \textbf{21} & ENDPOINTS & Cualquiera & Cualquiera & Cualquiera & Bloquear y registrar \\
+    \textbf{WAN} & WAN & 10.6.0.0/16 & IP de la WAN & 443/TCP & Permitir \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\imagen{images/opnsense_reglas_1.png}{Reglas 1 a 10: administración, DNS, NTP y salida de \texttt{wazuh-aio} (se omiten las columnas vacías)}{fig:opn-reglas}
+
+\imagen{images/opnsense_reglas_2.png}{Reglas 11 a 21: agentes, salida a Internet, red de ataque y bloqueos finales}{fig:opn-reglas2}
+
+\imagen{images/opnsense_reglas_wan.png}{Regla de la WAN para acceder a la interfaz web desde la red del centro}{fig:opn-reglas-wan}
+
+OPNsense añade además reglas automáticas. La más relevante es \emph{Anti-Lockout}, que permite abrir su interfaz web desde la VLAN del SOC (puertos 80 y 443 de 10.10.10.1) para no quedarse sin acceso por error.
+
+El alias \texttt{puertos\_agente\_wazuh}, que usan las reglas 11 y 12, contiene solo el puerto 1517 (Figura~\ref{fig:alias-1517}). La descripción de esas dos reglas conserva los puertos 1514 y 1515 del diseño inicial, pero es solo un texto: lo que se aplica es el alias. Al estar la regla escrita sobre el alias, si en el futuro hiciera falta otro puerto bastaría con añadirlo al alias.
+
+\imagen{images/opnsense_alias_puertos_wazuh.png}{Alias \texttt{puertos\_agente\_wazuh}: solo el puerto 1517 de los agentes de Wazuh~5}{fig:alias-1517}
+
+Cuatro detalles de diseño:
+\begin{itemize}
+  \item \textbf{La regla de \texttt{pc-administrador} es la primera.} Si estuviera más abajo, las reglas de ENDPOINTS le bloquearían el acceso a las demás VLAN. Depende de su dirección, así que 10.10.20.50 está reservada para su MAC. Cada conexión que permite queda registrada.
+  \item \textbf{El bloqueo de la red de ataque hacia el SOC} (regla 13) va antes que las reglas que le permiten alcanzar las otras VLAN (16 y 17).
+  \item \textbf{«Internet» es todo lo que no es red privada.} Por eso las reglas 14 y 15 dan salida a Internet sin abrir el paso entre VLAN.
+  \item \textbf{Salvo \texttt{pc-administrador}, ningún equipo puede hacer \emph{ping} a su puerta de enlace,} porque solo se permiten DNS y NTP. Así cada zona ve lo mínimo del cortafuegos.
+\end{itemize}
+
+El efecto de las reglas de bloqueo se comprueba en \emph{Firewall: Log Files: Live View}, filtrando por la dirección 10.10.10.1. Allí aparecen denegados los \emph{ping} desde la VLAN 99 (etiqueta «ATACANTE: denegar acceso a la red SOC») y desde la VLAN 20 («ENDPOINTS: denegar y registrar el resto»), cada uno con la regla que lo ha parado (Figura~\ref{fig:opn-log}). Estas etiquetas permiten saber, ya en el propio registro, qué regla ha parado cada intento.
+
+\imagen{images/opnsense_log_bloqueos.png}{Registro del cortafuegos: \emph{ping} bloqueados hacia 10.10.10.1 desde las VLAN 99 y 20, con la regla que los deniega}{fig:opn-log}
+
+\textbf{Suricata en modo IDS.} Se activa en las cuatro interfaces internas (no en la WAN), sin modo IPS, de modo que solo alerta, y con 10.10.0.0/16 como redes propias. Se habilita la salida por \emph{syslog} para enviarla a Wazuh en F5 y se activan 21 conjuntos de reglas ET Open: bloqueo de IP maliciosas, ataques y exploits, actividad posterior al compromiso, reconocimiento y servicios. El motor arranca con las reglas cargadas y un hilo de captura por interfaz.
+
+En \emph{Services: Intrusion Detection: Administration}, la pestaña \emph{Settings} deja el servicio habilitado en modo \emph{PCAP live mode (IDS)}, sin modo promiscuo, sobre las interfaces ATACANTE, ENDPOINTS, SERVIDORES y SOC, y con las opciones \emph{Enable syslog alerts} y \emph{Enable eve syslog output} marcadas. La rotación de los registros es semanal y se conservan cuatro ficheros (Figura~\ref{fig:sur-ajustes}). Esta salida se aprovecha en F5 para enviar las alertas a Wazuh.
+
+\imagen{images/opnsense_suricata_ajustes.png}{Ajustes de Suricata: modo IDS en las cuatro interfaces internas y salida por \emph{syslog}}{fig:sur-ajustes}
+
+Las reglas se gestionan en la pestaña \emph{Download}, donde cada conjunto se habilita y se descarga. La Figura~\ref{fig:sur-reglas} muestra varios de los conjuntos ET Open activos (\texttt{botcc}, \texttt{compromised}, \texttt{drop}, \texttt{dshield} o \texttt{emerging-attack\_response}), todos con la misma fecha de actualización (10/12/2026, 16:34), mientras que otros, como \texttt{emerging-activex} o \texttt{emerging-chat}, siguen sin instalar, de modo que solo se cargan los conjuntos que aportan a los escenarios del laboratorio.
+
+\imagen{images/opnsense_suricata_reglas.png}{Conjuntos de reglas de Suricata: ET Open habilitados y actualizados, y otros conjuntos sin instalar}{fig:sur-reglas}
+
+\textbf{Pruebas de segmentación y de Suricata.} Para comprobar la red sin esperar a las máquinas finales se usó una máquina temporal (\texttt{test-segmentacion}, VM 598), con un Linux \emph{live} y una tarjeta en \texttt{vmbr32} cuya etiqueta de VLAN se cambió por turnos. Los resultados son los esperados:
+\begin{itemize}
+  \item \textbf{VLAN 99 (Atacante).} Recibe la dirección 10.10.99.100 de Kea (Figura~\ref{fig:t99dhcp}), alcanza la VLAN 20 y pierde el 100\,\% de los paquetes hacia el SOC, bloqueados y registrados por el cortafuegos (Figura~\ref{fig:t99seg}).
+  \item \textbf{VLAN 20 (Endpoints).} Recibe 10.10.20.100 (Figura~\ref{fig:t20dhcp}), resuelve nombres, sale a Internet y no alcanza el SOC (Figura~\ref{fig:t20net}).
+  \item \textbf{VLAN 30 (Servidores).} Recibe 10.10.30.100 y sale a Internet (Figura~\ref{fig:t30}).
+  \item \textbf{VLAN 10 (SOC).} Recibe 10.10.10.100 con puerta de enlace 10.10.10.1 (Figura~\ref{fig:t10}). Su salida, limitada a \texttt{wazuh\_aio} y a los puertos 80 y 443, se comprueba en F4 con la máquina real.
+\end{itemize}
+
+En cada prueba el cliente \texttt{dhclient} completa el intercambio DHCP completo (\emph{DISCOVER}, \emph{OFFER}, \emph{REQUEST} y \emph{ACK}) con la dirección .1 de su propia VLAN como servidor, lo que confirma que la etiqueta 802.1Q llega a OPNsense y que Kea responde en la subred correcta.
+
+\imagen{images/test_vlan99_dhcp.png}{VLAN 99: concesión DHCP de 10.10.99.100 ofrecida por 10.10.99.1}{fig:t99dhcp}
+
+\imagen{images/test_vlan99_segmentacion.png}{VLAN 99: alcanza la VLAN 20 y no alcanza la VLAN 10}{fig:t99seg}
+
+\imagen{images/test_vlan20_dhcp.png}{VLAN 20: concesión DHCP de 10.10.20.100 ofrecida por 10.10.20.1}{fig:t20dhcp}
+
+\imagen{images/test_vlan20_internet.png}{VLAN 20: resolución de \texttt{www.debian.org} y salida a Internet (1.1.1.1) sí; acceso al SOC (10.10.10.1), no}{fig:t20net}
+
+\imagen{images/test_vlan30_dhcp_internet.png}{VLAN 30: concesión DHCP de 10.10.30.100 y salida a Internet}{fig:t30}
+
+\imagen{images/test_vlan10_dhcp.png}{VLAN 10: concesión DHCP de 10.10.10.100, con \texttt{default via 10.10.10.1}}{fig:t10}
+
+Para provocar una alerta de Suricata se descargó desde la VLAN 20 la página \url{testmynids.org/uid/index.html}, que imita la respuesta de un servidor comprometido. Suricata generó la alerta con SID 2100498, «GPL ATTACK\_\allowbreak RESPONSE id check returned root», del conjunto \texttt{attack\_\allowbreak response}, con origen 217.160.0.187:80, destino 10.10.20.100 y acción \emph{allowed}, que es lo esperado en modo IDS: se registra el evento pero no se bloquea el tráfico (Figura~\ref{fig:opn-sur-alerta}). En F5 se comprueba que las alertas de Suricata llegan a Wazuh.
+
+\imagen{images/opnsense_suricata_alerta.png}{Alerta de Suricata (SID 2100498) generada al descargar la página de pruebas \texttt{testmynids.org}}{fig:opn-sur-alerta}
+
+Con ello queda cumplido el \textbf{OE3}: cada VLAN obtiene su dirección y la salida que le corresponde, la VLAN 99 no alcanza el SOC y Suricata inspecciona el tráfico con las reglas ET Open. Se guarda la instantánea \texttt{F2-opnsense-base} (sin RAM, con la descripción «OPNsense con VLAN, DHCP, DNS, reglas y Suricata IDS»), que permite volver a este punto si una fase posterior estropea la configuración del cortafuegos (Figura~\ref{fig:snap-f2}).
+
+\imagen{images/proxmox_snapshot_f2.png}{Instantánea \texttt{F2-opnsense-base} de la máquina 597 (\texttt{opnsense}) en Proxmox}{fig:snap-f2}
+
 \subsection{Wazuh en Docker}
 \label{sub:wazuhdocker}
-\guia{Preparación del host, certificados, Docker Compose y acceso al panel.}
+
+La fase F4 construye el SIEM, núcleo del SOC: se crea la máquina \texttt{wazuh-aio}, se instala Docker y se despliega con Docker Compose la pila oficial de \textbf{Wazuh 5.0} en un único nodo, con certificados propios y contraseñas sustituidas antes del primer arranque (Wazuh, s.~f.). La pila consta de tres contenedores: el \emph{manager}, que recibe y analiza los eventos; el \emph{indexer}, que los almacena, y el \emph{dashboard}, la interfaz web. Se prefiere Docker a los paquetes porque la versión queda fijada por una etiqueta del repositorio oficial, la configuración vive en ficheros y todo el SIEM puede recrearse en minutos sin perder los datos, que están en volúmenes persistentes. Wazuh recomienda como mínimo 4 núcleos, 8~GB de RAM y 50~GB de disco; la máquina del diseño (4~vCPU, 16~GB y 150~GB) los supera.
+
+\textbf{Máquina y sistema base.} La máquina (identificador 599) se crea en el pool \texttt{ceti06} según la Tabla~\ref{tab:maquinas}, con la tarjeta de red en \texttt{vmbr32} \textbf{etiquetada con la VLAN 10} (a diferencia del troncal de OPNsense, aquí la máquina pertenece a una sola VLAN) y el agente QEMU activado. En la pestaña de confirmación del asistente se revisan todos los parámetros antes de crearla: 4~núcleos en un único \emph{socket}, 16\,384~MB de memoria, disco \texttt{scsi0} de 150~GB en \texttt{local-lvm} con \emph{iothread} sobre el controlador VirtIO SCSI single, y la ISO de Ubuntu Server 24.04.4 montada como unidad de CD (Figura~\ref{fig:wz-crear}). La opción \emph{Start after created} se deja desmarcada, porque antes de encenderla hay que reservar su dirección. Una vez creada, la pestaña \emph{Hardware} muestra el mismo resultado, con la tarjeta \texttt{net0} en \texttt{vmbr32} con \texttt{tag=10} (Figura~\ref{fig:wz-hw}).
+
+\imagen{images/proxmox_wazuh_crear_vm.png}{Confirmación del asistente de creación de la máquina \texttt{wazuh-aio} (VM 599)}{fig:wz-crear}
+
+\imagen{images/proxmox_wazuh_hardware.png}{Hardware de \texttt{wazuh-aio}: 16~GiB de RAM, 4 vCPU, disco de 150~GB y tarjeta en \texttt{vmbr32} con la etiqueta de VLAN 10}{fig:wz-hw}
+
+Antes de encenderla, se reserva en Kea la dirección 10.10.10.10 asociada a su MAC (\texttt{bc:24:11:8c:63:64}, la que figura en \texttt{net0}), porque las reglas del cortafuegos, los agentes y el modelo de IA la usarán como destino (Figura~\ref{fig:kea-reserva}).
+
+\imagen{images/opnsense_kea_reserva_wazuh.png}{Reserva de Kea que fija 10.10.10.10 para la MAC de \texttt{wazuh-aio}}{fig:kea-reserva}
+
+Se instala Ubuntu Server 24.04 con el disco completo y \textbf{sin} la opción de LVM, que aparece desmarcada en el instalador (Proxmox ya lo gestiona con LVM-thin), y con OpenSSH (Figura~\ref{fig:ubuntu-disco}). A continuación se comprueba que la máquina tiene la dirección 10.10.10.10/24, resuelve nombres y toma la hora de OPNsense. La salida a Internet se comprueba con \texttt{apt} o \texttt{curl} por HTTPS y no con \emph{ping}, porque la política del SOC solo permite los puertos 80 y 443. Se instala también \texttt{qemu-guest-agent}.
+
+\imagen{images/ubuntu_instalador_disco.png}{Instalador de Ubuntu Server: disco completo de 150~GB sin grupo LVM}{fig:ubuntu-disco}
+
+\textbf{Docker y despliegue.} El procedimiento es el siguiente:
+\begin{enumerate}
+  \item Se instala Docker Engine y el complemento Compose desde el repositorio oficial de Docker, y se valida con un contenedor de prueba (\texttt{hello-world}), que además confirma la descarga de imágenes a través de OPNsense. La Figura~\ref{fig:wz-docker} muestra las versiones instaladas (Docker 29.10.1 y Compose v5.8.1) y el mensaje de éxito del contenedor de prueba.
+  \item Se eleva \texttt{vm.max\_map\_count} a 262144, que necesita el indexador (OpenSearch), y se guarda en \texttt{/etc/sysctl.d/} para que persista.
+  \item Se clona el repositorio oficial fijando la etiqueta de versión (\texttt{git clone \allowbreak https://\allowbreak github.com/\allowbreak wazuh/\allowbreak wazuh-docker.git \allowbreak -b v5.0.0}), de modo que el despliegue no cambie sin decisión del administrador.
+  \item Se generan los certificados con la herramienta oficial \texttt{wazuh-certs-tool.sh} de la versión 5.0.0, a partir de un \texttt{config.yml} con los tres nodos (\texttt{wazuh.indexer}, \texttt{wazuh.manager} y \texttt{wazuh.dashboard}), y se copian a la carpeta \texttt{config} con \texttt{certificates-conf.sh -{}-cert -{}-copy -{}-priv -{}-agent-san 10.10.10.10}. La opción \texttt{-{}-agent-san} añade la dirección del manager al certificado que presentan los agentes al inscribirse, imprescindible porque en Wazuh~5 el agente verifica ese certificado. La autoridad certificadora propia queda en \texttt{wazuh-ca/} y se guarda una copia fuera de la máquina. Al ser autofirmados, el navegador avisa la primera vez que se accede al panel.
+  \item Antes del primer arranque se ejecuta \texttt{credentials-conf.sh}, que genera contraseñas aleatorias para todos los usuarios internos (el \texttt{admin} del panel y del indexador, \texttt{kibanaserver}, el usuario del manager en el indexador, la API del manager y el usuario del panel ante la API) y las guarda en \texttt{config/credentials/indexer.env}, \texttt{manager.env} y \texttt{dashboard.env}. Así no existe en ningún momento una contraseña por defecto conocida. Estos ficheros son el único registro de las contraseñas: se restringen a \texttt{root}, se copian al gestor de contraseñas y no se reproducen en este documento.
+  \item Con \texttt{docker compose up -d} desde la carpeta \texttt{single-node} se descargan las imágenes y arrancan los tres contenedores. La pila está lista cuando \texttt{docker compose ps} muestra los tres como \emph{healthy}, unos dos minutos después del primer arranque.
+\end{enumerate}
+
+\imagen{images/wazuh_docker_instalado.png}{Docker Engine y Compose instalados en \texttt{wazuh-aio}; el contenedor \texttt{hello-world} se descarga y se ejecuta correctamente}{fig:wz-docker}
+
+La Tabla~\ref{tab:wz-puertos} resume los puertos que publica la pila. Docker los abre en todas las interfaces de la máquina, así que quien controla qué VLAN llega a cada uno es OPNsense (Tabla~\ref{tab:opn-reglas}). La pila publica también los puertos 1514 y 1515 de los agentes 4.x, pero el cortafuegos no los permite, porque todos los agentes del laboratorio son de la versión~5.
+
+\begin{table}[H]
+  \centering
+  \caption{Puertos publicados por la pila de Wazuh}
+  \label{tab:wz-puertos}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.6} P{1.0} P{1.7} P{0.7}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Puerto} & \cab{Componente} & \cab{Uso} & \cab{Quién accede} \\
+    \rowcolor{filaalterna}
+    \textbf{443/TCP} & Dashboard & Interfaz web del SIEM por HTTPS & pc-administrador \\
+    \textbf{1517/TCP} & Manager & Inscripción de los agentes con token y envío de sus eventos & Agentes \\
+    \rowcolor{filaalterna}
+    \textbf{1514 y 1515/TCP} & Manager & Conexión e inscripción de agentes 4.x (no se usan) & Nadie (bloqueados) \\
+    \textbf{514/UDP} & rsyslog (anfitrión) & Recolector de las alertas de Suricata, en F5; no lo publica Docker & OPNsense \\
+    \rowcolor{filaalterna}
+    \textbf{55000/TCP} & Manager & API del manager, consultada por el panel & Solo interno \\
+    \textbf{9200/TCP} & Indexer & API del indexador (no se publica fuera de Docker) & Solo interno \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\textbf{Acceso al panel.} El panel solo se abre desde \texttt{pc-administrador} (10.10.20.50), el único equipo al que OPNsense deja llegar al puerto 443 de \texttt{wazuh-aio}. En su navegador se abre \texttt{https://10.10.10.10}, se acepta la excepción del certificado y se entra con el usuario \texttt{admin} y la contraseña de la variable \texttt{WAZUH\_\allowbreak INDEXER\_\allowbreak ADMIN\_\allowbreak PASSWORD} de \texttt{indexer.env}. El panel muestra el servidor y la API conectados; los agentes se añaden en el apartado~\ref{sub:agentes}.
+
+\textbf{Comprobación.} \texttt{docker compose ps} muestra los tres contenedores, con las imágenes \texttt{wazuh/\allowbreak *:5.0.0}, en ejecución y en estado \emph{healthy} (Figura~\ref{fig:wz-ps}) y el panel responde por HTTPS con las credenciales nuevas. Para comprobar que los datos sobreviven, se ejecuta \texttt{docker compose down}, que elimina los contenedores pero no los volúmenes, y después \texttt{docker compose up -d}: el panel arranca con la misma configuración y credenciales.
+
+\imagen{images/wazuh_compose_ps.png}{Los tres contenedores de Wazuh 5.0.0 en ejecución y en estado \emph{healthy}}{fig:wz-ps}
+
+Con ello queda cumplida la primera parte del \textbf{OE4}: Wazuh está desplegado en un nodo único sobre Docker; la centralización de los eventos se completa en F5. Se guarda la instantánea \texttt{F4-wazuh-base} y los ficheros de configuración (con las contraseñas ocultas) se incluyen en el anexo~\ref{anx:configuracion}.
+
+\textbf{Cambios para una implantación real.} Deben retirarse la regla de acceso al panel de OPNsense desde la WAN y la opción \emph{Block private networks} desactivada; limitar la regla de \texttt{pc-administrador}, que hoy permite cualquier destino y puerto, a los que necesita (443, 22 y 445) y trasladar el equipo a una VLAN de administración propia; mantener las reglas que permiten a la VLAN 99 alcanzar las demás redes solo durante F8; eliminar la máquina temporal de pruebas; sustituir los certificados autofirmados por los de una autoridad interna, y guardar copias de la configuración y de los volúmenes fuera de la propia máquina.
+
 \subsection{Agentes y fuentes de eventos}
 \label{sub:agentes}
-\guia{Agentes de Windows y Linux, Sysmon, syslog de OPNsense y decodificadores de Suricata.}
-\subsection{VirusTotal, FIM y respuesta activa}
-\label{sub:virustotal}
-\guia{Directorios monitorizados, integración con la API, respuesta activa y prueba con EICAR.}
+
+En este apartado se instala el agente de Wazuh en los tres equipos que deben enviar eventos al SIEM: el controlador de dominio \texttt{winsrv} (VM 625), el puesto cliente \texttt{win11} (VM 600) y el servidor web \texttt{oleosierraubuntu} (VM 628). El objetivo no es solo que los tres agentes aparezcan conectados, sino dejar un procedimiento que sirva igual para el equipo número cuatro que para el número cuatrocientos: cualquier Windows nuevo que se una al dominio recibe el agente sin intervención, y cada agente recibe la configuración de su función desde el manager. Después se añaden las dos fuentes con más valor para la detección: las alertas de red de Suricata (pasos 7 a 10) y la telemetría de Sysmon en los equipos Windows (pasos 11 a 14).
+
+\textbf{Modelo de inscripción de Wazuh~5.} En Wazuh~5 un agente no se da de alta solo con la dirección del manager: presenta un \textbf{token de inscripción} que contiene la dirección del manager, la huella de su autoridad certificadora y una credencial de un solo propósito. Con el token, el agente comprueba que habla con el manager legítimo antes de confiar en él, y el manager solo admite a quien tiene el token. Tanto la inscripción como el envío de eventos van por el puerto \textbf{1517/TCP}, el único que el cortafuegos permite a los agentes desde F2. El token solo se usa en el alta: un equipo ya inscrito sigue conectado aunque el token caduque o se revoque. En el manager, la configuración está en \texttt{/etc/wazuh-manager} y los binarios en \texttt{/var/wazuh-manager/bin}.
+
+\textbf{Validez del token.} Por defecto dura 30~días y no tiene límite de altas. Aquí se usa \textbf{un único token de un año y 50~altas} para todos los Windows del dominio: así un equipo nuevo no se encuentra con un token caducado y basta con cambiarlo una vez al año (apartado~\ref{sub:tokens}).
+
+\textbf{Diseño del despliegue.} La Tabla~\ref{tab:agentes} resume qué método se usa en cada equipo y a qué grupos de Wazuh pertenece. Los grupos son la pieza que hace el despliegue escalable: la configuración de recogida de registros se escribe una vez por grupo en el manager y el agente la descarga al conectarse, de modo que no hay que tocar ningún equipo para añadir una nueva fuente.
+
+\begin{table}[H]
+  \centering
+  \caption{Despliegue de los agentes de Wazuh}
+  \label{tab:agentes}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.8} P{0.8} P{1.4} P{1.0}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Equipo} & \cab{Sistema} & \cab{Método de instalación} & \cab{Grupos} \\
+    \rowcolor{filaalterna}
+    \textbf{winsrv} (VM 625) & Windows Server 2022 (DC) & Script de la GPO, ejecutado a mano la primera vez & \texttt{windows}, \texttt{domain-\allowbreak controllers} \\
+    \textbf{win11} (VM 600) & Windows 11 & GPO de inicio de equipo, al reiniciar & \texttt{windows} \\
+    \rowcolor{filaalterna}
+    \textbf{oleosierraubuntu} (VM 628) & Ubuntu Server 24.04 & Repositorio APT oficial, por SSH desde el puesto de administración & \texttt{linux} \\
+    \textbf{wazuh-aio} (VM 599) & Ubuntu Server 24.04 & Script del recolector de Suricata (paso 7) & \texttt{syslog-relay} \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\textbf{Paso 1. Grupos y configuración centralizada.} Desde la consola de \texttt{wazuh-aio}, con un script que queda guardado en \texttt{/root/soc-agentes} para poder repetirlo, se hace lo siguiente (Figura~\ref{fig:wz-grupos}):
+\begin{enumerate}
+  \item Se crean los grupos \texttt{windows}, \texttt{domain-\allowbreak controllers} y \texttt{linux} con \texttt{agent\_groups -a -g <grupo>}, ejecutado dentro del contenedor del manager.
+  \item Se escribe el \texttt{agent.conf} de cada grupo, se copia a \texttt{/etc/\allowbreak wazuh-manager/\allowbreak shared/\allowbreak <grupo>/} con \texttt{docker cp}, se le asigna el propietario \texttt{wazuh-manager} y se valida con \texttt{verify-agent-conf}. Lo que recoge cada grupo, además de la configuración por defecto del agente (registros de Seguridad, Sistema y Aplicación en Windows, y \emph{journald} y \texttt{dpkg} en Linux), es:
+  \begin{itemize}
+    \item \texttt{windows}: los canales \emph{PowerShell/\allowbreak Operational}, \emph{Windows Defender/\allowbreak Operational} y \emph{Task\-Scheduler/\allowbreak Operational}, donde quedan la ejecución de scripts, las detecciones del antivirus y las tareas programadas, muy usadas para la persistencia.
+    \item \texttt{domain-\allowbreak controllers}: los canales \emph{Directory Service} y \emph{DNS Server} del controlador de dominio.
+    \item \texttt{linux}: los registros de acceso y de error de Apache, donde quedan los ataques a la aplicación web y los bloqueos de ModSecurity.
+  \end{itemize}
+\end{enumerate}
+
+\imagen{images/wazuh_grupos.png}{Grupos creados y ficheros \texttt{agent.conf} validados}{fig:wz-grupos}
+
+\textbf{Paso 2. Token de inscripción.} Se crea en el panel de Wazuh, desde el puesto de administración (\texttt{pc-administrador}, 10.10.20.50), el único equipo de la VLAN 20 al que el cortafuegos deja llegar a todas las redes. En \emph{Agents management: Enrollment tokens} se pulsa \emph{Create token} y se rellena el formulario (Figura~\ref{fig:wz-token}):
+\begin{itemize}
+  \item \emph{Address}: \texttt{10.10.10.10}, que se elige de la lista.
+  \item \emph{Lifetime}: \texttt{365d}. El máximo es de 3650~días.
+  \item \emph{Enrollments allowed}: \texttt{50}. Si se deja vacío o en 0, no hay límite.
+  \item \emph{Description}: \texttt{GPO Windows 2027}, para reconocerlo en la lista.
+\end{itemize}
+
+\imagen{images/wazuh_token_anual.png}{Creación del token de un año con un máximo de 50 altas}{fig:wz-token}
+
+Al pulsar \emph{Create}, el valor del token se muestra una sola vez. Es una credencial, así que se copia con el botón del panel y no se pega en documentos ni capturas. Se guarda en el recurso compartido del paso~3, que es de donde lo leen los equipos. En la lista queda activo, con sus usos y los días que le quedan (Figura~\ref{fig:wz-token-activo}).
+
+\imagen{images/wazuh_token_activo.png}{Token anual activo, con sus usos y su caducidad}{fig:wz-token-activo}
+
+\textbf{Paso 3. Despliegue en el dominio con una GPO.} En el controlador de dominio, en una consola de PowerShell como administrador, se ejecuta el script \texttt{preparar-gpo-agente-wazuh.ps1}, que deja todo el mecanismo preparado:
+\begin{enumerate}
+  \item Crea la carpeta \texttt{C:\textbackslash WazuhDeploy} sin herencia de permisos y con acceso solo para SYSTEM, Administradores, \emph{Admins. del dominio} (control total) y \emph{Equipos del dominio} (lectura). Los grupos se indican por su SID y no por el nombre, que en un Windows en español está traducido.
+  \item Descarga el instalador oficial \texttt{wazuh-agent-5.0.0.msi} de \texttt{packages.wazuh.com} y comprueba su firma Authenticode.
+  \item Publica la carpeta como el recurso compartido oculto \texttt{WazuhDeploy\$}, con los mismos permisos. Así solo las cuentas de equipo del dominio y los administradores pueden leer el token.
+  \item Crea la GPO \textbf{SOC - Despliegue agente Wazuh} con un script de inicio de equipo, \texttt{Install-\allowbreak WazuhAgent.ps1}, y activa en ella la directiva \emph{Esperar siempre a la red en el inicio del equipo}, para que el script encuentre el recurso compartido al arrancar.
+  \item Vincula la GPO a la raíz del dominio \texttt{oleosierra.local}, de modo que se aplica a todos los equipos Windows, incluidos los controladores de dominio.
+\end{enumerate}
+
+El script de inicio se ejecuta como SYSTEM en cada arranque y es idempotente: si el servicio \texttt{WazuhSvc} ya existe, termina sin hacer nada. Si no existe, copia el MSI en local, lee el token del recurso compartido y lo instala en modo silencioso con las propiedades \texttt{WAZUH\_\allowbreak ENROLLMENT\_\allowbreak TOKEN} y \texttt{WAZUH\_AGENT\_GROUP}. El grupo se decide en el propio equipo: si su función es la de controlador de dominio (\texttt{DomainRole} 4 o 5), entra en \texttt{windows} y \texttt{domain-\allowbreak controllers}, y si no, solo en \texttt{windows}. Cada ejecución queda anotada en \texttt{C:\textbackslash Windows\textbackslash Temp\textbackslash wazuh-gpo.log}.
+
+\imagen{images/dc_prep_gpo.png}{Resultado de \texttt{preparar-gpo-agente-wazuh.ps1} en el DC: instalador con firma válida de Wazuh, recurso \texttt{WazuhDeploy\$} con sus permisos y GPO vinculada a la raíz del dominio}{fig:dc-gpo}
+
+\textbf{Colocación del token.} Desde el puesto de administración se abre \texttt{\textbackslash\textbackslash 10.10.20.12\allowbreak\textbackslash WazuhDeploy\$\allowbreak\textbackslash enroll} con un administrador del dominio, se crea allí el fichero \texttt{wazuh-enroll.token} con el Bloc de notas (tipo «Todos los archivos», para que no añada \texttt{.txt}) y se pega dentro el token. Después se copia cualquier otro texto, para vaciar el portapapeles.
+
+\textbf{Paso 4. Instalación en el controlador de dominio.} Con el token ya en el recurso compartido, en lugar de reiniciar el DC se ejecuta a mano el mismo script de inicio, con lo que se sigue exactamente el mismo camino que seguirá la GPO en el próximo arranque.
+
+El registro del script indica que el MSI terminó con código~0 en los grupos \texttt{windows} y \texttt{domain-\allowbreak controllers}, y el \texttt{ossec.log} del agente confirma que el token se validó contra la huella de la CA del manager y que la inscripción fue correcta (Figura~\ref{fig:dc-agente}).
+
+\imagen{images/dc_agente_inscrito.png}{Servicio \texttt{WazuhSvc} en ejecución en \texttt{winsrv} e inscripción correcta en los grupos \texttt{windows} y \texttt{domain-\allowbreak controllers}}{fig:dc-agente}
+
+\textbf{Paso 5. Instalación en el cliente Windows 11.} En \texttt{win11}, con la sesión de una usuaria normal del dominio (\texttt{oleosierra\textbackslash elena.ruiz}), basta con forzar la actualización de directivas con \texttt{gpupdate /force /target:computer} y reiniciar con \texttt{shutdown /r /t 0}. En el arranque se aplica la GPO, el script se ejecuta como SYSTEM y el agente se inscribe en el grupo \texttt{windows} sin ninguna otra acción ni permisos de administrador en el puesto (Figura~\ref{fig:w11-agente}). La usuaria no puede leer el registro del agente ni el del script, que solo están al alcance de los administradores.
+
+\imagen{images/win11_agente_gpo.png}{Servicio \texttt{WazuhSvc} en ejecución en \texttt{win11} tras el reinicio, instalado por la GPO}{fig:w11-agente}
+
+\textbf{Paso 6. Instalación en el servidor Ubuntu.} Los equipos Linux no reciben la GPO, así que en cada uno se copia por SSH, desde el puesto de administración, un fichero con el token; el cortafuegos solo permite llegar al servidor web desde ese puesto. El servicio SSH de este servidor estaba detenido y se activa antes con \texttt{sudo systemctl enable -{}-now ssh}. Después se ejecuta el script \texttt{instalar-agente-linux.sh} con \texttt{sudo}, pasando la ruta del token. El script añade el repositorio APT oficial de Wazuh~5 firmado con su clave GPG, instala el paquete \texttt{wazuh-agent} con las variables \texttt{WAZUH\_\allowbreak ENROLLMENT\_\allowbreak TOKEN} y \texttt{WAZUH\_AGENT\_GROUP=linux}, bloquea las actualizaciones automáticas del paquete con \texttt{apt-mark hold} (el agente no debe ser más moderno que el manager), habilita el servicio y borra el token con \texttt{shred}.
+
+\imagen{images/ubuntu_instalacion_agente.png}{Instalación del paquete \texttt{wazuh-agent} 5.0.0 desde el repositorio oficial y bloqueo de su versión}{fig:ubuntu-instalacion}
+
+Al terminar, el servicio está activo, el token ya no existe en el disco y el registro del agente muestra la inscripción correcta (Figura~\ref{fig:ubuntu-agente}).
+
+\imagen{images/ubuntu_agente_inscrito.png}{Agente de Ubuntu activo e inscrito; el fichero del token ha sido eliminado}{fig:ubuntu-agente}
+
+\textbf{Comprobación de los agentes.} En el manager, \texttt{agent\_groups -l -g <grupo>} muestra los tres agentes inscritos y cada uno en sus grupos: \texttt{winsrv} (ID 001) en \texttt{windows} y \texttt{domain-\allowbreak controllers}, \texttt{oleosierraubuntu} (ID 002) en \texttt{linux} y \texttt{win11} (ID 003) en \texttt{windows} (Figura~\ref{fig:wz-agentes}).
+
+\imagen{images/wazuh_agentes_por_grupo.png}{Agentes inscritos en el manager, agrupados por grupo}{fig:wz-agentes}
+
+En el panel, la vista de agentes muestra los tres activos, con la versión 5.0.0, su sistema operativo, su dirección y sus grupos (Figura~\ref{fig:wz-panel-agentes}). Los tres siguen activos después de dejar el cortafuegos abierto solo por el puerto 1517, lo que confirma que no usan los puertos de los agentes 4.x.
+
+\imagen{images/wazuh_panel_agentes.png}{Panel de Wazuh: los tres agentes activos, con la versión 5.0.0 y sus grupos}{fig:wz-panel-agentes}
+
+\textbf{Alertas de Suricata: por qué hace falta un recolector.} En Wazuh~5 el manager ya no escucha mensajes \emph{syslog}: solo acepta eventos de agentes. OPNsense tampoco tiene un agente para Wazuh~5 en este despliegue, así que se coloca una pieza intermedia en el propio anfitrión \texttt{wazuh-aio}, con este recorrido:
+
+\begin{center}
+\small Suricata (OPNsense) $\rightarrow$ \emph{syslog} 514/UDP $\rightarrow$ rsyslog $\rightarrow$ fichero JSON $\rightarrow$ agente local $\rightarrow$ manager
+\end{center}
+
+\textbf{Paso 7. Recolector en \texttt{wazuh-aio}.} Como \texttt{root}, se ejecuta el script \texttt{recolector-syslog-suricata.sh}, que hace lo siguiente:
+\begin{enumerate}
+  \item Crea el grupo \texttt{syslog-relay}, cuyo \texttt{agent.conf} indica al agente que lea \texttt{/var/log/\allowbreak suricata-relay/\allowbreak suricata.json} con el formato \texttt{json}.
+  \item Instala el agente de Wazuh en el anfitrión, con un token de un solo uso y una hora de validez que no se muestra en pantalla.
+  \item Configura \texttt{rsyslog} para escuchar en 514/UDP. Solo guarda los mensajes que vienen de 10.10.10.1 (OPNsense) y del programa \texttt{suricata}, y descarta el resto. De cada mensaje quita la cabecera \emph{syslog} y deja el JSON que genera Suricata (formato EVE).
+  \item Programa la rotación diaria del fichero con \texttt{logrotate}, conservando siete días.
+\end{enumerate}
+Al terminar, el puerto 514/UDP está a la escucha, los servicios \texttt{rsyslog} y \texttt{wazuh-agent} están activos y el agente queda inscrito (Figura~\ref{fig:relay}).
+
+\imagen{images/wazuh_relay_syslog.png}{Recolector en \texttt{wazuh-aio}: 514/UDP a la escucha, servicios activos y agente inscrito}{fig:relay}
+
+\textbf{Paso 8. Envío desde OPNsense.} En \emph{System: Settings: Logging}, pestaña \emph{Remote}, se añade un destino con los valores de la Figura~\ref{fig:opn-syslog}: transporte \emph{UDP(4)}, aplicación \texttt{suricata}, servidor \texttt{10.10.10.10} y puerto \texttt{514}. Al elegir solo esa aplicación no se envían los demás registros del cortafuegos. Se guarda, se pulsa \emph{Apply} y, después, se \textbf{reinicia el servicio} con el botón de reinicio de esa misma página.
+
+\imagen{images/opnsense_syslog_destino.png}{Destino remoto en OPNsense: solo las alertas de Suricata, hacia el recolector}{fig:opn-syslog}
+
+El reinicio es importante: en el laboratorio, con el destino guardado y aplicado, no llegó ninguna alerta hasta que se reinició el servicio. Si el fichero sigue vacío, \texttt{tcpdump -ni any udp port 514} en \texttt{wazuh-aio} permite saber si el problema está en OPNsense (no llegan paquetes) o en el recolector (llegan y no se guardan).
+
+\textbf{Paso 9. Activación de la integración.} Wazuh~5 incluye los decodificadores y las reglas de Suricata en la integración \texttt{suricata}, que viene desactivada. Se abre desde la lista de integraciones del panel y se activa con \emph{Actions: Enable} en su página de detalle (Figura~\ref{fig:wz-int-sur}). No hace falta escribir decodificadores propios.
+
+\imagen{images/wazuh_integracion_suricata.png}{Integración \texttt{suricata} de Wazuh activada}{fig:wz-int-sur}
+
+\textbf{Paso 10. Prueba.} Desde \texttt{wazuh-aio} se hace una petición web inofensiva a \texttt{example.com} con el identificador de navegador \texttt{BlackSun}, que utilizó un programa malicioso conocido. Suricata la reconoce con la firma SID 2008983, «ET USER\_\allowbreak AGENTS Suspicious User Agent (BlackSun)», y la alerta aparece en el fichero del recolector (Figura~\ref{fig:relay-alerta}).
+
+\imagen{images/suricata_relay_alerta.png}{Alerta de Suricata recibida en el recolector}{fig:relay-alerta}
+
+En el panel, \emph{Threat Hunting: Findings} con el filtro \texttt{wazuh.integration.name: suricata} muestra los hallazgos con nivel \emph{high} (Figura~\ref{fig:wz-sur}). Son más que las alertas porque una misma alerta puede cumplir varias reglas; aquí saltan la de malware o troyano y la de URL o dominio malicioso. El detalle conserva los datos de red: dirección, puerto y dominio de destino (Figura~\ref{fig:wz-sur-det}). Como las alertas pasan por el recolector, el agente que figura es siempre \texttt{wazuh-aio}; el equipo implicado hay que buscarlo en las direcciones de origen y destino.
+
+\imagen{images/wazuh_hallazgos_suricata.png}{Hallazgos de Suricata en el panel de Wazuh}{fig:wz-sur}
+
+\imagen{images/wazuh_detalle_suricata.png}{Detalle de un hallazgo de Suricata, con los datos del destino}{fig:wz-sur-det}
+
+\textbf{Sysmon: elección de la versión.} Las compilaciones recientes de Windows~11, como la de \texttt{win11}, traen Sysmon como característica opcional, y Microsoft advierte de que no puede convivir con la versión independiente. Se usa la independiente de Sysinternals (15.31) en los dos equipos, de modo que el servidor y los puestos comparten método y configuración, y la característica de Windows~11 se deja desactivada.
+
+\textbf{Paso 11. Recogida del canal de Sysmon.} En \texttt{wazuh-aio} se añade el canal al \texttt{agent.conf} del grupo \texttt{windows} y se valida con \texttt{verify-agent-conf} (Figura~\ref{fig:wz-conf-sysmon}). Basta hacerlo una vez: todos los agentes del grupo descargan el cambio.
+
+\begin{quote}\ttfamily\footnotesize
+<localfile>\\
+\hspace*{1em}<location>Microsoft-Windows-Sysmon/Operational</location>\\
+\hspace*{1em}<log\_format>eventchannel</log\_format>\\
+</localfile>
+\end{quote}
+
+\imagen{images/wazuh_agentconf_sysmon.png}{Canal de Sysmon añadido al grupo \texttt{windows} y configuración validada}{fig:wz-conf-sysmon}
+
+\textbf{Paso 12. Sysmon en la GPO de despliegue.} En el controlador de dominio, en una consola de PowerShell como administrador, se ejecuta \texttt{preparar-gpo-sysmon.ps1}, que amplía la GPO del paso~3:
+\begin{enumerate}
+  \item Descarga Sysmon de Sysinternals y comprueba su firma digital.
+  \item Descarga la configuración de SwiftOnSecurity y deja ambos ficheros en la carpeta \texttt{sysmon} del recurso \texttt{WazuhDeploy\$}.
+  \item Añade a la GPO un segundo script de inicio, \texttt{Install-Sysmon.ps1}, que se ejecuta antes que el del agente, y sube el número de versión de la GPO para que los equipos la vuelvan a aplicar (Figura~\ref{fig:dc-sysmon-gpo}).
+\end{enumerate}
+
+\imagen{images/dc_sysmon_gpo.png}{Sysmon con firma válida de Microsoft y los dos scripts de inicio en la GPO}{fig:dc-sysmon-gpo}
+
+El script instala Sysmon si no está. Si ya está, solo actúa cuando cambia el fichero de configuración, así que para actualizar todo el dominio basta con sustituir \texttt{sysmonconfig.xml} en el recurso compartido. Anota el resultado en el mismo registro que el agente, \texttt{wazuh-gpo.log}.
+
+\textbf{Paso 13. Instalación en los equipos.} En \texttt{winsrv} se ejecuta el script a mano, para no reiniciar el DC, y luego \texttt{Restart-Service WazuhSvc}. Sysmon queda en ejecución y registrando eventos (Figura~\ref{fig:dc-sysmon}). En \texttt{win11} se reinicia el equipo y la GPO hace el resto, sin permisos de administrador (Figura~\ref{fig:w11-sysmon}).
+
+\imagen{images/dc_sysmon_activo.png}{Sysmon y el agente en ejecución en \texttt{winsrv}, con los primeros eventos registrados}{fig:dc-sysmon}
+
+\imagen{images/win11_sysmon_gpo.png}{Sysmon instalado por la GPO en \texttt{win11}, visto desde la sesión de una usuaria normal}{fig:w11-sysmon}
+
+Durante la instalación aparecieron dos problemas, ya corregidos en el script incluido en el proyecto:
+\begin{itemize}
+  \item \textbf{Fallo en el arranque.} En el primer reinicio de \texttt{win11}, Sysmon terminó con el código~1, aunque la misma orden funcionó después a mano. No se llegó a determinar la causa. El script hace ahora hasta seis intentos, con 20~segundos de espera, y comprueba que el servicio queda en ejecución; con esta versión se instaló en el siguiente reinicio.
+  \item \textbf{Eventos que no llegan.} El agente se suscribe a los canales al arrancar. Si Sysmon se instala después, el canal aún no existía y el agente no lo lee. En \texttt{win11} se resolvió con otro reinicio, y se añadió al script el reinicio de \texttt{WazuhSvc} al terminar la instalación, para que un equipo nuevo no lo necesite.
+\end{itemize}
+
+\textbf{Paso 14. Prueba.} En los dos equipos se ejecutan órdenes inofensivas que un atacante usaría para reconocer el dominio: \texttt{whoami /all}, \texttt{net group "Admins. del dominio" /domain}, \texttt{nltest /dclist} y un PowerShell con la orden codificada en Base64 (Figura~\ref{fig:w11-prueba}).
+
+\imagen{images/win11_prueba_sysmon.png}{Órdenes de reconocimiento ejecutadas en \texttt{win11} como \texttt{elena.ruiz}}{fig:w11-prueba}
+
+En \emph{Threat Hunting: Findings} se filtra por \texttt{event.dataset: sysmon}. El filtro no puede ser el nombre de la integración, porque Wazuh~5 clasifica los eventos de Sysmon dentro de \texttt{windows}. En la prueba había 83 hallazgos de los dos equipos, la mayoría cambios del registro de nivel bajo durante el arranque. Al añadir \texttt{and event.code: 1} (creación de procesos) quedan los 9 de la Figura~\ref{fig:wz-sysmon}: las consultas de grupos y cuentas y, en \texttt{winsrv}, el uso de \texttt{certutil}, que corresponde a la propia preparación del despliegue.
+
+\imagen{images/wazuh_hallazgos_sysmon.png}{Hallazgos de Sysmon por creación de procesos en \texttt{win11} y \texttt{winsrv}}{fig:wz-sysmon}
+
+El detalle muestra lo que aporta Sysmon frente a los registros nativos: la línea de comandos completa, el \emph{hash} del ejecutable, el proceso padre y la usuaria que lo lanzó (Figura~\ref{fig:wz-sysmon-det}). La regla asocia el hallazgo a la técnica T1069.002 de MITRE ATT\&CK (\emph{Domain Groups}), de la táctica de descubrimiento. De las órdenes de la prueba, la regla que saltó en \texttt{win11} fue la de \texttt{net group}; las demás no generaron un hallazgo de Sysmon por creación de proceso, lo que se tiene en cuenta al escribir las reglas propias (apartado~\ref{sub:reglas}).
+
+\imagen{images/wazuh_detalle_sysmon.png}{Detalle de un hallazgo de Sysmon: línea de comandos, proceso padre y usuaria}{fig:wz-sysmon-det}
+
+\textbf{Resultado.} Quedan cuatro agentes activos, cada uno en su grupo (Figura~\ref{fig:wz-4agentes}), y Wazuh recibe eventos de los equipos Windows y Linux, la telemetría de Sysmon y las alertas de Suricata.
+
+\imagen{images/wazuh_panel_4_agentes.png}{Panel de Wazuh con los cuatro agentes activos y sus grupos}{fig:wz-4agentes}
+
+\textbf{Cambios para una implantación real.} Usar en el token un nombre DNS del manager en lugar de la IP, para poder moverlo sin reinstalar los agentes; firmar el script de inicio con un certificado de firma de código del dominio y retirar \texttt{-ExecutionPolicy Bypass}; y desplegar la GPO primero en una unidad organizativa piloto antes de vincularla a todo el dominio. Para las fuentes nuevas: enviar las alertas de Suricata por TCP con TLS, porque UDP puede perder mensajes sin avisar y viaja sin cifrar; publicar una versión revisada de la configuración de Sysmon en lugar de la descargada, para que un cambio externo no llegue a los equipos; y ajustar en las primeras semanas las reglas de registro de nivel bajo, que son las que más ruido generan.
+
+\guia{Pendiente en este apartado: envío de los registros del cortafuegos de OPNsense (conexiones permitidas y bloqueadas). Hoy solo se envían las alertas de Suricata.}
+
+\subsection{Sustitución anual del token de inscripción}
+\label{sub:tokens}
+
+El token de los Windows del dominio dura un año, así que se cambia una vez al año. La tarea se anota en el calendario del responsable del SOC, dos semanas antes de la caducidad. No afecta a los equipos ya inscritos ni obliga a tocar la GPO: los equipos nuevos leen siempre el fichero que haya en el recurso compartido.
+
+\begin{enumerate}
+  \item \textbf{Crear el token nuevo} en el panel, como en el paso~2 del apartado~\ref{sub:agentes}, con el año siguiente en la descripción.
+  \item \textbf{Sustituir el contenido} de \texttt{wazuh-enroll.token} en \texttt{\textbackslash\textbackslash 10.10.20.12\allowbreak\textbackslash WazuhDeploy\$\allowbreak\textbackslash enroll} y guardarlo con el mismo nombre.
+  \item \textbf{Revocar el anterior} en \emph{Enrollment tokens}. Se hace al final, para que en ningún momento falte un token válido.
+\end{enumerate}
+
+\textbf{Riesgo asumido.} Un token de un año es más cómodo, pero si se filtra es útil durante más tiempo. Lo limitan tres medidas: solo pueden leerlo las cuentas de equipo del dominio y los administradores, tiene un máximo de altas y se puede revocar en cualquier momento. Además, solo permite inscribir agentes, no entrar en Wazuh. Conviene revisar de vez en cuando que no aparezcan equipos desconocidos en la lista de agentes. Si se sospecha una filtración, se sigue este mismo procedimiento sin esperar a la fecha.
+
+\textbf{Equipos Linux.} Para cada alta nueva se crea en el panel un token de una hora y un solo uso, y se instala como en el paso~6 del apartado~\ref{sub:agentes}.
+
+\subsection{FIM, inteligencia de amenazas y respuesta activa}
+\label{sub:malware}
+El objetivo es que un fichero malicioso que llegue a un equipo se detecte por su huella (\emph{hash}) y se elimine sin esperar al analista. Intervienen tres piezas: la monitorización de integridad (FIM) avisa de cada fichero nuevo, la inteligencia de amenazas dice si su \emph{hash} es conocido y la respuesta activa lo borra.
+
+La comparación la hace la integración \texttt{wazuh-ioc}, activa de serie en Wazuh~5, con la base de indicadores de Wazuh CTI. La base se descarga en el servidor y se actualiza cada hora. Como la consulta es local, no hay límite de peticiones ni sale ningún dato del laboratorio.
+
+\begin{enumerate}
+  \item El agente detecta el fichero nuevo y envía sus \emph{hashes} MD5, SHA-1 y SHA-256.
+  \item Wazuh los busca en la base de indicadores. Si coinciden, crea un hallazgo de nivel alto, \emph{Malicious hash detected}.
+  \item Un monitor revisa los hallazgos cada minuto y, si encuentra uno de ese tipo, ordena la respuesta activa.
+  \item El agente del equipo afectado ejecuta el script, que comprueba el \emph{hash} y borra el fichero.
+\end{enumerate}
+
+\textbf{Paso 1. Vigilar los directorios de riesgo.} Se vigilan en tiempo real las carpetas por las que suele entrar un fichero: Descargas, Escritorio y la carpeta pública en Windows, y la raíz del servidor web y \texttt{/tmp} en Linux. No se vigila el disco entero porque los cambios normales del sistema generarían demasiado ruido. En \texttt{wazuh-aio}, como \texttt{root}, se ejecuta \texttt{configurar-fim.sh} (carpeta \texttt{scripts/F6-malware}):
+
+\begin{enumerate}
+  \item Guarda una copia del \texttt{agent.conf} de los grupos \texttt{windows} y \texttt{linux}.
+  \item Añade a cada uno el bloque \texttt{<syscheck>} de la Figura~\ref{fig:mal-fim}.
+  \item Valida el resultado con \texttt{verify-agent-conf}. Debe responder \texttt{OK} en los dos grupos.
+\end{enumerate}
+
+Los agentes reciben el cambio solos, sin tocar los equipos.
+
+\imagen{images/malware_fim_agent_conf.png}{Directorios vigilados en tiempo real en la configuración de cada grupo}{fig:mal-fim}
+
+\begin{sloppypar}
+\textbf{Paso 2. Instalar el script de borrado en el servidor Linux.} Wazuh~5 no reparte los scripts: tienen que estar ya en cada equipo. En \texttt{oleosierraubuntu}, como \texttt{root}, se ejecuta \texttt{instalar-respuesta-activa-linux.sh}, que instala \texttt{remove-threat} en \texttt{/var/ossec/\allowbreak active-response/bin} con propietario \texttt{root:wazuh} y permisos 750 (Figura~\ref{fig:mal-agente}). El script vuelve a calcular el SHA-256 justo antes de borrar: si el fichero ha cambiado desde la alerta, no lo toca. Cada actuación se anota en \texttt{/var/ossec/logs/\allowbreak remove-threat.log}.
+\end{sloppypar}
+
+\imagen{images/malware_agente_linux.png}{Script instalado y vigilancia en tiempo real iniciada en \texttt{oleosierraubuntu}}{fig:mal-agente}
+
+\begin{sloppypar}
+\textbf{Paso 3. Desplegar el script en los equipos Windows.} Se aprovecha la GPO del apartado~\ref{sub:agentes}, para que cualquier equipo nuevo del dominio lo reciba solo. Se usan tres ficheros de \texttt{scripts/F6-malware}: \texttt{remove-threat.ps1}, que hace lo mismo que el de Linux; \texttt{remove-threat.cmd}, que lo lanza, porque el agente no ejecuta PowerShell directamente; e \texttt{Install-\allowbreak RespuestaActiva.ps1}, que los copia en el equipo.
+\end{sloppypar}
+
+\begin{enumerate}
+  \item En \texttt{winsrv}, como administrador, se guardan los tres ficheros junto a \texttt{preparar-gpo-respuesta-activa.ps1} y se ejecuta este último. Deja los scripts en \texttt{C:\textbackslash WazuhDeploy\allowbreak\textbackslash respuesta-activa}, añade el tercer script de inicio a la GPO y sube su versión (Figura~\ref{fig:mal-gpo}).
+  \item \sloppy Se comprueba con \texttt{icacls} que en esa carpeta solo pueden escribir SYSTEM y los administradores. Los equipos del dominio solo leen. Es importante porque el contenido se ejecuta como SYSTEM en todos ellos.
+  \item En \texttt{winsrv} se ejecuta \texttt{Install-\allowbreak RespuestaActiva.ps1} a mano, para no reiniciar el controlador de dominio. En \texttt{win11} basta con reiniciar.
+\end{enumerate}
+
+\imagen{images/malware_gpo_preparacion.png}{Los tres scripts de inicio de la GPO y los ficheros compartidos}{fig:mal-gpo}
+
+Una usuaria normal no puede leer la carpeta del agente ni el registro de la instalación, así que la copia en \texttt{win11} se comprueba desde Wazuh. En \emph{Explore: Discover}, con el índice \texttt{wazuh-events-v5*}, se filtra por \texttt{wazuh.agent.name: win11 and file.path: *remove-threat*}. Los eventos muestran que los dos ficheros se crearon durante el arranque (Figura~\ref{fig:mal-copia}).
+
+\imagen{images/malware_win11_copia.png}{Copia de los scripts en \texttt{win11} durante el arranque, vista desde Wazuh}{fig:mal-copia}
+
+\textbf{Paso 4. Dar de alta las respuestas activas.} En el panel, \emph{Explore: Active Responses}, se pulsa \emph{Create active response} y se rellena el formulario (Figura~\ref{fig:mal-ar-form}). Se repite una vez por sistema operativo con los valores de la Tabla~\ref{tab:ar}.
+
+\begin{table}[H]
+  \centering
+  \caption{Respuestas activas creadas}
+  \label{tab:ar}
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.6} P{1.2} P{1.2}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Campo} & \cab{Linux} & \cab{Windows} \\
+    \rowcolor{filaalterna}
+    \textbf{Name} & \texttt{remove\_threat\_linux} & \texttt{remove\_threat\_windows} \\
+    \textbf{Executable} & \texttt{remove-threat} & \texttt{remove-threat.cmd} \\
+    \rowcolor{filaalterna}
+    \textbf{Type} & Stateless & Stateless \\
+    \textbf{Location} & Local & Local \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\emph{Stateless} indica que la acción se ejecuta una vez y no se deshace después, y \emph{Local}, que actúa en el mismo equipo que generó el hallazgo.
+
+\imagen{images/malware_ar_formulario.png}{Formulario de la respuesta activa para Linux}{fig:mal-ar-form}
+
+\imagen{images/malware_ar_lista.png}{Las dos respuestas activas creadas}{fig:mal-ar-lista}
+
+\textbf{Paso 5. Crear el monitor.} El monitor es lo que une la detección con la respuesta. En \emph{Explore: Alerting: Monitors} se pulsa \emph{Create monitor}:
+
+\begin{enumerate}
+  \item \textbf{Nombre y tipo}: \texttt{remove\_threat\_monitor}, \emph{Active Response monitor}, con \emph{Visual editor} (Figura~\ref{fig:mal-mon-tipo}).
+  \item \textbf{Frecuencia}: \emph{By interval}, cada minuto.
+  \item \textbf{Índice}: \texttt{wazuh-findings-v5-system-activity}, donde se guardan los hallazgos de FIM.
+  \item \raggedright \textbf{Consultas} (Figura~\ref{fig:mal-mon-cons}): \texttt{malicious\_hash}, con \texttt{wazuh.rule.id} igual a \texttt{f6a6bb24-\allowbreak 5c6b-\allowbreak 5b42-\allowbreak a39a-\allowbreak 1d75907f9d9d}; y \texttt{linux} y \texttt{windows}, con \texttt{wazuh.agent.host.os.type} igual a cada sistema.
+  \item \raggedright \textbf{Disparadores}, con \emph{Add trigger}: \texttt{malicious\_file\_linux}, de severidad~1 y con la condición \texttt{malicious\_hash AND linux} (Figura~\ref{fig:mal-mon-disp}); y el de Windows, \texttt{malicious\_file\_windows}, igual pero con \texttt{windows}.
+  \item \textbf{Acción} de cada disparador, con \emph{Add active response}: \texttt{run\_remove\_threat\_linux} y \texttt{run\_remove\_threat\_windows}, cada una con su respuesta activa del paso~4.
+  \item Se pulsa \emph{Create} y se comprueba que el monitor aparece como \emph{Enabled} y con dos disparadores (Figura~\ref{fig:mal-mon}).
+\end{enumerate}
+
+\imagen{images/malware_monitor_tipo.png}{Nombre, tipo y método de definición del monitor}{fig:mal-mon-tipo}
+
+\imagen{images/malware_monitor_consultas.png}{Consultas del monitor: hallazgo de \emph{hash} malicioso y sistema operativo}{fig:mal-mon-cons}
+
+\imagen{images/malware_monitor_disparador.png}{Condición y acción del disparador de Linux}{fig:mal-mon-disp}
+
+\imagen{images/malware_monitor_creado.png}{Monitor activo con los dos disparadores}{fig:mal-mon}
+
+\textbf{Paso 6. Probar con EICAR en Linux.} EICAR es un fichero de prueba inofensivo que la industria antivirus trata como si fuera malicioso. En el servidor web se crea en la raíz del sitio, como haría un atacante que consiguiera subir un fichero, y se espera a que desaparezca:
+
+\begin{enumerate}
+  \item Se crea \texttt{/var/www/html/eicar.com} y se comprueba que su SHA-256 empieza por \texttt{275a021b}.
+  \item Un bucle anota la hora en la que el fichero deja de existir.
+  \item Se consulta \texttt{remove-threat.log}, que debe contener una línea \texttt{Eliminado}.
+\end{enumerate}
+
+El fichero se creó a las 15:29:17 y se eliminó a las 15:31:22: \textbf{2~minutos y 5~segundos} sin intervención de nadie (Figura~\ref{fig:mal-consola}). Los eventos del borrado quedaron también en el panel, así que el analista ve la secuencia completa: fichero creado, \emph{hash} malicioso y fichero eliminado (Figura~\ref{fig:mal-panel}). El detalle del hallazgo indica el origen de la coincidencia, con el nombre \emph{EICAR Test File} (Figura~\ref{fig:mal-ind}). La prueba demuestra que la cadena completa funciona, no la cobertura de la base frente a malware real.
+
+\imagen{images/malware_eicar_consola.png}{Creación de EICAR y eliminación automática en \texttt{oleosierraubuntu}}{fig:mal-consola}
+
+\imagen{images/malware_eicar_panel.png}{Hallazgos de la prueba: creación, detección y borrado del fichero}{fig:mal-panel}
+
+\imagen{images/malware_eicar_indicador.png}{Indicador de amenaza que coincidió con el fichero}{fig:mal-ind}
+
+\textbf{Paso 7. Probar en Windows.} En Windows actúa antes otra capa: Microsoft Defender. Por eso se ha probado primero con Defender activo y después sin que analizara la carpeta de prueba.
+
+\emph{EICAR con Defender activo.} En \texttt{win11}, con la sesión de \texttt{elena.ruiz}, se intentó guardar EICAR en Descargas. Defender lo eliminó antes de que apareciera en la carpeta (Figura~\ref{fig:mal-w11}). En \texttt{winsrv} lo detectó al instante y lo puso en cuarentena 17~segundos después. En los dos casos, Wazuh recogió el aviso de Defender como hallazgo de nivel alto, \emph{Malware file detected}, así que el analista se entera aunque el equipo ya esté limpio (Figura~\ref{fig:mal-w11-panel}). En esa misma figura se ve que FIM funciona: registró el fichero inocuo \texttt{inocuo.txt}, creado a la vez.
+
+\imagen{images/malware_win11_eicar.png}{Defender elimina EICAR en \texttt{win11}: solo queda el fichero inocuo}{fig:mal-w11}
+
+\imagen{images/malware_win11_panel.png}{Avisos de Defender y evento de FIM de \texttt{win11} en Wazuh}{fig:mal-w11-panel}
+
+\emph{Borrado automático de Wazuh.} Para comprobar la segunda capa, en \texttt{winsrv} se excluyó temporalmente del análisis de Defender una única carpeta vacía, creada para la prueba. El resto del equipo siguió protegido:
+
+\begin{enumerate}
+  \item \raggedright Se crea \texttt{C:\textbackslash Users\textbackslash Public\textbackslash prueba} y se excluye con \texttt{Add-MpPreference -ExclusionPath}.
+  \item Se guarda en ella \texttt{eicar.com} y se espera a que desaparezca.
+  \item Se retira la exclusión con \texttt{Remove-MpPreference -ExclusionPath}, se borra la carpeta y se comprueba que la lista de exclusiones queda vacía y la protección en tiempo real, activa.
+\end{enumerate}
+
+El fichero se creó a las 16:12:25 y Wazuh lo eliminó a las 16:14:12: \textbf{1~minuto y 47~segundos}, un tiempo similar al de Linux (Figura~\ref{fig:mal-win-consola}). El panel recoge la misma secuencia: creación, \emph{hash} malicioso y borrado (Figura~\ref{fig:mal-win-panel}).
+
+\imagen{images/malware_windows_eicar_consola.png}{Eliminación automática de EICAR en \texttt{winsrv} y exclusión retirada}{fig:mal-win-consola}
+
+\imagen{images/malware_windows_eicar_panel.png}{Hallazgos de la prueba en \texttt{winsrv}: creación, detección y borrado}{fig:mal-win-panel}
+
+\textbf{Resultado.} La detección y el borrado automático funcionan en Linux y en Windows. En los Windows hay dos capas: Defender actúa en segundos y Wazuh interviene si un fichero de la base de indicadores se le escapa. En producción no debe quedar ninguna exclusión como la de esta prueba.
+
+\textbf{Limitaciones.} La comparación por \emph{hash} solo reconoce ficheros ya conocidos: basta cambiar un byte para que la huella sea otra. Además, durante los dos minutos que tarda la respuesta el fichero puede ejecutarse. Por eso esta medida complementa al antivirus de los equipos y a las reglas de comportamiento, pero no los sustituye. En una implantación real convendría mover el fichero a cuarentena en lugar de borrarlo, para poder analizarlo y recuperarlo si fuera un falso positivo.
+
+
 \subsection{Reglas de detección propias}
 \label{sub:reglas}
-\guia{Reglas y decodificadores propios con su técnica de MITRE ATT\&CK.}
+Las reglas que trae Wazuh cubren la actividad general. Las propias se centran en los tres incidentes más probables (Tabla~\ref{tab:incidentes}) y cada una indica qué playbook abrir (sección~\ref{sec:playbooks}). Así, el analista pasa de la alerta a las acciones sin tener que decidir por dónde empezar.
+
+Wazuh~5 evalúa cada evento por separado: una regla no puede contar repeticiones. Por eso se usan dos mecanismos:
+
+\begin{itemize}
+  \item \textbf{Reglas} (formato Sigma), para hechos que ya son sospechosos la primera vez, como borrar las copias.
+  \item \textbf{Monitores}, para lo que solo es sospechoso cuando se repite, como los fallos de contraseña.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \caption{Detecciones propias y playbook (PB) asociado}
+  \label{tab:reglas}
+  \footnotesize
+  \estilotabla[1.5]
+  \begin{tabularx}{\linewidth}{P{0.6} P{2.0} P{1.2} P{0.8} P{0.8} P{0.6}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{ID} & \cab{Qué detecta} & \cab{Fuente} & \cab{ATT\&CK} & \cab{Nivel} & \cab{PB} \\
+    \rowcolor{filaalterna}
+    \textbf{RAN-1} & Órdenes que borran instantáneas o desactivan la recuperación & Sysmon (evento 1) & T1490 & Crítico & 1 \\
+    \textbf{RAN-2} & Ficheros con extensión o nota de rescate de ransomware & FIM & T1486 & Crítico & 1 \\
+    \rowcolor{filaalterna}
+    \textbf{RAN-3} & 40 o más cambios de ficheros en un equipo en 5 minutos (monitor) & FIM & T1486 & 1 (máx.) & 1 \\
+    \textbf{PHI-1} & Office, Outlook o el lector de PDF abren un intérprete de órdenes & Sysmon (evento 1) & T1566, T1204 & Alto & 2 \\
+    \rowcolor{filaalterna}
+    \textbf{PHI-2} & Tipos de fichero habituales en adjuntos maliciosos, como \texttt{.js} o \texttt{.pdf.exe} & FIM & T1566 & Medio & 2 \\
+    \textbf{ACC-1} & Sesión de escritorio remoto desde un equipo distinto de \texttt{pc-administrador} & Seguridad (4624) & T1133, T1078 & Medio & 3 \\
+    \rowcolor{filaalterna}
+    \textbf{ACC-2} & Cuenta añadida a un grupo de seguridad & Seguridad (4728, 4732, 4756) & T1098 & Alto & 3 \\
+    \textbf{ACC-3} & 8 o más fallos de acceso desde una IP en 5 minutos (monitor) & Seguridad (4625) y \texttt{sshd} & T1110 & 2 (alto) & 3 \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\textbf{Paso 1. Crear la integración.} Las reglas propias no se pueden añadir a las integraciones de Wazuh, así que se agrupan en una nueva. En \emph{Ruleset management: Overview}, con el espacio \emph{Draft} seleccionado, se pulsa \emph{Actions: Create} y se rellena: título \texttt{oleosierra-soc}, categoría \emph{System Activity} y autor \emph{SOC Oleosierra}. No necesita decodificadores, porque los eventos ya llegan interpretados por los de Wazuh.
+
+\textbf{Paso 2. Crear las reglas.} En \emph{Ruleset management: Rules}, también en \emph{Draft}, se pulsa \emph{Actions: Create} y se elige \emph{YAML Editor}. Se selecciona la integración \texttt{oleosierra-soc}, se pega el contenido de la regla y se pulsa \emph{Create rule} (Figura~\ref{fig:reg-yaml}). Se repite con los seis ficheros \texttt{.yml} de la carpeta \texttt{scripts/F6-reglas}. El campo \texttt{product} debe coincidir con el título de la integración; si no, Wazuh rechaza la regla.
+
+\imagen{images/reglas_yaml.png}{Regla ACC-1 en el editor YAML}{fig:reg-yaml}
+
+En ACC-1 hubo que adaptar la condición: Wazuh no separa en un campo el tipo de inicio de sesión de Windows (el 10 corresponde al escritorio remoto). Se reconoce porque lo registra \texttt{svchost.exe} con una IP de origen que no es la del propio equipo. El puesto de administración se excluye para no generar avisos con el trabajo normal.
+
+\imagen{images/reglas_lista.png}{Las seis reglas propias con su nivel}{fig:reg-lista}
+
+\textbf{Paso 3. Promocionar a producción.} Las reglas pasan por tres espacios: \emph{Draft} (borrador), \emph{Test} (pruebas) y \emph{Custom} (producción). En \emph{Overview: Space actions: Promote} se revisa la lista de cambios (Figura~\ref{fig:reg-prom}), se pulsa \emph{Promote} y se escribe \texttt{promote} para confirmar. Se hace dos veces: de \emph{Draft} a \emph{Test} y de \emph{Test} a \emph{Custom}. Los cambios tardan unos dos minutos en aplicarse.
+
+\imagen{images/reglas_promocion.png}{Cambios que se promocionan de borrador a pruebas}{fig:reg-prom}
+
+\textbf{Paso 4. Crear el detector.} El detector es la tarea que ejecuta las reglas; sin él no producen hallazgos. En \emph{Detectors: Create detector} se indica (Figura~\ref{fig:reg-det}):
+
+\begin{enumerate}
+  \item \textbf{Nombre}: \texttt{oleosierra-soc-detector}.
+  \item \textbf{Índice}: \texttt{wazuh-events-v5-system-activity}.
+  \item \textbf{Espacio} \emph{Custom} e \textbf{integración} \texttt{oleosierra-soc}. Deben aparecer 6 reglas seleccionadas.
+  \item \textbf{Frecuencia}: cada minuto.
+\end{enumerate}
+
+\imagen{images/reglas_detector.png}{Detector que ejecuta las reglas propias cada minuto}{fig:reg-det}
+
+\textbf{Paso 5. Crear los monitores.}\sloppy{} Cada monitor cuenta hallazgos de los últimos cinco minutos y avisa al superar un umbral. Se crean desde \emph{Dev Tools}: se pega el contenido de \texttt{monitor-fuerza-bruta.txt} y se pulsa el triángulo de enviar. La respuesta debe ser \texttt{201 - Created} (Figura~\ref{fig:reg-mon}). Se repite con \texttt{monitor-cambios-\allowbreak masivos.txt}. Los umbrales son un punto de partida y se ajustan con la actividad real.
+
+\imagen{images/reglas_monitor.png}{Creación del monitor de fuerza bruta}{fig:reg-mon}
+
+\textbf{Paso 6. Activar el escritorio remoto en \texttt{winsrv}.} Para reproducir el acceso de la gestoría (riesgo R3) se activa el RDP en el servidor. En una PowerShell de administrador se ejecuta:
+
+\begin{enumerate}
+  \item \raggedright Permitir conexiones: \texttt{Set-ItemProperty} sobre \texttt{HKLM:\textbackslash System\allowbreak\textbackslash CurrentControlSet\allowbreak\textbackslash Control\allowbreak\textbackslash Terminal Server}, con \texttt{fDenyTSConnections} a~0.
+  \item \raggedright Exigir autenticación a nivel de red (NLA): en la subclave \texttt{WinStations\allowbreak\textbackslash RDP-Tcp}, \texttt{UserAuthentication} a~1.
+  \item \raggedright Abrir el cortafuegos de Windows: \texttt{Enable-NetFirewallRule -Group "@FirewallAPI.dll,-28752"}.
+  \item Reiniciar el servidor, porque el servicio no empezó a escuchar hasta hacerlo.
+\end{enumerate}
+
+La exposición a Internet es \textbf{simulada}: el puerto 3389 solo es accesible desde las redes del laboratorio. No se publica en la WAN, que es la red compartida del centro.
+
+\textbf{Paso 7. Probar la fuerza bruta contra el RDP.} Desde \texttt{pc-administrador} se lanzaron 12 conexiones de escritorio remoto en un minuto, más una de comprobación, con un usuario inexistente (\texttt{soc-prueba}) y contraseñas falsas (Figura~\ref{fig:rdp-int}).
+
+\imagen{images/rdp_intentos.png}{Doce intentos de acceso por RDP con credenciales falsas}{fig:rdp-int}
+
+Wazuh registró los 13 fallos, todos de nivel bajo (Figura~\ref{fig:rdp-hall}). Por separado pasarían desapercibidos; el monitor ACC-3 los sumó y generó una única alerta de severidad alta a las 16:45, menos de dos minutos después del último intento (Figura~\ref{fig:rdp-alerta}).
+
+\imagen{images/rdp_hallazgos.png}{Fallos de inicio de sesión registrados en \texttt{winsrv}}{fig:rdp-hall}
+
+\imagen{images/rdp_alerta.png}{Alerta del monitor ACC-3 por fuerza bruta}{fig:rdp-alerta}
+
+\textbf{Debilidad detectada.} Al preparar la prueba se comprobó que el dominio no bloquea las cuentas tras varios fallos (umbral de bloqueo: \emph{Nunca}), por lo que un atacante puede probar contraseñas sin límite. Se propone fijar en la directiva del dominio un bloqueo de 15 minutos tras 10 fallos, además de retirar el RDP de Internet y sustituirlo por una VPN con doble factor.
+
+\textbf{Limitaciones.} Un ataque lento, con menos de ocho intentos cada cinco minutos, no supera el umbral de ACC-3. RAN-2 solo reconoce las extensiones de su lista, y las reglas de FIM solo ven las carpetas vigiladas (apartado~\ref{sub:malware}).
+
+\guia{Pendiente en este apartado: probar RAN-1, RAN-2, RAN-3, PHI-1, PHI-2, ACC-1 y ACC-2 con acciones inofensivas y añadir sus capturas.}
 
 % ---------------------------------------------------------------------
 \section{Triaje de alertas asistido por IA}
@@ -1138,29 +1788,274 @@ La sincronización horaria merece una mención especial. Un SIEM correlaciona ev
 \section{Playbooks de respuesta a incidentes}
 \label{sec:playbooks}
 \subsection{Organización de la respuesta}
-\guia{Define los niveles de escalado (L1, L2 y L3), quién interviene en cada uno y la matriz RACI de responsabilidades. Sigue las fases de NIST SP 800-61r3.}
+Los playbooks traducen las alertas del SOC en acciones concretas. Se basan en las recomendaciones de NIST SP 800-61r3 (National Institute of Standards and Technology [NIST], 2025) y siguen siempre las mismas fases: detección, análisis, contención, erradicación, recuperación, notificación y lecciones aprendidas. El anexo~\ref{anx:playbooks} los resume en fichas de una página para imprimir.
+
+Oleosierra tiene un solo técnico informático, así que los niveles de escalado combinan personal propio y externo:
+
+\begin{itemize}
+  \item \textbf{L1, triaje}: el técnico revisa la alerta, con la ayuda del análisis de la IA, y decide si es un incidente.
+  \item \textbf{L2, respuesta}: el mismo técnico aplica el playbook y contiene el ataque.
+  \item \textbf{L3, especialista}: el proveedor informático externo interviene si el servidor está afectado, si la contención no funciona o si el técnico no está disponible.
+\end{itemize}
+
+Se avisa a la gerencia en todos los incidentes confirmados. El \textbf{comité de crisis} (gerencia, técnico, proveedor externo y asesoría jurídica) se reúne cuando se para la actividad, hay dinero en juego o puede haber datos personales afectados.
+
+\begin{table}[H]
+  \centering
+  \caption{Matriz RACI de la respuesta a incidentes}
+  \label{tab:raci}
+  \footnotesize
+  \estilotabla[1.45]
+  \begin{tabularx}{\linewidth}{P{1.8} P{0.8} P{0.9} P{0.8} P{0.9} P{0.8}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Actividad} & \cab{Técnico} & \cab{Proveedor} & \cab{Gerencia} & \cab{Admón.} & \cab{Asesoría} \\
+    \rowcolor{filaalterna}
+    \textbf{Triaje y análisis} & A, R & C & I & I & -- \\
+    \textbf{Contención técnica} & A, R & R & I & I & -- \\
+    \rowcolor{filaalterna}
+    \textbf{Parar el servidor o la actividad} & R & C & A & I & I \\
+    \textbf{Bloqueo de pagos y contacto con el banco} & I & -- & A & R & C \\
+    \rowcolor{filaalterna}
+    \textbf{Recuperación de sistemas} & A, R & R & I & I & -- \\
+    \textbf{Notificación a la AEPD y afectados} & C & -- & A & I & R \\
+    \rowcolor{filaalterna}
+    \textbf{Denuncia} & C & -- & A, R & C & C \\
+    \textbf{Lecciones aprendidas} & A, R & C & C & C & I \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\emph{R}: ejecuta; \emph{A}: responde del resultado; \emph{C}: se le consulta; \emph{I}: se le informa.
+
+\textbf{Reglas comunes a los tres playbooks:}
+\begin{itemize}
+  \item \textbf{Aislar, no apagar.} Un equipo sospechoso se desconecta de la red, pero se deja encendido para conservar las pruebas de la memoria. Solo se apaga si se ve que está cifrando y no se puede desconectar.
+  \item \textbf{Guardar evidencias antes de limpiar}: exportar los hallazgos de Wazuh y anotar hora, equipo, usuario y acción.
+  \item \textbf{Usar un canal alternativo}, como el teléfono, si el correo puede estar comprometido.
+  \item \textbf{Apuntar la hora a la que se tiene constancia de una brecha}, porque desde ese momento cuentan las 72 horas para notificar a la AEPD (capítulo~\ref{cap:normativa}).
+\end{itemize}
+
+\guia{Los plazos de los playbooks son objetivos propuestos. Ajústalos con el resultado del simulacro.}
+
 \subsection{Playbook 1: ransomware}
-\guia{Detalla cada fase (detección, análisis, contención, erradicación, recuperación, notificación y lecciones aprendidas) con sus acciones, responsables y herramientas. Indica qué alertas del SOC lo activan (escenarios E5 a E7) y qué acciones de contención ofrece Wazuh.}
-\imagen{capturas/playbook_ransomware.png}{Diagrama de flujo del playbook de ransomware}{fig:pb1}
+\label{sub:pb1}
+\textbf{Se activa con} las alertas RAN-1, RAN-2 o RAN-3, un aviso \emph{Malware file detected} que Defender no haya resuelto o la llamada de una persona que no puede abrir sus ficheros. \textbf{Gravedad:} crítica. \textbf{Objetivo:} evitar que el cifrado llegue al servidor y al disco de copias.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    caja/.style={draw=tinta!70, line width=0.7pt, fill=fondo, rounded corners=2pt, text width=4.3cm, minimum height=0.95cm, align=center, inner sep=4pt},
+    pregunta/.style={caja, draw=acento, line width=1.1pt},
+    inicio/.style={caja, fill=acento, draw=acento, text=white},
+    grave/.style={caja, fill=riesgocritico, draw=riesgocritico, text=white},
+    paso/.style={draw=acento, line width=0.8pt, -{Stealth[length=2.2mm]}},
+    nota/.style={font=\ttfamily\tiny, text=acento, inner sep=2pt}
+  ]
+  \node[inicio] (n0) {\textbf{Alerta RAN-1, RAN-2 o RAN-3}};
+  \node[pregunta, below=5mm of n0] (n1) {¿Hay una causa legítima?\\{\tiny tarea programada, mantenimiento}};
+  \node[caja, below=5mm of n1] (n2) {\textbf{Contener}\\{\tiny aislar equipo y desconectar el disco de copias}};
+  \node[pregunta, below=5mm of n2] (n3) {¿Está afectado el servidor?};
+  \node[caja, below=5mm of n3] (n4) {\textbf{Erradicar}\\{\tiny reinstalar y cambiar contraseñas}};
+  \node[caja, below=5mm of n4] (n5) {\textbf{Recuperar}\\{\tiny copia anterior al ataque, comprobada}};
+  \node[pregunta, below=5mm of n5] (n6) {¿Hay datos personales afectados?};
+  \node[caja, below=5mm of n6] (n7) {\textbf{Lecciones aprendidas}};
+  \node[caja, right=2.1cm of n1] (s1) {Documentar y ajustar la regla};
+  \draw[paso] (n1) -- node[nota, above] {sí} (s1);
+  \node[grave, right=2.1cm of n3] (s3) {\textbf{Comité de crisis y L3}\\{\tiny parar servidor y accesos remotos}};
+  \draw[paso] (n3) -- node[nota, above] {sí} (s3);
+  \draw[paso] (s3.south) |- (n4.east);
+  \node[grave, right=2.1cm of n6] (s6) {\textbf{Notificar a la AEPD}\\{\tiny antes de 72 horas}};
+  \draw[paso] (n6) -- node[nota, above] {sí} (s6);
+  \draw[paso] (s6.south) |- (n7.east);
+  \draw[paso] (n0) -- (n1);
+  \draw[paso] (n1) -- node[nota, right] {no} (n2);
+  \draw[paso] (n2) -- (n3);
+  \draw[paso] (n3) -- node[nota, right] {no} (n4);
+  \draw[paso] (n4) -- (n5);
+  \draw[paso] (n5) -- (n6);
+  \draw[paso] (n6) -- node[nota, right] {no} (n7);
+\end{tikzpicture}
+\caption{Diagrama de flujo del playbook de ransomware}
+\label{fig:pb1}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Playbook 1: ransomware}
+  \label{tab:pb1}
+  \footnotesize
+  \estilotabla[1.45]
+  \begin{tabularx}{\linewidth}{P{0.7} P{2.1} P{0.7} P{0.5}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Fase} & \cab{Acciones} & \cab{Responsable} & \cab{Plazo} \\
+    \rowcolor{filaalterna}
+    \textbf{Detección} & Abrir la alerta en Wazuh y anotar equipo, usuario, hora y orden o fichero & Técnico & 5 min \\
+    \textbf{Análisis} & Buscar en \emph{Threat Hunting} el mismo usuario y equipo en la última hora: proceso padre, otros equipos con alertas y accesos previos. Llamar a la persona & Técnico & 15 min \\
+    \rowcolor{filaalterna}
+    \textbf{Contención} & Desconectar el equipo de la red. \textbf{Desconectar el disco externo de copias}. Desactivar la cuenta afectada en Active Directory. Bloquear en OPNsense las IP externas implicadas y cortar el RDP. Si el servidor está afectado, desconectarlo y reunir al comité & Técnico; gerencia autoriza parar & 30 min \\
+    \textbf{Erradicación} & Localizar la entrada (playbooks 2 y 3). Reinstalar los equipos cifrados, no limpiarlos. Cambiar las contraseñas de administración y las de las cuentas usadas & Técnico y proveedor & 24 h \\
+    \rowcolor{filaalterna}
+    \textbf{Recuperación} & Comprobar en un equipo aislado que la copia es anterior al ataque y está limpia. Restaurar por orden: dominio, programa de entradas, liquidaciones y puestos. Mientras tanto, registrar las entregas en papel & Técnico y proveedor & 24--72 h \\
+    \textbf{Notificación} & Si hay datos personales afectados, AEPD en 72 horas y, si el riesgo es alto, también a las personas afectadas. Denunciar y contactar con INCIBE-CERT. Avisar a la aseguradora & Gerencia y asesoría & 72 h \\
+    \rowcolor{filaalterna}
+    \textbf{Lecciones aprendidas} & Reunión de revisión, ajuste de reglas y prueba de restauración & Todos & 2 semanas \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\textbf{Pago del rescate.} No se recomienda: no garantiza recuperar los datos ni evita su publicación. La decisión corresponde a la gerencia, con asesoría jurídica.
+
 \subsection{Playbook 2: phishing y fraude por correo}
-\guia{Misma estructura que el playbook anterior, adaptada a este incidente (escenario E4).}
-\imagen{capturas/playbook_phishing.png}{Diagrama de flujo del playbook de phishing y fraude por correo}{fig:pb2}
+\label{sub:pb2}
+Este incidente tiene dos variantes con un mismo comienzo, el correo, pero con respuestas distintas. \textbf{Se activa con} las alertas PHI-1 o PHI-2, con un correo sospechoso reenviado por la plantilla o con la llamada de un proveedor que no ha cobrado. \textbf{Gravedad:} alta, o crítica si se ha hecho una transferencia. \textbf{Objetivo:} recuperar el dinero y cerrar el acceso del atacante.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    caja/.style={draw=tinta!70, line width=0.7pt, fill=fondo, rounded corners=2pt, text width=4.3cm, minimum height=0.95cm, align=center, inner sep=4pt},
+    pregunta/.style={caja, draw=acento, line width=1.1pt},
+    inicio/.style={caja, fill=acento, draw=acento, text=white},
+    grave/.style={caja, fill=riesgocritico, draw=riesgocritico, text=white},
+    paso/.style={draw=acento, line width=0.8pt, -{Stealth[length=2.2mm]}},
+    nota/.style={font=\ttfamily\tiny, text=acento, inner sep=2pt}
+  ]
+  \node[inicio] (n0) {\textbf{Alerta PHI-1 o PHI-2, o aviso de la plantilla}};
+  \node[pregunta, below=5mm of n0] (n1) {¿Se ha pagado o cambiado una cuenta bancaria?};
+  \node[pregunta, below=5mm of n1] (n2) {¿Se han escrito credenciales en una página?};
+  \node[pregunta, below=5mm of n2] (n3) {¿Se ha abierto un adjunto?};
+  \node[caja, below=5mm of n3] (n4) {\textbf{Erradicar}\\{\tiny retirar el correo de todos los buzones}};
+  \node[caja, below=5mm of n4] (n5) {\textbf{Avisar a la plantilla}\\{\tiny y al proveedor suplantado}};
+  \node[caja, below=5mm of n5] (n6) {\textbf{Lecciones aprendidas}};
+  \node[grave, right=2.1cm of n1] (s1) {\textbf{Llamar al banco de inmediato}\\{\tiny guardar el correo y denunciar}};
+  \draw[paso] (n1) -- node[nota, above] {sí} (s1);
+  \node[caja, right=2.1cm of n2] (s2) {\textbf{Cerrar sesiones y cambiar contraseña}\\{\tiny revisar reglas de reenvío}};
+  \draw[paso] (n2) -- node[nota, above] {sí} (s2);
+  \node[caja, right=2.1cm of n3] (s3) {\textbf{Aislar el equipo}\\{\tiny si hay cifrado, playbook 1}};
+  \draw[paso] (n3) -- node[nota, above] {sí} (s3);
+  \draw[paso] (s3.south) |- (n4.east);
+  \draw[paso] (n0) -- (n1);
+  \draw[paso] (n1) -- (n2);
+  \draw[paso] (n2) -- (n3);
+  \draw[paso] (n3) -- (n4);
+  \draw[paso] (n4) -- (n5);
+  \draw[paso] (n5) -- (n6);
+\end{tikzpicture}
+\caption{Diagrama de flujo del playbook de phishing y fraude por correo}
+\label{fig:pb2}
+\end{figure}
+
+Las tres preguntas se responden siempre, porque un mismo correo puede tener varias consecuencias.
+
+\begin{table}[H]
+  \centering
+  \caption{Playbook 2: phishing y fraude por correo}
+  \label{tab:pb2}
+  \footnotesize
+  \estilotabla[1.45]
+  \begin{tabularx}{\linewidth}{P{0.7} P{2.1} P{0.7} P{0.5}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Fase} & \cab{Acciones} & \cab{Responsable} & \cab{Plazo} \\
+    \rowcolor{filaalterna}
+    \textbf{Detección} & Conservar el correo original con sus cabeceras, sin reenviarlo como texto. Anotar quién lo recibió y a qué hora & Quien lo recibe; técnico & 10 min \\
+    \textbf{Análisis} & Revisar remitente real, enlace y adjunto. Buscar en Wazuh si alguien más tiene el fichero (\texttt{file.hash.sha256}). Preguntar por pagos, contraseñas y adjuntos & Técnico y administración & 20 min \\
+    \rowcolor{filaalterna}
+    \textbf{Contención del fraude} & \textbf{Llamar al banco} para intentar anular o bloquear la transferencia. Paralizar los pagos a ese proveedor y llamarle al teléfono que ya se tenía, nunca al del correo & Administración; gerencia responde & Inmediato \\
+    \textbf{Contención técnica} & Cerrar las sesiones del buzón, cambiar la contraseña y activar el doble factor. Revisar reglas de reenvío. Aislar el equipo si se abrió el adjunto & Técnico & 30 min \\
+    \rowcolor{filaalterna}
+    \textbf{Erradicación} & Eliminar el correo de todos los buzones, bloquear remitente y dominio y analizar el equipo & Técnico & 4 h \\
+    \textbf{Recuperación} & Reactivar los pagos con doble verificación. Devolver el equipo a la red tras comprobarlo & Técnico y administración & 24 h \\
+    \rowcolor{filaalterna}
+    \textbf{Notificación} & Denunciar ante Policía o Guardia Civil y reclamar al banco con la denuncia. Enviar el correo a INCIBE-CERT. AEPD si el buzón contenía datos personales & Gerencia y asesoría & 72 h \\
+    \textbf{Lecciones aprendidas} & Usar el caso, sin señalar a nadie, en la siguiente formación & Técnico & 2 semanas \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\textbf{Medida preventiva principal.} Ningún cambio de cuenta bancaria se acepta por correo: se confirma por teléfono, con un número ya conocido, y lo autorizan dos personas. La variante del fraude no deja rastro en Wazuh, por lo que esta norma es su única barrera eficaz.
+
 \subsection{Playbook 3: acceso no autorizado}
-\guia{Misma estructura que el playbook anterior, adaptada a este incidente (escenarios E2 y E3).}
-\imagen{capturas/playbook_acceso.png}{Diagrama de flujo del playbook de acceso no autorizado}{fig:pb3}
+\label{sub:pb3}
+\textbf{Se activa con} las alertas ACC-1, ACC-2 o ACC-3, o con el aviso de alguien que ve actividad que no reconoce en su cuenta. \textbf{Gravedad:} alta; crítica si la cuenta es de administración. \textbf{Objetivo:} averiguar si el atacante ha entrado y expulsarlo antes de que llegue al ransomware.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    caja/.style={draw=tinta!70, line width=0.7pt, fill=fondo, rounded corners=2pt, text width=4.3cm, minimum height=0.95cm, align=center, inner sep=4pt},
+    pregunta/.style={caja, draw=acento, line width=1.1pt},
+    inicio/.style={caja, fill=acento, draw=acento, text=white},
+    grave/.style={caja, fill=riesgocritico, draw=riesgocritico, text=white},
+    paso/.style={draw=acento, line width=0.8pt, -{Stealth[length=2.2mm]}},
+    nota/.style={font=\ttfamily\tiny, text=acento, inner sep=2pt}
+  ]
+  \node[inicio] (n0) {\textbf{Alerta ACC-1, ACC-2 o ACC-3}};
+  \node[pregunta, below=5mm of n0] (n1) {¿Es un acceso legítimo?\\{\tiny confirmar por teléfono}};
+  \node[caja, below=5mm of n1] (n2) {\textbf{Bloquear la IP de origen}\\{\tiny en OPNsense}};
+  \node[pregunta, below=5mm of n2] (n3) {¿Hubo algún acceso con éxito?\\{\tiny evento 4624 desde esa IP}};
+  \node[caja, below=5mm of n3] (n4) {\textbf{Erradicar}\\{\tiny cambiar contraseñas y cerrar el RDP}};
+  \node[caja, below=5mm of n4] (n5) {\textbf{Recuperar y vigilar 30 días}};
+  \node[caja, below=5mm of n5] (n6) {\textbf{Lecciones aprendidas}};
+  \node[caja, right=2.1cm of n1] (s1) {Documentar y ajustar la regla};
+  \draw[paso] (n1) -- node[nota, above] {sí} (s1);
+  \node[grave, right=2.1cm of n3] (s3) {\textbf{Cuenta comprometida}\\{\tiny desactivarla, cerrar sesión y aislar el equipo}};
+  \draw[paso] (n3) -- node[nota, above] {sí} (s3);
+  \draw[paso] (s3.south) |- (n4.east);
+  \draw[paso] (n0) -- (n1);
+  \draw[paso] (n1) -- node[nota, right] {no} (n2);
+  \draw[paso] (n2) -- (n3);
+  \draw[paso] (n3) -- node[nota, right] {no} (n4);
+  \draw[paso] (n4) -- (n5);
+  \draw[paso] (n5) -- (n6);
+\end{tikzpicture}
+\caption{Diagrama de flujo del playbook de acceso no autorizado}
+\label{fig:pb3}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Playbook 3: acceso no autorizado}
+  \label{tab:pb3}
+  \footnotesize
+  \estilotabla[1.45]
+  \begin{tabularx}{\linewidth}{P{0.7} P{2.1} P{0.7} P{0.5}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Fase} & \cab{Acciones} & \cab{Responsable} & \cab{Plazo} \\
+    \rowcolor{filaalterna}
+    \textbf{Detección} & Anotar IP de origen, equipo atacado, cuentas probadas y hora & Técnico & 5 min \\
+    \textbf{Análisis} & Buscar en Wazuh \texttt{source.ip} con esa IP: primero los fallos (4625) y después los \textbf{accesos con éxito (4624)}. Llamar a la persona o a la gestoría para confirmar si eran ellas & Técnico & 15 min \\
+    \rowcolor{filaalterna}
+    \textbf{Contención} & Bloquear la IP en OPNsense. Si hubo acceso: \texttt{Disable-ADAccount} sobre la cuenta, cerrar su sesión (\texttt{logoff}) y desconectar el equipo & Técnico & 15 min \\
+    \textbf{Erradicación} & Revisar qué hizo la cuenta: grupos (ACC-2), cuentas nuevas, tareas programadas y servicios. Deshacer los cambios y cambiar la contraseña. Si era de administración, cambiar todas las de administración & Técnico y proveedor & 24 h \\
+    \rowcolor{filaalterna}
+    \textbf{Recuperación} & Reactivar la cuenta con contraseña nueva y doble factor. Sustituir el RDP expuesto por una VPN. Vigilar la cuenta y la IP durante 30 días & Técnico & 48 h \\
+    \textbf{Notificación} & Si se accedió a liquidaciones o nóminas, AEPD en 72 horas. Avisar a la gestoría si la cuenta era suya & Gerencia y asesoría & 72 h \\
+    \rowcolor{filaalterna}
+    \textbf{Lecciones aprendidas} & Revisar el umbral de bloqueo del dominio, los accesos de terceros y el umbral de ACC-3 & Técnico y gerencia & 2 semanas \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\textbf{Aplicación a la prueba del laboratorio.} En el ataque del apartado~\ref{sub:reglas}, la IP de origen era \texttt{10.10.20.50} y la cuenta \texttt{soc-prueba} no existe en el dominio. No pudo haber accesos con éxito, así que el playbook terminaría en el bloqueo de la IP y la revisión del umbral de bloqueo.
+
 \subsection{Simulacro}
 \guia{Documenta al menos un simulacro de mesa: fecha, participantes, escenario, tiempos, decisiones tomadas y mejoras detectadas.}
 
 \section{Plan de concienciación}
 \guia{Identifica los colectivos de la empresa y su riesgo principal, define las acciones formativas con su calendario (sesiones, píldoras, simulacro de phishing) y los indicadores para medir su eficacia (tasa de clics, correos reportados, plantilla formada). Incluye la formación del técnico en el uso del analista de IA (alfabetización en IA, capítulo~\ref{cap:normativa}).}
-\imagen{capturas/simulacro_phishing.png}{Correo utilizado en el simulacro de phishing}{fig:simulacro}
+\imagen{images/simulacro_phishing.png}{Correo utilizado en el simulacro de phishing}{fig:simulacro}
 
 \section{Procedimiento de notificación a autoridades}
 \guia{Explica cómo se clasifica un incidente (taxonomía y niveles de la Guía nacional de notificación y gestión de ciberincidentes) y a quién se notifica, en qué plazo y por qué canal: AEPD (72 horas), personas afectadas, INCIBE-CERT, CSIRT de referencia si aplica NIS2, Fuerzas y Cuerpos de Seguridad y aseguradora. Describe también el comité de crisis y la comunicación interna.}
-\imagen{capturas/flujo_notificacion.png}{Flujo de notificación y comité de crisis}{fig:notificacion}
+\imagen{images/flujo_notificacion.png}{Flujo de notificación y comité de crisis}{fig:notificacion}
 
 \section{Estimación del coste de implantación}
-\guia{Calcula la inversión inicial: servidor con los requisitos del laboratorio (8 núcleos y 16 hilos, 64 GB de RAM, 1 TB NVMe y GPU opcional para Ollama), horas de implantación y formación. El software es gratuito, pero en producción hay que contar con la API de pago de VirusTotal (o una alternativa con uso comercial permitido). Calcula también el coste anual de operación (horas del técnico, mantenimiento y consumo eléctrico) y compáralo con contratar un SOC gestionado y con el coste de sufrir un incidente en plena campaña.}
+\guia{Calcula la inversión inicial: servidor con los requisitos del laboratorio (8 núcleos y 16 hilos, 64 GB de RAM, 1 TB NVMe y GPU opcional para Ollama), horas de implantación y formación. El software es gratuito; valora como opción el canal de pago de Wazuh CTI, que recibe antes los indicadores nuevos. Calcula también el coste anual de operación (horas del técnico, mantenimiento y consumo eléctrico) y compáralo con contratar un SOC gestionado y con el coste de sufrir un incidente en plena campaña.}
 
 % ============================ 3 =====================================
 \chapter{Marco normativo aplicable}
@@ -1180,7 +2075,7 @@ Este capítulo analiza las normas que Oleosierra debe cumplir, qué le exigen y 
   \item \textbf{Comunicación a los afectados} (art.~34): cuando la brecha suponga un alto riesgo para los socios, trabajadores o clientes.
 \end{itemize}
 
-El propio SOC trata datos personales, porque los registros incluyen nombres de usuario, direcciones IP y actividad de los empleados. Este tratamiento se basa en el interés legítimo en garantizar la seguridad de la red (art.~6.1.f y considerando~49 del RGPD) y debe respetar el principio de minimización y unos plazos de conservación definidos. Por el mismo principio, el diseño evita comunicar datos a terceros: la integración con VirusTotal solo envía el hash de los ficheros, nunca su contenido, y el modelo de IA se ejecuta en un servidor propio. Además, la LOPDGDD (art.~87) y el Estatuto de los Trabajadores exigen informar a la plantilla de que el uso de los equipos de la empresa puede ser supervisado con fines de seguridad, por lo que la implantación del SOC debe ir acompañada de una política de uso de los dispositivos digitales.
+El propio SOC trata datos personales, porque los registros incluyen nombres de usuario, direcciones IP y actividad de los empleados. Este tratamiento se basa en el interés legítimo en garantizar la seguridad de la red (art.~6.1.f y considerando~49 del RGPD) y debe respetar el principio de minimización y unos plazos de conservación definidos. Por el mismo principio, el diseño evita comunicar datos a terceros: los hashes de los ficheros se comparan con una base de indicadores local y el modelo de IA se ejecuta en un servidor propio. Además, la LOPDGDD (art.~87) y el Estatuto de los Trabajadores exigen informar a la plantilla de que el uso de los equipos de la empresa puede ser supervisado con fines de seguridad, por lo que la implantación del SOC debe ir acompañada de una política de uso de los dispositivos digitales.
 
 Oleosierra no está obligada a designar un delegado de protección de datos (DPD), porque no figura entre los supuestos del artículo~37 del RGPD ni del artículo~34 de la LOPDGDD. Aun así, se recomienda designar uno externo por el volumen de datos de socios que maneja.
 
@@ -1207,9 +2102,9 @@ La norma ISO/IEC 27001 es voluntaria, pero las grandes envasadoras y cadenas de 
 El SOC propuesto \textbf{facilita ese proceso de certificación}, porque ya cumple varios de los controles del anexo~A que el auditor revisará:
 \begin{itemize}
   \item \textbf{Gestión de incidentes} (A.5.24 a A.5.28): planificación, valoración de eventos, respuesta, lecciones aprendidas y recogida de evidencias, mediante los playbooks y el registro de cada incidente.
-  \item \textbf{Inteligencia de amenazas} (A.5.7), mediante las reglas ET Open de Suricata y la consulta de reputación en VirusTotal.
+  \item \textbf{Inteligencia de amenazas} (A.5.7), mediante las reglas ET Open de Suricata y los indicadores de Wazuh CTI.
   \item \textbf{Concienciación y formación} (A.6.3) y \textbf{notificación de eventos por parte del personal} (A.6.8), mediante el plan de concienciación.
-  \item \textbf{Protección contra el malware} (A.8.7), \textbf{gestión de vulnerabilidades técnicas} (A.8.8) y \textbf{gestión de la configuración} (A.8.9), mediante la integración con VirusTotal, la respuesta activa y los módulos de vulnerabilidades y de evaluación de la configuración de Wazuh.
+  \item \textbf{Protección contra el malware} (A.8.7), \textbf{gestión de vulnerabilidades técnicas} (A.8.8) y \textbf{gestión de la configuración} (A.8.9), mediante la comparación con indicadores de amenazas, la respuesta activa y los módulos de vulnerabilidades y de evaluación de la configuración de Wazuh.
   \item \textbf{Registro de la actividad} (A.8.15) y \textbf{monitorización} (A.8.16), mediante el SIEM y el sistema de detección de intrusiones.
   \item \textbf{Seguridad de las redes} (A.8.20) y \textbf{segregación de redes} (A.8.22), mediante las VLAN y la política de filtrado de OPNsense.
 \end{itemize}
@@ -1253,9 +2148,9 @@ La Tabla~\ref{tab:normativa} resume qué normas afectan a Oleosierra, si son obl
 \section{Resultados obtenidos}
 \guia{Valora en qué medida se han cumplido los objetivos OE1 a OE9, con los resultados de las pruebas y del resto del trabajo.}
 \section{Limitaciones}
-\guia{Reflexiona sobre las limitaciones del trabajo: laboratorio frente a empresa real, número de escenarios, ataques conocidos de antemano, tamaño de los modelos y ejecución sin GPU, y límites de la API pública de VirusTotal.}
+\guia{Reflexiona sobre las limitaciones del trabajo: laboratorio frente a empresa real, número de escenarios, ataques conocidos de antemano, tamaño de los modelos y ejecución sin GPU, y cobertura de la base de indicadores de Wazuh.}
 \section{Líneas de mejora}
-\guia{Propón cómo continuar el trabajo: respuesta automática supervisada, asistente conversacional de threat hunting, nuevas fuentes de registros (correo en la nube, NAS de copias), más modelos o vigilancia de la red industrial de la almazara.}
+\guia{Propón cómo continuar el trabajo: respuesta automática supervisada, asistente conversacional de threat hunting, nuevas fuentes de registros (correo en la nube, resultado de las copias de seguridad), más modelos o vigilancia de la red industrial de la almazara.}
 
 % ===================== DECLARACIÓN DE USO DE IA ======================
 \chapter*{Declaración de uso de IA generativa}
@@ -1271,18 +2166,28 @@ La Tabla~\ref{tab:normativa} resume qué normas afectan a Oleosierra, si son obl
   \item Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo, de 14 de diciembre de 2022, relativa a las medidas destinadas a garantizar un elevado nivel común de ciberseguridad en toda la Unión (Directiva SRI 2). (2022). \textit{Diario Oficial de la Unión Europea}, L 333, 80--152. \url{https://eur-lex.europa.eu/eli/dir/2022/2555/oj}
   \item European Union Agency for Cybersecurity. (2025). \textit{ENISA threat landscape 2025}. \url{https://www.enisa.europa.eu/publications/enisa-threat-landscape-2025}
   \item International Organization for Standardization. (2022). \textit{Information security, cybersecurity and privacy protection --- Information security management systems --- Requirements} (Norma ISO/IEC 27001:2022). \url{https://www.iso.org/standard/27001}
+  \item Instituto Nacional de Ciberseguridad. (s.~f.). \textit{Fraude email comprometido}. \url{https://www.incibe.es/empresas/te-ayudamos/fraude-email-comprometido}
   \item Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. (2018). \textit{Boletín Oficial del Estado}, 294. \url{https://www.boe.es/eli/es/lo/2018/12/05/3}
+  \item Microsoft. (s.~f.). \textit{Sysmon overview} [Sysmon integrado en Windows]. Microsoft Learn. \url{https://learn.microsoft.com/windows/security/operating-system-security/sysmon/overview}
   \item Microsoft. (s.~f.). \textit{Sysmon}. Microsoft Learn. \url{https://learn.microsoft.com/es-es/sysinternals/downloads/sysmon}
   \item Ministerio de Hacienda y Administraciones Públicas. (2012). \textit{MAGERIT -- versión 3.0. Metodología de análisis y gestión de riesgos de los sistemas de información. Libro I: Método}. Portal de Administración Electrónica. \url{https://administracionelectronica.gob.es/pae_Home/pae_Documentacion/pae_Metodolog/pae_Magerit.html}
   \item MITRE Corporation. (s.~f.). \textit{MITRE ATT\&CK}. \url{https://attack.mitre.org}
+  \item National Institute of Standards and Technology. (2025). \textit{Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile} (NIST SP 800-61r3). \url{https://doi.org/10.6028/NIST.SP.800-61r3}
   \item OPNsense. (s.~f.). \textit{OPNsense documentation: Intrusion prevention system}. \url{https://docs.opnsense.org}
   \item Proofpoint. (s.~f.). \textit{Emerging Threats Open ruleset}. \url{https://rules.emergingthreats.net}
   \item Proxmox Server Solutions. (s.~f.). \textit{Proxmox VE administration guide}. \url{https://pve.proxmox.com/pve-docs/}
   \item Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos. (2016). \textit{Diario Oficial de la Unión Europea}, L 119, 1--88. \url{https://eur-lex.europa.eu/eli/reg/2016/679/oj}
   \item Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial). (2024). \textit{Diario Oficial de la Unión Europea}. \url{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}
   \item Reglamento (UE) 2026/1744 del Parlamento Europeo y del Consejo, por el que se modifica el Reglamento (UE) 2024/1689 en lo que respecta a la simplificación de la aplicación de las normas armonizadas en materia de inteligencia artificial (ómnibus digital sobre IA). (2026). \textit{Diario Oficial de la Unión Europea}. \url{https://eur-lex.europa.eu/eli/reg/2026/1744/oj}
-  \item VirusTotal. (s.~f.). \textit{VirusTotal API v3 reference}. \url{https://docs.virustotal.com}
-  \item Wazuh. (s.~f.). \textit{Wazuh documentation: Deployment on Docker, VirusTotal integration and Sysmon monitoring}. \url{https://documentation.wazuh.com/current/}
+  \item SwiftOnSecurity. (s.~f.). \textit{sysmon-config: A Sysmon configuration file for everybody to fork}. GitHub. \url{https://github.com/SwiftOnSecurity/sysmon-config}
+  \item Wazuh. (s.~f.). \textit{Wazuh documentation: Deployment on Docker and Sysmon monitoring}. \url{https://documentation.wazuh.com/current/}
+  \item Wazuh. (s.~f.). \textit{Agent enrollment service: Enrollment tokens}. \url{https://documentation.wazuh.com/current/user-manual/manager/wazuh-manager-services.html}
+  \item Wazuh. (s.~f.). \textit{Detecting a brute-force attack}. \url{https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html}
+  \item Wazuh. (s.~f.). \textit{Migrating rules from 4.x to 5.x}. GitHub. \url{https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/rules-4x-to-5x.md}
+  \item Wazuh. (s.~f.). \textit{Detecting and removing a known malicious file}. \url{https://documentation.wazuh.com/current/proof-of-concept-guide/detect-known-malicious-file.html}
+  \item Wazuh. (s.~f.). \textit{Migrating active response from 4.x to 5.x}. GitHub. \url{https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/active-response.md}
+  \item Wazuh. (s.~f.). \textit{Threat intelligence}. \url{https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/threat-intelligence.html}
+  \item Wazuh. (s.~f.). \textit{Migrating syslog input from 4.x to 5.x}. GitHub. \url{https://github.com/wazuh/wazuh/blob/main/docs/guide/migration/syslog-input-4x-to-5x.md}
 \end{list}
 
 \guia{Añade las fuentes adicionales que cites al completar el capítulo 2, en formato APA 7.ª edición y manteniendo el orden alfabético.}
@@ -1296,14 +2201,167 @@ La Tabla~\ref{tab:normativa} resume qué normas afectan a Oleosierra, si son obl
 
 \chapter{Ficheros de configuración}
 \label{anx:configuracion}
-\guia{Extractos comentados o enlace al repositorio con: docker-compose.yml, bloques relevantes de ossec.conf, reglas y decodificadores propios, script custom-ollama y exportación de las reglas de OPNsense. No incluyas la clave de la API de VirusTotal.}
+\guia{Extractos comentados o enlace al repositorio con: docker-compose.yml, bloques relevantes de \texttt{wazuh-manager.conf} y de los \texttt{agent.conf} de cada grupo, reglas y decodificadores propios, script custom-ollama y exportación de las reglas de OPNsense. No incluyas contraseñas ni tokens.}
 
 \chapter{Informes de los incidentes simulados}
 \label{anx:informes}
 \guia{Un informe por escenario (E1 a E7): detección, clasificación según la Guía nacional de notificación y gestión de ciberincidentes, contención, erradicación, recuperación y lecciones aprendidas, junto con el análisis de la IA y su comparación con el análisis manual.}
 
 \chapter{Playbooks en formato visual}
-\guia{Diagramas de flujo de los tres playbooks.}
+\label{anx:playbooks}
+
+Este anexo resume cada playbook de la sección~\ref{sec:playbooks} en una ficha de una página, pensada para imprimirse y tenerse a mano durante un incidente, incluso con los equipos parados. Las fases en rojo son las urgentes y los recuadros azules, las preguntas que deciden cómo seguir.
+
+\begin{table}[H]
+  \centering
+  \caption{Contactos de emergencia}
+  \label{tab:contactos}
+  \footnotesize
+  \estilotabla[1.45]
+  \begin{tabularx}{\linewidth}{P{1.1} P{1.0} P{0.9}}
+    \reglasup
+    \rowcolor{cabecera}
+    \cab{Contacto} & \cab{Para qué} & \cab{Teléfono} \\
+    \rowcolor{filaalterna}
+    \textbf{Técnico informático} & Cualquier alerta (L1 y L2) & \underline{\hspace{3cm}} \\
+    \textbf{Proveedor informático} & Escalado (L3) & \underline{\hspace{3cm}} \\
+    \rowcolor{filaalterna}
+    \textbf{Gerencia} & Comité de crisis & \underline{\hspace{3cm}} \\
+    \textbf{Banco, línea de fraude} & Anular transferencias & \underline{\hspace{3cm}} \\
+    \rowcolor{filaalterna}
+    \textbf{Asesoría jurídica} & AEPD y denuncias & \underline{\hspace{3cm}} \\
+    \textbf{INCIBE} & Ayuda en ciberseguridad & 017 \\
+    \rowcolor{filaalterna}
+    \textbf{Policía Nacional / Guardia Civil} & Denuncia & 091 / 062 \\
+    \reglainf
+  \end{tabularx}
+\end{table}
+
+\guia{Completa los teléfonos con datos ficticios de la cooperativa.}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    fase/.style={fill=tinta, text=white, minimum width=3.1cm, text width=2.8cm, align=center, inner sep=4pt},
+    urgente/.style={fase, fill=riesgocritico},
+    acc/.style={fill=fondo, draw=borde, line width=0.6pt, text width=\dimexpr\linewidth-3.1cm-14pt\relax, align=left, inner sep=6pt, minimum height=1.55cm},
+    dec/.style={acc, draw=acento, line width=1.1pt},
+    paso/.style={draw=acento, line width=1pt, -{Stealth[length=2.2mm]}}
+  ]
+  \node[fill=acento, text=white, text width=\dimexpr\linewidth-16pt\relax, inner sep=8pt, align=left, anchor=north west] (cab) at (0,0)
+    {{\large\bfseries Playbook 1 · Ransomware}\hfill {\bfseries Gravedad: crítica}\\[4pt]\textbf{Se activa con:} RAN-1, RAN-2 o RAN-3, malware que Defender no resuelve o ficheros que no se abren.\\[2pt]\textbf{Objetivo:} que el cifrado no llegue al servidor ni al disco de copias.};
+  \node[acc, anchor=north east] (a0) at ($(cab.south east)+(0,-0.36)$) {$\triangleright$ Anotar equipo, usuario, hora y orden o fichero de la alerta};
+  \path let \p1=(a0.north), \p2=(a0.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f0) at (cab.west |- a0.north) {\textbf{1. Detectar}\\[1pt]{\scriptsize 5 min}\\{\scriptsize Técnico}};
+  \node[dec, anchor=north east] (a1) at ($(a0.south east)+(0,-0.36)$) {$\triangleright$ \textbf{¿Hay una causa legítima?} Sí: documentar, ajustar la regla y cerrar\\[1pt]$\triangleright$ No: buscar más equipos con alertas y pasar a la fase 3};
+  \path let \p1=(a1.north), \p2=(a1.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f1) at (cab.west |- a1.north) {\textbf{2. Analizar}\\[1pt]{\scriptsize 15 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f0.south) -- (f1.north);
+  \node[acc, anchor=north east] (a2) at ($(a1.south east)+(0,-0.36)$) {$\triangleright$ \textbf{Desconectar el equipo de la red}\\[1pt]$\triangleright$ \textbf{Desconectar el disco externo de copias}\\[1pt]$\triangleright$ Desactivar la cuenta afectada y cortar el RDP\\[1pt]$\triangleright$ Bloquear en OPNsense las IP implicadas};
+  \path let \p1=(a2.north), \p2=(a2.south) in node[urgente, anchor=north west, minimum height={\y1-\y2}] (f2) at (cab.west |- a2.north) {\textbf{3. Contener}\\[1pt]{\scriptsize 30 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f1.south) -- (f2.north);
+  \node[dec, anchor=north east] (a3) at ($(a2.south east)+(0,-0.36)$) {$\triangleright$ \textbf{¿Está afectado el servidor?} Sí: desconectarlo, avisar al proveedor (L3) y reunir al comité de crisis};
+  \path let \p1=(a3.north), \p2=(a3.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f3) at (cab.west |- a3.north) {\textbf{4. Escalar}\\[1pt]{\scriptsize 30 min}\\{\scriptsize Gerencia}};
+  \draw[paso] (f2.south) -- (f3.north);
+  \node[acc, anchor=north east] (a4) at ($(a3.south east)+(0,-0.36)$) {$\triangleright$ Localizar la entrada (playbooks 2 y 3)\\[1pt]$\triangleright$ Reinstalar los equipos cifrados y cambiar contraseñas};
+  \path let \p1=(a4.north), \p2=(a4.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f4) at (cab.west |- a4.north) {\textbf{5. Erradicar}\\[1pt]{\scriptsize 24 h}\\{\scriptsize Técnico y L3}};
+  \draw[paso] (f3.south) -- (f4.north);
+  \node[acc, anchor=north east] (a5) at ($(a4.south east)+(0,-0.36)$) {$\triangleright$ Comprobar que la copia es anterior al ataque y está limpia\\[1pt]$\triangleright$ Restaurar: dominio, programa de entradas, liquidaciones y puestos\\[1pt]$\triangleright$ Registrar en papel las entregas de aceituna mientras tanto};
+  \path let \p1=(a5.north), \p2=(a5.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f5) at (cab.west |- a5.north) {\textbf{6. Recuperar}\\[1pt]{\scriptsize 24--72 h}\\{\scriptsize Técnico y L3}};
+  \draw[paso] (f4.south) -- (f5.north);
+  \node[dec, anchor=north east] (a6) at ($(a5.south east)+(0,-0.36)$) {$\triangleright$ \textbf{¿Hay datos personales afectados?} Sí: AEPD y, con riesgo alto, personas afectadas\\[1pt]$\triangleright$ Denuncia, INCIBE-CERT y aseguradora};
+  \path let \p1=(a6.north), \p2=(a6.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f6) at (cab.west |- a6.north) {\textbf{7. Notificar}\\[1pt]{\scriptsize 72 h}\\{\scriptsize Gerencia, asesoría}};
+  \draw[paso] (f5.south) -- (f6.north);
+  \node[acc, anchor=north east] (a7) at ($(a6.south east)+(0,-0.36)$) {$\triangleright$ Reunión de revisión, ajuste de reglas y prueba de restauración};
+  \path let \p1=(a7.north), \p2=(a7.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f7) at (cab.west |- a7.north) {\textbf{8. Aprender}\\[1pt]{\scriptsize 2 semanas}\\{\scriptsize Todos}};
+  \draw[paso] (f6.south) -- (f7.north);
+  \node[draw=riesgocritico, line width=1pt, text width=\dimexpr\linewidth-14pt\relax, inner sep=6pt, align=left, anchor=north east] (no) at ($(a7.south east)+(0,-0.4)$) {\textbf{\color{riesgocritico}Lo que no hay que hacer:} apagar los equipos sin necesidad, conectar el disco de copias a un equipo sospechoso ni pagar el rescate.};
+\end{tikzpicture}
+\caption{Ficha visual del playbook 1: ransomware}
+\label{fig:ficha1}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    fase/.style={fill=tinta, text=white, minimum width=3.1cm, text width=2.8cm, align=center, inner sep=4pt},
+    urgente/.style={fase, fill=riesgocritico},
+    acc/.style={fill=fondo, draw=borde, line width=0.6pt, text width=\dimexpr\linewidth-3.1cm-14pt\relax, align=left, inner sep=6pt, minimum height=1.55cm},
+    dec/.style={acc, draw=acento, line width=1.1pt},
+    paso/.style={draw=acento, line width=1pt, -{Stealth[length=2.2mm]}}
+  ]
+  \node[fill=acento, text=white, text width=\dimexpr\linewidth-16pt\relax, inner sep=8pt, align=left, anchor=north west] (cab) at (0,0)
+    {{\large\bfseries Playbook 2 · Phishing y fraude por correo}\hfill {\bfseries Gravedad: alta}\\[4pt]\textbf{Se activa con:} PHI-1 o PHI-2, un correo sospechoso o un proveedor que no ha cobrado.\\[2pt]\textbf{Objetivo:} recuperar el dinero y cerrar el acceso del atacante.};
+  \node[acc, anchor=north east] (a0) at ($(cab.south east)+(0,-0.36)$) {$\triangleright$ Conservar el correo original y avisar al técnico por teléfono};
+  \path let \p1=(a0.north), \p2=(a0.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f0) at (cab.west |- a0.north) {\textbf{1. Detectar}\\[1pt]{\scriptsize 10 min}\\{\scriptsize Quien lo recibe}};
+  \node[dec, anchor=north east] (a1) at ($(a0.south east)+(0,-0.36)$) {$\triangleright$ \textbf{¿Se ha pagado o cambiado una cuenta?} Sí: fase 3\\[1pt]$\triangleright$ \textbf{¿Se han escrito credenciales?} Sí: fase 4, buzón\\[1pt]$\triangleright$ \textbf{¿Se ha abierto un adjunto?} Sí: fase 4, equipo\\[1pt]$\triangleright$ Responder siempre a las tres: puede haber varias consecuencias};
+  \path let \p1=(a1.north), \p2=(a1.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f1) at (cab.west |- a1.north) {\textbf{2. Preguntar}\\[1pt]{\scriptsize 10 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f0.south) -- (f1.north);
+  \node[acc, anchor=north east] (a2) at ($(a1.south east)+(0,-0.36)$) {$\triangleright$ \textbf{Llamar al banco} para anular o bloquear la transferencia\\[1pt]$\triangleright$ Paralizar los pagos a ese proveedor\\[1pt]$\triangleright$ Llamar al proveedor al teléfono de siempre, nunca al del correo};
+  \path let \p1=(a2.north), \p2=(a2.south) in node[urgente, anchor=north west, minimum height={\y1-\y2}] (f2) at (cab.west |- a2.north) {\textbf{3. Frenar el fraude}\\[1pt]{\scriptsize Inmediato}\\{\scriptsize Administración}};
+  \draw[paso] (f1.south) -- (f2.north);
+  \node[acc, anchor=north east] (a3) at ($(a2.south east)+(0,-0.36)$) {$\triangleright$ Buzón: cerrar sesiones, cambiar contraseña, activar doble factor y revisar reglas de reenvío\\[1pt]$\triangleright$ Equipo: aislarlo de la red. Si hay cifrado, playbook 1};
+  \path let \p1=(a3.north), \p2=(a3.south) in node[urgente, anchor=north west, minimum height={\y1-\y2}] (f3) at (cab.west |- a3.north) {\textbf{4. Contener}\\[1pt]{\scriptsize 30 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f2.south) -- (f3.north);
+  \node[acc, anchor=north east] (a4) at ($(a3.south east)+(0,-0.36)$) {$\triangleright$ Retirar el correo de todos los buzones y bloquear remitente y dominio};
+  \path let \p1=(a4.north), \p2=(a4.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f4) at (cab.west |- a4.north) {\textbf{5. Erradicar}\\[1pt]{\scriptsize 4 h}\\{\scriptsize Técnico}};
+  \draw[paso] (f3.south) -- (f4.north);
+  \node[acc, anchor=north east] (a5) at ($(a4.south east)+(0,-0.36)$) {$\triangleright$ Reactivar los pagos con doble verificación};
+  \path let \p1=(a5.north), \p2=(a5.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f5) at (cab.west |- a5.north) {\textbf{6. Recuperar}\\[1pt]{\scriptsize 24 h}\\{\scriptsize Técnico, administración}};
+  \draw[paso] (f4.south) -- (f5.north);
+  \node[acc, anchor=north east] (a6) at ($(a5.south east)+(0,-0.36)$) {$\triangleright$ Denuncia y reclamación al banco. Correo a INCIBE-CERT\\[1pt]$\triangleright$ AEPD si el buzón contenía datos personales};
+  \path let \p1=(a6.north), \p2=(a6.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f6) at (cab.west |- a6.north) {\textbf{7. Notificar}\\[1pt]{\scriptsize 72 h}\\{\scriptsize Gerencia, asesoría}};
+  \draw[paso] (f5.south) -- (f6.north);
+  \node[acc, anchor=north east] (a7) at ($(a6.south east)+(0,-0.36)$) {$\triangleright$ Usar el caso en la siguiente formación, sin señalar a nadie};
+  \path let \p1=(a7.north), \p2=(a7.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f7) at (cab.west |- a7.north) {\textbf{8. Aprender}\\[1pt]{\scriptsize 2 semanas}\\{\scriptsize Técnico}};
+  \draw[paso] (f6.south) -- (f7.north);
+  \node[draw=riesgocritico, line width=1pt, text width=\dimexpr\linewidth-14pt\relax, inner sep=6pt, align=left, anchor=north east] (no) at ($(a7.south east)+(0,-0.4)$) {\textbf{\color{riesgocritico}Lo que no hay que hacer:} borrar el correo, responder al remitente ni confirmar una cuenta bancaria por correo.};
+\end{tikzpicture}
+\caption{Ficha visual del playbook 2: phishing y fraude por correo}
+\label{fig:ficha2}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    fase/.style={fill=tinta, text=white, minimum width=3.1cm, text width=2.8cm, align=center, inner sep=4pt},
+    urgente/.style={fase, fill=riesgocritico},
+    acc/.style={fill=fondo, draw=borde, line width=0.6pt, text width=\dimexpr\linewidth-3.1cm-14pt\relax, align=left, inner sep=6pt, minimum height=1.55cm},
+    dec/.style={acc, draw=acento, line width=1.1pt},
+    paso/.style={draw=acento, line width=1pt, -{Stealth[length=2.2mm]}}
+  ]
+  \node[fill=acento, text=white, text width=\dimexpr\linewidth-16pt\relax, inner sep=8pt, align=left, anchor=north west] (cab) at (0,0)
+    {{\large\bfseries Playbook 3 · Acceso no autorizado}\hfill {\bfseries Gravedad: alta}\\[4pt]\textbf{Se activa con:} ACC-1, ACC-2 o ACC-3, o actividad que alguien no reconoce en su cuenta.\\[2pt]\textbf{Objetivo:} saber si el atacante ha entrado y expulsarlo antes del ransomware.};
+  \node[acc, anchor=north east] (a0) at ($(cab.south east)+(0,-0.36)$) {$\triangleright$ Anotar IP de origen, equipo atacado, cuentas y hora};
+  \path let \p1=(a0.north), \p2=(a0.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f0) at (cab.west |- a0.north) {\textbf{1. Detectar}\\[1pt]{\scriptsize 5 min}\\{\scriptsize Técnico}};
+  \node[dec, anchor=north east] (a1) at ($(a0.south east)+(0,-0.36)$) {$\triangleright$ \textbf{¿Es un acceso legítimo?} Confirmarlo por teléfono con la persona o la gestoría\\[1pt]$\triangleright$ Sí: documentar, ajustar la regla y cerrar};
+  \path let \p1=(a1.north), \p2=(a1.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f1) at (cab.west |- a1.north) {\textbf{2. Analizar}\\[1pt]{\scriptsize 15 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f0.south) -- (f1.north);
+  \node[acc, anchor=north east] (a2) at ($(a1.south east)+(0,-0.36)$) {$\triangleright$ \textbf{Bloquear la IP de origen en OPNsense}};
+  \path let \p1=(a2.north), \p2=(a2.south) in node[urgente, anchor=north west, minimum height={\y1-\y2}] (f2) at (cab.west |- a2.north) {\textbf{3. Contener}\\[1pt]{\scriptsize 15 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f1.south) -- (f2.north);
+  \node[dec, anchor=north east] (a3) at ($(a2.south east)+(0,-0.36)$) {$\triangleright$ \textbf{¿Hubo algún acceso con éxito?} Buscar en Wazuh \texttt{event.code: 4624} con esa \texttt{source.ip}\\[1pt]$\triangleright$ Sí: desactivar la cuenta, cerrar su sesión y aislar el equipo};
+  \path let \p1=(a3.north), \p2=(a3.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f3) at (cab.west |- a3.north) {\textbf{4. Comprobar}\\[1pt]{\scriptsize 15 min}\\{\scriptsize Técnico}};
+  \draw[paso] (f2.south) -- (f3.north);
+  \node[acc, anchor=north east] (a4) at ($(a3.south east)+(0,-0.36)$) {$\triangleright$ Revisar grupos, cuentas nuevas, tareas programadas y servicios\\[1pt]$\triangleright$ Deshacer los cambios y renovar contraseñas};
+  \path let \p1=(a4.north), \p2=(a4.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f4) at (cab.west |- a4.north) {\textbf{5. Erradicar}\\[1pt]{\scriptsize 24 h}\\{\scriptsize Técnico y L3}};
+  \draw[paso] (f3.south) -- (f4.north);
+  \node[acc, anchor=north east] (a5) at ($(a4.south east)+(0,-0.36)$) {$\triangleright$ Reactivar la cuenta con doble factor y sustituir el RDP por una VPN\\[1pt]$\triangleright$ Vigilar la cuenta y la IP durante 30 días};
+  \path let \p1=(a5.north), \p2=(a5.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f5) at (cab.west |- a5.north) {\textbf{6. Recuperar}\\[1pt]{\scriptsize 48 h}\\{\scriptsize Técnico}};
+  \draw[paso] (f4.south) -- (f5.north);
+  \node[acc, anchor=north east] (a6) at ($(a5.south east)+(0,-0.36)$) {$\triangleright$ AEPD si se accedió a liquidaciones o nóminas\\[1pt]$\triangleright$ Avisar a la gestoría si la cuenta era suya};
+  \path let \p1=(a6.north), \p2=(a6.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f6) at (cab.west |- a6.north) {\textbf{7. Notificar}\\[1pt]{\scriptsize 72 h}\\{\scriptsize Gerencia, asesoría}};
+  \draw[paso] (f5.south) -- (f6.north);
+  \node[acc, anchor=north east] (a7) at ($(a6.south east)+(0,-0.36)$) {$\triangleright$ Revisar el umbral de bloqueo del dominio y los accesos de terceros};
+  \path let \p1=(a7.north), \p2=(a7.south) in node[fase, anchor=north west, minimum height={\y1-\y2}] (f7) at (cab.west |- a7.north) {\textbf{8. Aprender}\\[1pt]{\scriptsize 2 semanas}\\{\scriptsize Técnico, gerencia}};
+  \draw[paso] (f6.south) -- (f7.north);
+  \node[draw=riesgocritico, line width=1pt, text width=\dimexpr\linewidth-14pt\relax, inner sep=6pt, align=left, anchor=north east] (no) at ($(a7.south east)+(0,-0.4)$) {\textbf{\color{riesgocritico}Lo que no hay que hacer:} cambiar solo la contraseña sin cerrar la sesión abierta, ni avisar por un correo que el atacante pueda leer.};
+\end{tikzpicture}
+\caption{Ficha visual del playbook 3: acceso no autorizado}
+\label{fig:ficha3}
+\end{figure}
 
 \chapter{Materiales de concienciación}
 \guia{Infografías, guiones de las píldoras formativas y correo del simulacro de phishing.}

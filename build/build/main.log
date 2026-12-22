@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.11.5)  19 NOV 2026 10:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.11.5)  22 DEC 2026 17:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"c:/Users/danie/Desktop/Proyecto final/main.tex"
-(c:/Users/danie/Desktop/Proyecto final/main.tex
+**c:/Users/danie/Desktop/Proyecto_Final_Incidentes/main.tex
+(c:/Users/danie/Desktop/Proyecto_Final_Incidentes/main.tex
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-10-09>
 (C:\Users\danie\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
@@ -588,7 +588,7 @@ Package: xurl 2022/01/09 v 0.10 modify URL breaks
 ) (C:\Users\danie\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count337
-) (c:\Users\danie\Desktop\Proyecto final\build\build\main.aux
+) (c:\Users\danie\Desktop\Proyecto_Final_Incidentes\build\build\main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
@@ -596,35 +596,35 @@ Package babel Info: 'spanish' activates 'spanish' shorthands.
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 214.
-LaTeX Font Info:    ... okay on input line 214.
-LaTeX Info: Redefining \. on input line 214.
-LaTeX Info: Redefining \% on input line 214.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 231.
+LaTeX Font Info:    ... okay on input line 231.
+LaTeX Info: Redefining \. on input line 231.
+LaTeX Info: Redefining \% on input line 231.
 \c@mv@tabular=\count338
 \c@mv@boldtabular=\count339
-LaTeX Info: Redefining \microtypecontext on input line 214.
-Package microtype Info: Applying patch `item' on input line 214.
-Package microtype Info: Applying patch `toc' on input line 214.
-Package microtype Info: Applying patch `eqnum' on input line 214.
-Package microtype Info: Applying patch `footnote' on input line 214.
-Package microtype Info: Applying patch `verbatim' on input line 214.
-LaTeX Info: Redefining \microtypesetup on input line 214.
+LaTeX Info: Redefining \microtypecontext on input line 231.
+Package microtype Info: Applying patch `item' on input line 231.
+Package microtype Info: Applying patch `toc' on input line 231.
+Package microtype Info: Applying patch `eqnum' on input line 231.
+Package microtype Info: Applying patch `footnote' on input line 231.
+Package microtype Info: Applying patch `verbatim' on input line 231.
+LaTeX Info: Redefining \microtypesetup on input line 231.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -696,63 +696,63 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 214.
- (c:\Users\danie\Desktop\Proyecto final\build\build\main.out) (c:\Users\danie\Desktop\Proyecto final\build\build\main.out)
+Package hyperref Info: Link coloring OFF on input line 231.
+ (c:\Users\danie\Desktop\Proyecto_Final_Incidentes\build\build\main.out) (c:\Users\danie\Desktop\Proyecto_Final_Incidentes\build\build\main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+plxMono-TLF on input line 273.
+LaTeX Font Info:    Trying to load font information for T1+plxMono-TLF on input line 290.
  (C:\Users\danie\AppData\Local\Programs\MiKTeX\tex/latex/plex\t1plxmono-tlf.fd
 File: T1plxMono-TLF.fd 2025/07/27 (autoinst) Font definitions for T1/plxMono-TLF.
 )
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 273.
+(Font)              scaled to size 10.07397pt on input line 290.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `plxMono-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 9.19998pt on input line 273.
+(Font)              scaled to size 9.19998pt on input line 290.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 10.95pt on input line 276.
+(Font)              scaled to size 10.95pt on input line 293.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 38.0pt on input line 276.
+(Font)              scaled to size 38.0pt on input line 293.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 10.5pt on input line 281.
+(Font)              scaled to size 10.5pt on input line 298.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 10.5pt on input line 281.
+(Font)              scaled to size 10.5pt on input line 298.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 288.
+(Font)              scaled to size 10.0pt on input line 305.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 288.
+(Font)              scaled to size 10.0pt on input line 305.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 5.51999pt on input line 333.
+(Font)              scaled to size 5.51999pt on input line 350.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/b/n' will be
-(Font)              scaled to size 5.51999pt on input line 333.
-LaTeX Font Info:    Trying to load font information for TS1+plxMono-TLF on input line 333.
+(Font)              scaled to size 5.51999pt on input line 350.
+LaTeX Font Info:    Trying to load font information for TS1+plxMono-TLF on input line 350.
  (C:\Users\danie\AppData\Local\Programs\MiKTeX\tex/latex/plex\ts1plxmono-tlf.fd
 File: TS1plxMono-TLF.fd 2025/07/27 (autoinst) Font definitions for TS1/plxMono-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/plxMono-TLF/b/n' will be
-(Font)              scaled to size 5.51999pt on input line 333.
+(Font)              scaled to size 5.51999pt on input line 350.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `plxMono-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 7.35999pt on input line 342.
+(Font)              scaled to size 7.35999pt on input line 359.
 LaTeX Font Info:    Font shape `TS1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 5.51999pt on input line 353.
+(Font)              scaled to size 5.51999pt on input line 370.
 
 
 [1
 
 {C:/Users/danie/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/plex/plx_2jqefy.enc}{C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/plex/plx_gmchnq.enc}{C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/plex/plx_koxhod.enc}]
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 28.0pt on input line 373.
+(Font)              scaled to size 28.0pt on input line 390.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 28.0pt on input line 373.
- (c:\Users\danie\Desktop\Proyecto final\build\build\main.toc
+(Font)              scaled to size 28.0pt on input line 390.
+ (c:\Users\danie\Desktop\Proyecto_Final_Incidentes\build\build\main.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/b/n' will be
@@ -777,221 +777,1017 @@ Cap\'{\i }tulo 1.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 379.
+(Font)              <7> on input line 396.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 379.
+(Font)              <5> on input line 396.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 381.
+(Font)              scaled to size 14.4pt on input line 398.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 381.
+(Font)              scaled to size 14.4pt on input line 398.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/b/n' will be
-(Font)              scaled to size 13.24796pt on input line 381.
+(Font)              scaled to size 13.24796pt on input line 398.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 13.24796pt on input line 381.
+(Font)              scaled to size 13.24796pt on input line 398.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/it' will be
-(Font)              scaled to size 10.95pt on input line 383.
+(Font)              scaled to size 10.95pt on input line 400.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <10.95> on input line 389.
+(Font)              <10.95> on input line 406.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 389.
+(Font)              <8> on input line 406.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 389.
+(Font)              <6> on input line 406.
 
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.410 
+l.427 
        [1
 
 
 ]
 
-LaTeX Info: Redefining \. on input line 426.
-LaTeX Info: Redefining \% on input line 426.
+LaTeX Info: Redefining \. on input line 443.
+LaTeX Info: Redefining \% on input line 443.
 Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 426.
+(babel)             Reported on input line 443.
 LaTeX Font Info:    Font shape `TS1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 7.35999pt on input line 426.
+(Font)              scaled to size 7.35999pt on input line 443.
 [2]
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/b/n' will be
-(Font)              scaled to size 9.19998pt on input line 433.
+(Font)              scaled to size 9.19998pt on input line 450.
 
 
-LaTeX Info: Redefining \. on input line 447.
-LaTeX Info: Redefining \% on input line 447.
+LaTeX Info: Redefining \. on input line 464.
+LaTeX Info: Redefining \% on input line 464.
 [3]
 
-LaTeX Info: Redefining \. on input line 461.
-LaTeX Info: Redefining \% on input line 461.
+LaTeX Info: Redefining \. on input line 478.
+LaTeX Info: Redefining \% on input line 478.
 [4]
 Cap\'{\i }tulo 2.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 466.
+(Font)              scaled to size 12.0pt on input line 487.
 LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 466.
+(Font)              scaled to size 12.0pt on input line 487.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/b/n' will be
-(Font)              scaled to size 11.03998pt on input line 466.
+(Font)              scaled to size 11.03998pt on input line 487.
 LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/n' will be
-(Font)              scaled to size 11.03998pt on input line 466.
-LaTeX Font Info:    Trying to load font information for TS1+plxSans-TLF on input line 471.
-(C:\Users\danie\AppData\Local\Programs\MiKTeX\tex/latex/plex\ts1plxsans-tlf.fd
-File: TS1plxSans-TLF.fd 2025/07/27 (autoinst) Font definitions for TS1/plxSans-TLF.
-)
-LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/it' will be
-(Font)              scaled to size 10.95pt on input line 471.
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `plxSans-TLF' (encoding: TS1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 472.
+(Font)              scaled to size 11.03998pt on input line 487.
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 495.
 
 
 [5
 
 ]
-LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 561.
-LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 8.0pt on input line 561.
-LaTeX Font Info:    Font shape `TS1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 8.0pt on input line 561.
-LaTeX Font Info:    Font shape `T1/plxMono-TLF/b/n' will be
-(Font)              scaled to size 7.35999pt on input line 561.
-LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 561.
-LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 561.
-LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 561.
-LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
-(Font)              scaled to size 6.0pt on input line 561.
 
-
-LaTeX Info: Redefining \. on input line 589.
-LaTeX Info: Redefining \% on input line 589.
+LaTeX Info: Redefining \. on input line 527.
+LaTeX Info: Redefining \% on input line 527.
 [6]
-LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 596.
+Underfull \hbox (badness 10000) in alignment at lines 568--568
+[][][][] 
+ []
 
 
-LaTeX Info: Redefining \. on input line 617.
-LaTeX Info: Redefining \% on input line 617.
-[7]
 
-LaTeX Info: Redefining \. on input line 649.
-LaTeX Info: Redefining \% on input line 649.
+LaTeX Info: Redefining \. on input line 570.
+LaTeX Info: Redefining \% on input line 570.
+[7] (C:\Users\danie\AppData\Local\Programs\MiKTeX\tex/latex/plex\ts1plxsans-tlf.fd)
+LaTeX Font Info:    Faking \texteuro for font family plxSans-TLF
+(Font)              in TS1 encoding on input line 596.
+LaTeX Font Info:    Faking \texteuro for font family plxSans-TLF
+(Font)              in TS1 encoding on input line 596.
+LaTeX Font Info:    Faking \texteuro for font family plxSans-TLF
+(Font)              in TS1 encoding on input line 596.
+
+
+LaTeX Info: Redefining \. on input line 598.
+LaTeX Info: Redefining \% on input line 598.
 [8]
 
-LaTeX Info: Redefining \. on input line 659.
-LaTeX Info: Redefining \% on input line 659.
+LaTeX Info: Redefining \. on input line 632.
+LaTeX Info: Redefining \% on input line 632.
 [9]
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
+(Font)              scaled to size 8.0pt on input line 656.
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
+(Font)              scaled to size 8.0pt on input line 656.
+LaTeX Font Info:    Font shape `TS1/plxSans-TLF/b/n' will be
+(Font)              scaled to size 8.0pt on input line 662.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `plxSans-TLF' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/n' will be
+(Font)              scaled to size 10.0pt on input line 681.
 
-LaTeX Info: Redefining \. on input line 683.
-LaTeX Info: Redefining \% on input line 683.
+
+LaTeX Info: Redefining \. on input line 686.
+LaTeX Info: Redefining \% on input line 686.
 [10]
 
-LaTeX Info: Redefining \. on input line 707.
-LaTeX Info: Redefining \% on input line 707.
+LaTeX Info: Redefining \. on input line 715.
+LaTeX Info: Redefining \% on input line 715.
 [11]
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/n' will be
+(Font)              scaled to size 6.0pt on input line 734.
+LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/n' will be
+(Font)              scaled to size 6.0pt on input line 734.
 
-LaTeX Info: Redefining \. on input line 727.
-LaTeX Info: Redefining \% on input line 727.
+Underfull \hbox (badness 10000) in alignment at lines 765--765
+[][][][][][] 
+ []
+
+
+
+LaTeX Info: Redefining \. on input line 767.
+LaTeX Info: Redefining \% on input line 767.
 [12]
+LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/n' will be
+(Font)              scaled to size 8.0pt on input line 856.
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/n' will be
+(Font)              scaled to size 6.0pt on input line 856.
 
-LaTeX Info: Redefining \. on input line 733.
-LaTeX Info: Redefining \% on input line 733.
+
+LaTeX Info: Redefining \. on input line 884.
+LaTeX Info: Redefining \% on input line 884.
 [13]
 
-LaTeX Info: Redefining \. on input line 743.
-LaTeX Info: Redefining \% on input line 743.
+LaTeX Info: Redefining \. on input line 914.
+LaTeX Info: Redefining \% on input line 914.
 [14]
 
-LaTeX Info: Redefining \. on input line 748.
-LaTeX Info: Redefining \% on input line 748.
+LaTeX Info: Redefining \. on input line 955.
+LaTeX Info: Redefining \% on input line 955.
 [15]
+
+LaTeX Info: Redefining \. on input line 965.
+LaTeX Info: Redefining \% on input line 965.
+[16]
+
+LaTeX Info: Redefining \. on input line 989.
+LaTeX Info: Redefining \% on input line 989.
+[17]
+Underfull \hbox (badness 10000) in alignment at lines 1024--1024
+[][][][] 
+ []
+
+
+
+LaTeX Info: Redefining \. on input line 1026.
+LaTeX Info: Redefining \% on input line 1026.
+[18]
+
+LaTeX Info: Redefining \. on input line 1063.
+LaTeX Info: Redefining \% on input line 1063.
+[19]
+
+LaTeX Info: Redefining \. on input line 1074.
+LaTeX Info: Redefining \% on input line 1074.
+[20]
+<images/proxmox_resumen_nodo.png, id=577, 1114.1625pt x 381.425pt>
+File: images/proxmox_resumen_nodo.png Graphic file (type png)
+<use images/proxmox_resumen_nodo.png>
+Package pdftex.def Info: images/proxmox_resumen_nodo.png  used on input line 1075.
+(pdftex.def)             Requested size: 394.3489pt x 135.00232pt.
+<images/proxmox_crear_bridge.png, id=579, 411.5375pt x 190.7125pt>
+File: images/proxmox_crear_bridge.png Graphic file (type png)
+<use images/proxmox_crear_bridge.png>
+Package pdftex.def Info: images/proxmox_crear_bridge.png  used on input line 1086.
+(pdftex.def)             Requested size: 394.35565pt x 182.75015pt.
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/m/it' will be
+(Font)              scaled to size 10.0pt on input line 1086.
+
+
+LaTeX Info: Redefining \. on input line 1087.
+LaTeX Info: Redefining \% on input line 1087.
+[21 <./images/proxmox_resumen_nodo.png>]
+<images/proxmox_cambios_pendientes.png, id=588, 973.6375pt x 572.1375pt>
+File: images/proxmox_cambios_pendientes.png Graphic file (type png)
+<use images/proxmox_cambios_pendientes.png>
+Package pdftex.def Info: images/proxmox_cambios_pendientes.png  used on input line 1090.
+(pdftex.def)             Requested size: 394.35074pt x 231.73187pt.
+<images/proxmox_bridge_vlan_aware.png, id=590, 973.6375pt x 572.1375pt>
+File: images/proxmox_bridge_vlan_aware.png Graphic file (type png)
+<use images/proxmox_bridge_vlan_aware.png>
+Package pdftex.def Info: images/proxmox_bridge_vlan_aware.png  used on input line 1094.
+(pdftex.def)             Requested size: 394.35074pt x 231.73187pt.
+
+
+LaTeX Info: Redefining \. on input line 1095.
+LaTeX Info: Redefining \% on input line 1095.
+[22 <./images/proxmox_crear_bridge.png> <./images/proxmox_cambios_pendientes.png>]
+<images/proxmox_vm_opnsense_hardware.png, id=599, 1119.18124pt x 311.1625pt>
+File: images/proxmox_vm_opnsense_hardware.png Graphic file (type png)
+<use images/proxmox_vm_opnsense_hardware.png>
+Package pdftex.def Info: images/proxmox_vm_opnsense_hardware.png  used on input line 1105.
+(pdftex.def)             Requested size: 394.34921pt x 109.63968pt.
+
+
+LaTeX Info: Redefining \. on input line 1108.
+LaTeX Info: Redefining \% on input line 1108.
+[23 <./images/proxmox_bridge_vlan_aware.png> <./images/proxmox_vm_opnsense_hardware.png>]
+<images/opnsense_menu_consola.png, id=606, 1055.945pt x 582.175pt>
+File: images/opnsense_menu_consola.png Graphic file (type png)
+<use images/opnsense_menu_consola.png>
+Package pdftex.def Info: images/opnsense_menu_consola.png  used on input line 1109.
+(pdftex.def)             Requested size: 394.35104pt x 217.41788pt.
+<images/opnsense_interfaces_vlan.png, id=609, 904.37875pt x 426.59375pt>
+File: images/opnsense_interfaces_vlan.png Graphic file (type png)
+<use images/opnsense_interfaces_vlan.png>
+Package pdftex.def Info: images/opnsense_interfaces_vlan.png  used on input line 1115.
+(pdftex.def)             Requested size: 394.33997pt x 186.0094pt.
+
+
+LaTeX Info: Redefining \. on input line 1116.
+LaTeX Info: Redefining \% on input line 1116.
+[24 <./images/opnsense_menu_consola.png>]
+<images/opnsense_kea_general.png, id=619, 904.37875pt x 360.34625pt>
+File: images/opnsense_kea_general.png Graphic file (type png)
+<use images/opnsense_kea_general.png>
+Package pdftex.def Info: images/opnsense_kea_general.png  used on input line 1119.
+(pdftex.def)             Requested size: 394.33997pt x 157.12325pt.
+<images/opnsense_kea_subredes.png, id=620, 904.37875pt x 293.095pt>
+File: images/opnsense_kea_subredes.png Graphic file (type png)
+<use images/opnsense_kea_subredes.png>
+Package pdftex.def Info: images/opnsense_kea_subredes.png  used on input line 1121.
+(pdftex.def)             Requested size: 394.33997pt x 127.7994pt.
+
+
+LaTeX Info: Redefining \. on input line 1122.
+LaTeX Info: Redefining \% on input line 1122.
+[25 <./images/opnsense_interfaces_vlan.png> <./images/opnsense_kea_general.png>]
+<images/opnsense_unbound.png, id=628, 904.37875pt x 426.59375pt>
+File: images/opnsense_unbound.png Graphic file (type png)
+<use images/opnsense_unbound.png>
+Package pdftex.def Info: images/opnsense_unbound.png  used on input line 1125.
+(pdftex.def)             Requested size: 394.33997pt x 186.0094pt.
+
+
+LaTeX Info: Redefining \. on input line 1150.
+LaTeX Info: Redefining \% on input line 1150.
+[26 <./images/opnsense_kea_subredes.png> <./images/opnsense_unbound.png>]
+<images/opnsense_alias.png, id=638, 1212.53pt x 355.3275pt>
+File: images/opnsense_alias.png Graphic file (type png)
+<use images/opnsense_alias.png>
+Package pdftex.def Info: images/opnsense_alias.png  used on input line 1151.
+(pdftex.def)             Requested size: 394.34511pt x 115.56139pt.
+
+Underfull \hbox (badness 10000) in alignment at lines 1199--1199
+[][][][][][] 
+ []
+
+
+
+LaTeX Info: Redefining \. on input line 1201.
+LaTeX Info: Redefining \% on input line 1201.
+[27 <./images/opnsense_alias.png (PNG copy)>]
+<images/opnsense_reglas_1.png, id=653, 618.31pt x 348.30125pt>
+File: images/opnsense_reglas_1.png Graphic file (type png)
+<use images/opnsense_reglas_1.png>
+Package pdftex.def Info: images/opnsense_reglas_1.png  used on input line 1202.
+(pdftex.def)             Requested size: 394.36789pt x 222.15204pt.
+
+
+LaTeX Info: Redefining \. on input line 1203.
+LaTeX Info: Redefining \% on input line 1203.
+[28]
+<images/opnsense_reglas_2.png, id=658, 815.045pt x 442.65375pt>
+File: images/opnsense_reglas_2.png Graphic file (type png)
+<use images/opnsense_reglas_2.png>
+Package pdftex.def Info: images/opnsense_reglas_2.png  used on input line 1204.
+(pdftex.def)             Requested size: 394.35117pt x 214.17346pt.
+<images/opnsense_reglas_wan.png, id=659, 1219.55624pt x 72.27pt>
+File: images/opnsense_reglas_wan.png Graphic file (type png)
+<use images/opnsense_reglas_wan.png>
+Package pdftex.def Info: images/opnsense_reglas_wan.png  used on input line 1206.
+(pdftex.def)             Requested size: 394.34132pt x 23.36836pt.
+
+
+LaTeX Info: Redefining \. on input line 1211.
+LaTeX Info: Redefining \% on input line 1211.
+[29 <./images/opnsense_reglas_1.png (PNG copy)> <./images/opnsense_reglas_2.png (PNG copy)> <./images/opnsense_reglas_wan.png (PNG copy)>]
+<images/opnsense_alias_puertos_wazuh.png, id=666, 953.5625pt x 347.2975pt>
+File: images/opnsense_alias_puertos_wazuh.png Graphic file (type png)
+<use images/opnsense_alias_puertos_wazuh.png>
+Package pdftex.def Info: images/opnsense_alias_puertos_wazuh.png  used on input line 1212.
+(pdftex.def)             Requested size: 394.35335pt x 143.62762pt.
+LaTeX Font Info:    Font shape `T1/plxSans-TLF/b/it' will be
+(Font)              scaled to size 10.95pt on input line 1219.
+<images/opnsense_log_bloqueos.png, id=668, 1445.4pt x 451.6875pt>
+File: images/opnsense_log_bloqueos.png Graphic file (type png)
+<use images/opnsense_log_bloqueos.png>
+Package pdftex.def Info: images/opnsense_log_bloqueos.png  used on input line 1224.
+(pdftex.def)             Requested size: 394.3434pt x 123.2323pt.
+
+
+LaTeX Info: Redefining \. on input line 1227.
+LaTeX Info: Redefining \% on input line 1227.
+[30 <./images/opnsense_alias_puertos_wazuh.png> <./images/opnsense_log_bloqueos.png>]
+<images/opnsense_suricata_ajustes.png, id=677, 904.37875pt x 416.55624pt>
+File: images/opnsense_suricata_ajustes.png Graphic file (type png)
+<use images/opnsense_suricata_ajustes.png>
+Package pdftex.def Info: images/opnsense_suricata_ajustes.png  used on input line 1230.
+(pdftex.def)             Requested size: 394.33997pt x 181.63272pt.
+<images/opnsense_suricata_reglas.png, id=679, 904.37875pt x 436.63126pt>
+File: images/opnsense_suricata_reglas.png Graphic file (type png)
+<use images/opnsense_suricata_reglas.png>
+Package pdftex.def Info: images/opnsense_suricata_reglas.png  used on input line 1234.
+(pdftex.def)             Requested size: 394.33997pt x 190.38611pt.
+
+
+LaTeX Info: Redefining \. on input line 1235.
+LaTeX Info: Redefining \% on input line 1235.
+[31 <./images/opnsense_suricata_ajustes.png>]
+<images/test_vlan99_dhcp.png, id=692, 658.46pt x 474.77374pt>
+File: images/test_vlan99_dhcp.png Graphic file (type png)
+<use images/test_vlan99_dhcp.png>
+Package pdftex.def Info: images/test_vlan99_dhcp.png  used on input line 1246.
+(pdftex.def)             Requested size: 394.35565pt x 284.34483pt.
+
+
+LaTeX Info: Redefining \. on input line 1247.
+LaTeX Info: Redefining \% on input line 1247.
+[32 <./images/opnsense_suricata_reglas.png>]
+<images/test_vlan99_segmentacion.png, id=703, 823.075pt x 593.21625pt>
+File: images/test_vlan99_segmentacion.png Graphic file (type png)
+<use images/test_vlan99_segmentacion.png>
+Package pdftex.def Info: images/test_vlan99_segmentacion.png  used on input line 1248.
+(pdftex.def)             Requested size: 394.35564pt x 284.22461pt.
+<images/test_vlan20_dhcp.png, id=704, 823.075pt x 593.21625pt>
+File: images/test_vlan20_dhcp.png Graphic file (type png)
+<use images/test_vlan20_dhcp.png>
+Package pdftex.def Info: images/test_vlan20_dhcp.png  used on input line 1250.
+(pdftex.def)             Requested size: 394.35564pt x 284.22461pt.
+
+
+LaTeX Info: Redefining \. on input line 1251.
+LaTeX Info: Redefining \% on input line 1251.
+[33 <./images/test_vlan99_dhcp.png> <./images/test_vlan99_segmentacion.png>]
+<images/test_vlan20_internet.png, id=712, 823.075pt x 593.21625pt>
+File: images/test_vlan20_internet.png Graphic file (type png)
+<use images/test_vlan20_internet.png>
+Package pdftex.def Info: images/test_vlan20_internet.png  used on input line 1252.
+(pdftex.def)             Requested size: 394.35564pt x 284.22461pt.
+<images/test_vlan30_dhcp_internet.png, id=713, 823.075pt x 593.21625pt>
+File: images/test_vlan30_dhcp_internet.png Graphic file (type png)
+<use images/test_vlan30_dhcp_internet.png>
+Package pdftex.def Info: images/test_vlan30_dhcp_internet.png  used on input line 1254.
+(pdftex.def)             Requested size: 394.35564pt x 284.22461pt.
+
+
+LaTeX Info: Redefining \. on input line 1255.
+LaTeX Info: Redefining \% on input line 1255.
+[34 <./images/test_vlan20_dhcp.png> <./images/test_vlan20_internet.png>]
+<images/test_vlan10_dhcp.png, id=720, 823.075pt x 593.21625pt>
+File: images/test_vlan10_dhcp.png Graphic file (type png)
+<use images/test_vlan10_dhcp.png>
+Package pdftex.def Info: images/test_vlan10_dhcp.png  used on input line 1256.
+(pdftex.def)             Requested size: 394.35564pt x 284.22461pt.
+
+
+LaTeX Info: Redefining \. on input line 1259.
+LaTeX Info: Redefining \% on input line 1259.
+[35 <./images/test_vlan30_dhcp_internet.png> <./images/test_vlan10_dhcp.png>]
+<images/opnsense_suricata_alerta.png, id=730, 1573.88pt x 341.275pt>
+File: images/opnsense_suricata_alerta.png Graphic file (type png)
+<use images/opnsense_suricata_alerta.png>
+Package pdftex.def Info: images/opnsense_suricata_alerta.png  used on input line 1260.
+(pdftex.def)             Requested size: 394.33359pt x 85.506pt.
+<images/proxmox_snapshot_f2.png, id=732, 1415.2875pt x 843.15pt>
+File: images/proxmox_snapshot_f2.png Graphic file (type png)
+<use images/proxmox_snapshot_f2.png>
+Package pdftex.def Info: images/proxmox_snapshot_f2.png  used on input line 1264.
+(pdftex.def)             Requested size: 394.3342pt x 234.9225pt.
+
+
+LaTeX Info: Redefining \. on input line 1270.
+LaTeX Info: Redefining \% on input line 1270.
+[36 <./images/opnsense_suricata_alerta.png> <./images/proxmox_snapshot_f2.png>]
+<images/proxmox_wazuh_crear_vm.png, id=743, 758.835pt x 572.1375pt>
+File: images/proxmox_wazuh_crear_vm.png Graphic file (type png)
+<use images/proxmox_wazuh_crear_vm.png>
+Package pdftex.def Info: images/proxmox_wazuh_crear_vm.png  used on input line 1273.
+(pdftex.def)             Requested size: 385.14812pt x 290.38943pt.
+<images/proxmox_wazuh_hardware.png, id=744, 1192.455pt x 310.15875pt>
+File: images/proxmox_wazuh_hardware.png Graphic file (type png)
+<use images/proxmox_wazuh_hardware.png>
+Package pdftex.def Info: images/proxmox_wazuh_hardware.png  used on input line 1275.
+(pdftex.def)             Requested size: 394.34836pt x 102.5704pt.
+
+
+LaTeX Info: Redefining \. on input line 1276.
+LaTeX Info: Redefining \% on input line 1276.
+[37 <./images/proxmox_wazuh_crear_vm.png>]
+<images/opnsense_kea_reserva_wazuh.png, id=753, 903.375pt x 347.2975pt>
+File: images/opnsense_kea_reserva_wazuh.png Graphic file (type png)
+<use images/opnsense_kea_reserva_wazuh.png>
+Package pdftex.def Info: images/opnsense_kea_reserva_wazuh.png  used on input line 1279.
+(pdftex.def)             Requested size: 394.35718pt x 151.60841pt.
+<images/ubuntu_instalador_disco.png, id=755, 993.7125pt x 609.27625pt>
+File: images/ubuntu_instalador_disco.png Graphic file (type png)
+<use images/ubuntu_instalador_disco.png>
+Package pdftex.def Info: images/ubuntu_instalador_disco.png  used on input line 1283.
+(pdftex.def)             Requested size: 394.35442pt x 241.79103pt.
+
+
+LaTeX Info: Redefining \. on input line 1284.
+LaTeX Info: Redefining \% on input line 1284.
+[38 <./images/proxmox_wazuh_hardware.png> <./images/opnsense_kea_reserva_wazuh.png>]
+Overfull \hbox (18.10373pt too wide) in paragraph at lines 1290--1291
+\T1/plxSans-TLF/m/n/10.95 (-20) sión 5.0.0, a par-tir de un \T1/plxMono-TLF/m/n/10.95 config.yml \T1/plxSans-TLF/m/n/10.95 (-20) con los tres no-dos (\T1/plxMono-TLF/m/n/10.95 wazuh.indexer\T1/plxSans-TLF/m/n/10.95 (-20) , \T1/plxMono-TLF/m/n/10.95 wazuh.manager
+ []
+
+
+
+LaTeX Info: Redefining \. on input line 1292.
+LaTeX Info: Redefining \% on input line 1292.
+[39 <./images/ubuntu_instalador_disco.png>]
+<images/wazuh_docker_instalado.png, id=777, 977.6525pt x 395.4775pt>
+File: images/wazuh_docker_instalado.png Graphic file (type png)
+<use images/wazuh_docker_instalado.png>
+Package pdftex.def Info: images/wazuh_docker_instalado.png  used on input line 1295.
+(pdftex.def)             Requested size: 394.35089pt x 159.52182pt.
+
+
+LaTeX Info: Redefining \. on input line 1323.
+LaTeX Info: Redefining \% on input line 1323.
+[40 <./images/wazuh_docker_instalado.png>]
+<images/wazuh_compose_ps.png, id=789, 814.04124pt x 98.3675pt>
+File: images/wazuh_compose_ps.png Graphic file (type png)
+<use images/wazuh_compose_ps.png>
+Package pdftex.def Info: images/wazuh_compose_ps.png  used on input line 1326.
+(pdftex.def)             Requested size: 394.34993pt x 47.65262pt.
+
+
+LaTeX Info: Redefining \. on input line 1338.
+LaTeX Info: Redefining \% on input line 1338.
+[41 <./images/wazuh_compose_ps.png>]
+
+LaTeX Info: Redefining \. on input line 1371.
+LaTeX Info: Redefining \% on input line 1371.
+[42]
+<images/wazuh_grupos.png, id=808, 1078.0275pt x 307.1475pt>
+File: images/wazuh_grupos.png Graphic file (type png)
+<use images/wazuh_grupos.png>
+Package pdftex.def Info: images/wazuh_grupos.png  used on input line 1374.
+(pdftex.def)             Requested size: 394.35681pt x 112.35864pt.
+<images/wazuh_token_anual.png, id=810, 643.40375pt x 634.37pt>
+File: images/wazuh_token_anual.png Graphic file (type png)
+<use images/wazuh_token_anual.png>
+Package pdftex.def Info: images/wazuh_token_anual.png  used on input line 1384.
+(pdftex.def)             Requested size: 294.52614pt x 290.39082pt.
+
+
+LaTeX Info: Redefining \. on input line 1387.
+LaTeX Info: Redefining \% on input line 1387.
+[43 <./images/wazuh_grupos.png (PNG copy)> <./images/wazuh_token_anual.png>]
+<images/wazuh_token_activo.png, id=818, 1034.86626pt x 168.63pt>
+File: images/wazuh_token_activo.png Graphic file (type png)
+<use images/wazuh_token_activo.png>
+Package pdftex.def Info: images/wazuh_token_activo.png  used on input line 1388.
+(pdftex.def)             Requested size: 394.35861pt x 64.26018pt.
+
+Overfull \hbox (7.95572pt too wide) in paragraph at lines 1390--1392
+\T1/plxSans-TLF/m/n/10.95 (-20) la de Po-werShell co-mo ad-mi-nis-tra-dor, se eje-cu-ta el script \T1/plxMono-TLF/m/n/10.95 preparar-gpo-agente-wazuh.ps1\T1/plxSans-TLF/m/n/10.95 (-20) ,
+ []
+
+<images/dc_prep_gpo.png, id=819, 813.0375pt x 483.8075pt>
+File: images/dc_prep_gpo.png Graphic file (type png)
+<use images/dc_prep_gpo.png>
+Package pdftex.def Info: images/dc_prep_gpo.png  used on input line 1401.
+(pdftex.def)             Requested size: 394.34753pt x 234.66112pt.
+
+
+LaTeX Info: Redefining \. on input line 1402.
+LaTeX Info: Redefining \% on input line 1402.
+[44 <./images/wazuh_token_activo.png (PNG copy)>]
+Overfull \hbox (27.64697pt too wide) in paragraph at lines 1403--1404
+[]\T1/plxSans-TLF/b/n/10.95 (-20) Colocación del to-ken. \T1/plxSans-TLF/m/n/10.95 (-20) Des-de el pues-to de ad-mi-nis-tra-ción se abre \T1/plxMono-TLF/m/n/10.95 \\10.10.20.12\WazuhDeploy$
+ []
+
+<images/dc_agente_inscrito.png, id=831, 813.0375pt x 312.16624pt>
+File: images/dc_agente_inscrito.png Graphic file (type png)
+<use images/dc_agente_inscrito.png>
+Package pdftex.def Info: images/dc_agente_inscrito.png  used on input line 1409.
+(pdftex.def)             Requested size: 394.34753pt x 151.40997pt.
+
+
+LaTeX Info: Redefining \. on input line 1412.
+LaTeX Info: Redefining \% on input line 1412.
+[45 <./images/dc_prep_gpo.png> <./images/dc_agente_inscrito.png>]
+<images/win11_agente_gpo.png, id=842, 927.465pt x 337.26pt>
+File: images/win11_agente_gpo.png Graphic file (type png)
+<use images/win11_agente_gpo.png>
+Package pdftex.def Info: images/win11_agente_gpo.png  used on input line 1413.
+(pdftex.def)             Requested size: 394.35846pt x 143.40308pt.
+<images/ubuntu_instalacion_agente.png, id=843, 1069.9975pt x 636.3775pt>
+File: images/ubuntu_instalacion_agente.png Graphic file (type png)
+<use images/ubuntu_instalacion_agente.png>
+Package pdftex.def Info: images/ubuntu_instalacion_agente.png  used on input line 1417.
+(pdftex.def)             Requested size: 394.35815pt x 234.54321pt.
+
+
+LaTeX Info: Redefining \. on input line 1418.
+LaTeX Info: Redefining \% on input line 1418.
+[46 <./images/win11_agente_gpo.png>]
+<images/ubuntu_agente_inscrito.png, id=851, 1069.9975pt x 240.9pt>
+File: images/ubuntu_agente_inscrito.png Graphic file (type png)
+<use images/ubuntu_agente_inscrito.png>
+Package pdftex.def Info: images/ubuntu_agente_inscrito.png  used on input line 1421.
+(pdftex.def)             Requested size: 394.35815pt x 88.78607pt.
+<images/wazuh_agentes_por_grupo.png, id=853, 606.265pt x 128.48pt>
+File: images/wazuh_agentes_por_grupo.png Graphic file (type png)
+<use images/wazuh_agentes_por_grupo.png>
+Package pdftex.def Info: images/wazuh_agentes_por_grupo.png  used on input line 1425.
+(pdftex.def)             Requested size: 394.35435pt x 83.57178pt.
+
+
+LaTeX Info: Redefining \. on input line 1428.
+LaTeX Info: Redefining \% on input line 1428.
+[47 <./images/ubuntu_instalacion_agente.png> <./images/ubuntu_agente_inscrito.png> <./images/wazuh_agentes_por_grupo.png>]
+<images/wazuh_panel_agentes.png, id=866, 1052.93375pt x 427.5975pt>
+File: images/wazuh_panel_agentes.png Graphic file (type png)
+<use images/wazuh_panel_agentes.png>
+Package pdftex.def Info: images/wazuh_panel_agentes.png  used on input line 1429.
+(pdftex.def)             Requested size: 394.35112pt x 160.1464pt.
+
+Overfull \hbox (53.47914pt too wide) in paragraph at lines 1437--1439
+[]\T1/plxSans-TLF/b/n/10.95 (-20) Paso 7. Re-co-lec-tor en \T1/plxMono-TLF/b/n/10.95 wazuh-aio\T1/plxSans-TLF/b/n/10.95 (-20) . \T1/plxSans-TLF/m/n/10.95 (-20) Co-mo \T1/plxMono-TLF/m/n/10.95 root\T1/plxSans-TLF/m/n/10.95 (-20) , se eje-cu-ta el script \T1/plxMono-TLF/m/n/10.95 recolector-syslog-suricata.sh\T1/plxSans-TLF/m/n/10.95 (-20) ,
+ []
+
+<images/wazuh_relay_syslog.png, id=868, 1043.9pt x 122.4575pt>
+File: images/wazuh_relay_syslog.png Graphic file (type png)
+<use images/wazuh_relay_syslog.png>
+Package pdftex.def Info: images/wazuh_relay_syslog.png  used on input line 1446.
+(pdftex.def)             Requested size: 394.36053pt x 46.2615pt.
+
+
+LaTeX Info: Redefining \. on input line 1449.
+LaTeX Info: Redefining \% on input line 1449.
+[48 <./images/wazuh_panel_agentes.png> <./images/wazuh_relay_syslog.png (PNG copy)>]
+<images/opnsense_syslog_destino.png, id=880, 748.7975pt x 438.63875pt>
+File: images/opnsense_syslog_destino.png Graphic file (type png)
+<use images/opnsense_syslog_destino.png>
+Package pdftex.def Info: images/opnsense_syslog_destino.png  used on input line 1450.
+(pdftex.def)             Requested size: 394.35855pt x 231.01164pt.
+<images/wazuh_integracion_suricata.png, id=882, 893.3375pt x 424.58624pt>
+File: images/wazuh_integracion_suricata.png Graphic file (type png)
+<use images/wazuh_integracion_suricata.png>
+Package pdftex.def Info: images/wazuh_integracion_suricata.png  used on input line 1456.
+(pdftex.def)             Requested size: 394.35104pt x 187.4275pt.
+
+
+LaTeX Info: Redefining \. on input line 1457.
+LaTeX Info: Redefining \% on input line 1457.
+[49 <./images/opnsense_syslog_destino.png>]
+<images/suricata_relay_alerta.png, id=891, 1068.99374pt x 244.915pt>
+File: images/suricata_relay_alerta.png Graphic file (type png)
+<use images/suricata_relay_alerta.png>
+Package pdftex.def Info: images/suricata_relay_alerta.png  used on input line 1460.
+(pdftex.def)             Requested size: 394.34706pt x 90.34805pt.
+<images/wazuh_hallazgos_suricata.png, id=894, 1056.94875pt x 433.62pt>
+File: images/wazuh_hallazgos_suricata.png Graphic file (type png)
+<use images/wazuh_hallazgos_suricata.png>
+Package pdftex.def Info: images/wazuh_hallazgos_suricata.png  used on input line 1464.
+(pdftex.def)             Requested size: 394.35497pt x 161.78665pt.
+
+
+LaTeX Info: Redefining \. on input line 1465.
+LaTeX Info: Redefining \% on input line 1465.
+[50 <./images/wazuh_integracion_suricata.png> <./images/suricata_relay_alerta.png>]
+<images/wazuh_detalle_suricata.png, id=904, 522.95375pt x 456.70625pt>
+File: images/wazuh_detalle_suricata.png Graphic file (type png)
+<use images/wazuh_detalle_suricata.png>
+Package pdftex.def Info: images/wazuh_detalle_suricata.png  used on input line 1466.
+(pdftex.def)             Requested size: 332.5188pt x 290.3955pt.
+
+
+LaTeX Info: Redefining \. on input line 1477.
+LaTeX Info: Redefining \% on input line 1477.
+[51 <./images/wazuh_hallazgos_suricata.png> <./images/wazuh_detalle_suricata.png>]
+<images/wazuh_agentconf_sysmon.png, id=914, 1068.99374pt x 234.8775pt>
+File: images/wazuh_agentconf_sysmon.png Graphic file (type png)
+<use images/wazuh_agentconf_sysmon.png>
+Package pdftex.def Info: images/wazuh_agentconf_sysmon.png  used on input line 1479.
+(pdftex.def)             Requested size: 394.34706pt x 86.64526pt.
+<images/dc_sysmon_gpo.png, id=916, 1015.795pt x 301.125pt>
+File: images/dc_sysmon_gpo.png Graphic file (type png)
+<use images/dc_sysmon_gpo.png>
+Package pdftex.def Info: images/dc_sysmon_gpo.png  used on input line 1488.
+(pdftex.def)             Requested size: 394.34499pt x 116.90068pt.
+<images/dc_sysmon_activo.png, id=919, 1015.795pt x 281.05pt>
+File: images/dc_sysmon_activo.png Graphic file (type png)
+<use images/dc_sysmon_activo.png>
+Package pdftex.def Info: images/dc_sysmon_activo.png  used on input line 1494.
+(pdftex.def)             Requested size: 394.34499pt x 109.1073pt.
+
+
+LaTeX Info: Redefining \. on input line 1495.
+LaTeX Info: Redefining \% on input line 1495.
+[52 <./images/wazuh_agentconf_sysmon.png> <./images/dc_sysmon_gpo.png>]
+<images/win11_sysmon_gpo.png, id=932, 929.4725pt x 287.0725pt>
+File: images/win11_sysmon_gpo.png Graphic file (type png)
+<use images/win11_sysmon_gpo.png>
+Package pdftex.def Info: images/win11_sysmon_gpo.png  used on input line 1496.
+(pdftex.def)             Requested size: 394.34692pt x 121.79613pt.
+<images/win11_prueba_sysmon.png, id=934, 931.48pt x 200.75pt>
+File: images/win11_prueba_sysmon.png Graphic file (type png)
+<use images/win11_prueba_sysmon.png>
+Package pdftex.def Info: images/win11_prueba_sysmon.png  used on input line 1506.
+(pdftex.def)             Requested size: 394.34584pt x 84.98831pt.
+
+
+LaTeX Info: Redefining \. on input line 1509.
+LaTeX Info: Redefining \% on input line 1509.
+[53 <./images/dc_sysmon_activo.png> <./images/win11_sysmon_gpo.png> <./images/win11_prueba_sysmon.png>]
+<images/wazuh_hallazgos_sysmon.png, id=944, 1064.97874pt x 325.215pt>
+File: images/wazuh_hallazgos_sysmon.png Graphic file (type png)
+<use images/wazuh_hallazgos_sysmon.png>
+Package pdftex.def Info: images/wazuh_hallazgos_sysmon.png  used on input line 1510.
+(pdftex.def)             Requested size: 394.34473pt x 120.42195pt.
+<images/wazuh_detalle_sysmon.png, id=947, 532.99126pt x 519.9425pt>
+File: images/wazuh_detalle_sysmon.png Graphic file (type png)
+<use images/wazuh_detalle_sysmon.png>
+Package pdftex.def Info: images/wazuh_detalle_sysmon.png  used on input line 1514.
+(pdftex.def)             Requested size: 297.67606pt x 290.38832pt.
+
+
+LaTeX Info: Redefining \. on input line 1517.
+LaTeX Info: Redefining \% on input line 1517.
+[54 <./images/wazuh_hallazgos_sysmon.png (PNG copy)> <./images/wazuh_detalle_sysmon.png>]
+<images/wazuh_panel_4_agentes.png, id=956, 1056.94875pt x 417.56pt>
+File: images/wazuh_panel_4_agentes.png Graphic file (type png)
+<use images/wazuh_panel_4_agentes.png>
+Package pdftex.def Info: images/wazuh_panel_4_agentes.png  used on input line 1518.
+(pdftex.def)             Requested size: 394.35497pt x 155.79454pt.
+
+
+LaTeX Info: Redefining \. on input line 1536.
+LaTeX Info: Redefining \% on input line 1536.
+[55 <./images/wazuh_panel_4_agentes.png>]
+<images/malware_fim_agent_conf.png, id=969, 1055.945pt x 212.795pt>
+File: images/malware_fim_agent_conf.png Graphic file (type png)
+<use images/malware_fim_agent_conf.png>
+Package pdftex.def Info: images/malware_fim_agent_conf.png  used on input line 1562.
+(pdftex.def)             Requested size: 394.35104pt x 79.46997pt.
+
+
+LaTeX Info: Redefining \. on input line 1563.
+LaTeX Info: Redefining \% on input line 1563.
+[56]
+<images/malware_agente_linux.png, id=983, 714.67pt x 100.375pt>
+File: images/malware_agente_linux.png Graphic file (type png)
+<use images/malware_agente_linux.png>
+Package pdftex.def Info: images/malware_agente_linux.png  used on input line 1568.
+(pdftex.def)             Requested size: 394.35649pt x 55.38713pt.
+
+Overfull \hbox (107.43755pt too wide) in paragraph at lines 1575--1576
+[]\T1/plxSans-TLF/m/n/10.95 (-20) En \T1/plxMono-TLF/m/n/10.95 winsrv\T1/plxSans-TLF/m/n/10.95 (-20) , co-mo ad-mi-nis-tra-dor, se guar-dan los tres fi-che-ros jun-to a \T1/plxMono-TLF/m/n/10.95 preparar-gpo-respuesta-activa.ps1
+ []
+
+<images/malware_gpo_preparacion.png, id=986, 816.04875pt x 205.76875pt>
+File: images/malware_gpo_preparacion.png Graphic file (type png)
+<use images/malware_gpo_preparacion.png>
+Package pdftex.def Info: images/malware_gpo_preparacion.png  used on input line 1580.
+(pdftex.def)             Requested size: 394.35121pt x 99.43663pt.
+
+Overfull \hbox (36.84921pt too wide) in paragraph at lines 1582--1583
+\T1/plxMono-TLF/m/n/10.95 wazuh-events-v5*\T1/plxSans-TLF/m/n/10.95 (-20) , se fil-tra por \T1/plxMono-TLF/m/n/10.95 wazuh.agent.name: win11 and file.path: *remove-threat*\T1/plxSans-TLF/m/n/10.95 (-20) .
+ []
+
+
+
+LaTeX Info: Redefining \. on input line 1583.
+LaTeX Info: Redefining \% on input line 1583.
+[57 <./images/malware_fim_agent_conf.png (PNG copy)> <./images/malware_agente_linux.png (PNG copy)> <./images/malware_gpo_preparacion.png (PNG copy)>]
+<images/malware_win11_copia.png, id=998, 846.16125pt x 356.33125pt>
+File: images/malware_win11_copia.png Graphic file (type png)
+<use images/malware_win11_copia.png>
+Package pdftex.def Info: images/malware_win11_copia.png  used on input line 1584.
+(pdftex.def)             Requested size: 394.3518pt x 166.06747pt.
+<images/malware_ar_formulario.png, id=1001, 1054.94125pt x 519.9425pt>
+File: images/malware_ar_formulario.png Graphic file (type png)
+<use images/malware_ar_formulario.png>
+Package pdftex.def Info: images/malware_ar_formulario.png  used on input line 1609.
+(pdftex.def)             Requested size: 394.34644pt x 194.35913pt.
+
+
+LaTeX Info: Redefining \. on input line 1610.
+LaTeX Info: Redefining \% on input line 1610.
+[58 <./images/malware_win11_copia.png (PNG copy)>]
+<images/malware_ar_lista.png, id=1009, 1051.93pt x 264.99pt>
+File: images/malware_ar_lista.png Graphic file (type png)
+<use images/malware_ar_lista.png>
+Package pdftex.def Info: images/malware_ar_lista.png  used on input line 1611.
+(pdftex.def)             Requested size: 394.34438pt x 99.33865pt.
+
+
+LaTeX Info: Redefining \. on input line 1623.
+LaTeX Info: Redefining \% on input line 1623.
+[59 <./images/malware_ar_formulario.png (PNG copy)> <./images/malware_ar_lista.png (PNG copy)>]
+<images/malware_monitor_tipo.png, id=1028, 1051.93pt x 510.90875pt>
+File: images/malware_monitor_tipo.png Graphic file (type png)
+<use images/malware_monitor_tipo.png>
+Package pdftex.def Info: images/malware_monitor_tipo.png  used on input line 1625.
+(pdftex.def)             Requested size: 394.34438pt x 191.52794pt.
+<images/malware_monitor_consultas.png, id=1029, 1051.93pt x 524.96124pt>
+File: images/malware_monitor_consultas.png Graphic file (type png)
+<use images/malware_monitor_consultas.png>
+Package pdftex.def Info: images/malware_monitor_consultas.png  used on input line 1627.
+(pdftex.def)             Requested size: 394.34438pt x 196.7959pt.
+<images/malware_monitor_disparador.png, id=1030, 1051.93pt x 524.96124pt>
+File: images/malware_monitor_disparador.png Graphic file (type png)
+<use images/malware_monitor_disparador.png>
+Package pdftex.def Info: images/malware_monitor_disparador.png  used on input line 1629.
+(pdftex.def)             Requested size: 394.34438pt x 196.7959pt.
+
+
+LaTeX Info: Redefining \. on input line 1630.
+LaTeX Info: Redefining \% on input line 1630.
+[60 <./images/malware_monitor_tipo.png (PNG copy)> <./images/malware_monitor_consultas.png (PNG copy)>]
+<images/malware_monitor_creado.png, id=1037, 1051.93pt x 416.55624pt>
+File: images/malware_monitor_creado.png Graphic file (type png)
+<use images/malware_monitor_creado.png>
+Package pdftex.def Info: images/malware_monitor_creado.png  used on input line 1631.
+(pdftex.def)             Requested size: 394.34438pt x 156.15735pt.
+<images/malware_eicar_consola.png, id=1041, 714.67pt x 149.55875pt>
+File: images/malware_eicar_consola.png Graphic file (type png)
+<use images/malware_eicar_consola.png>
+Package pdftex.def Info: images/malware_eicar_consola.png  used on input line 1643.
+(pdftex.def)             Requested size: 394.35649pt x 82.52684pt.
+
+
+LaTeX Info: Redefining \. on input line 1644.
+LaTeX Info: Redefining \% on input line 1644.
+[61 <./images/malware_monitor_disparador.png (PNG copy)> <./images/malware_monitor_creado.png (PNG copy)>]
+<images/malware_eicar_panel.png, id=1052, 1068.99374pt x 501.875pt>
+File: images/malware_eicar_panel.png Graphic file (type png)
+<use images/malware_eicar_panel.png>
+Package pdftex.def Info: images/malware_eicar_panel.png  used on input line 1645.
+(pdftex.def)             Requested size: 394.34706pt x 185.13947pt.
+<images/malware_eicar_indicador.png, id=1053, 533.995pt x 523.9575pt>
+File: images/malware_eicar_indicador.png Graphic file (type png)
+<use images/malware_eicar_indicador.png>
+Package pdftex.def Info: images/malware_eicar_indicador.png  used on input line 1647.
+(pdftex.def)             Requested size: 295.95518pt x 290.3921pt.
+
+
+LaTeX Info: Redefining \. on input line 1650.
+LaTeX Info: Redefining \% on input line 1650.
+[62 <./images/malware_eicar_consola.png (PNG copy)> <./images/malware_eicar_panel.png (PNG copy)> <./images/malware_eicar_indicador.png (PNG copy)>]
+<images/malware_win11_eicar.png, id=1060, 872.25874pt x 222.8325pt>
+File: images/malware_win11_eicar.png Graphic file (type png)
+<use images/malware_win11_eicar.png>
+Package pdftex.def Info: images/malware_win11_eicar.png  used on input line 1653.
+(pdftex.def)             Requested size: 394.34953pt x 100.7429pt.
+<images/malware_win11_panel.png, id=1061, 1068.99374pt x 501.875pt>
+File: images/malware_win11_panel.png Graphic file (type png)
+<use images/malware_win11_panel.png>
+Package pdftex.def Info: images/malware_win11_panel.png  used on input line 1655.
+(pdftex.def)             Requested size: 394.34706pt x 185.13947pt.
+
+
+LaTeX Info: Redefining \. on input line 1663.
+LaTeX Info: Redefining \% on input line 1663.
+[63 <./images/malware_win11_eicar.png> <./images/malware_win11_panel.png (PNG copy)>]
+<images/malware_windows_eicar_consola.png, id=1074, 816.04875pt x 125.46875pt>
+File: images/malware_windows_eicar_consola.png Graphic file (type png)
+<use images/malware_windows_eicar_consola.png>
+Package pdftex.def Info: images/malware_windows_eicar_consola.png  used on input line 1667.
+(pdftex.def)             Requested size: 394.35121pt x 60.6321pt.
+<images/malware_windows_eicar_panel.png, id=1075, 1068.99374pt x 501.875pt>
+File: images/malware_windows_eicar_panel.png Graphic file (type png)
+<use images/malware_windows_eicar_panel.png>
+Package pdftex.def Info: images/malware_windows_eicar_panel.png  used on input line 1669.
+(pdftex.def)             Requested size: 394.34706pt x 185.13947pt.
+
+
+LaTeX Info: Redefining \. on input line 1681.
+LaTeX Info: Redefining \% on input line 1681.
+[64 <./images/malware_windows_eicar_consola.png (PNG copy)> <./images/malware_windows_eicar_panel.png (PNG copy)>]
+Underfull \hbox (badness 10000) in alignment at lines 1710--1710
+[][][][][][] 
+ []
+
+<images/reglas_yaml.png, id=1085, 1051.93pt x 436.63126pt>
+File: images/reglas_yaml.png Graphic file (type png)
+<use images/reglas_yaml.png>
+Package pdftex.def Info: images/reglas_yaml.png  used on input line 1717.
+(pdftex.def)             Requested size: 394.34438pt x 163.68301pt.
+
+
+LaTeX Info: Redefining \. on input line 1718.
+LaTeX Info: Redefining \% on input line 1718.
+[65]
+<images/reglas_lista.png, id=1092, 893.3375pt x 419.5675pt>
+File: images/reglas_lista.png Graphic file (type png)
+<use images/reglas_lista.png>
+Package pdftex.def Info: images/reglas_lista.png  used on input line 1721.
+(pdftex.def)             Requested size: 394.35104pt x 185.21205pt.
+<images/reglas_promocion.png, id=1094, 1048.91875pt x 427.5975pt>
+File: images/reglas_promocion.png Graphic file (type png)
+<use images/reglas_promocion.png>
+Package pdftex.def Info: images/reglas_promocion.png  used on input line 1725.
+(pdftex.def)             Requested size: 394.35188pt x 160.7597pt.
+
+
+LaTeX Info: Redefining \. on input line 1726.
+LaTeX Info: Redefining \% on input line 1726.
+[66 <./images/reglas_yaml.png (PNG copy)> <./images/reglas_lista.png (PNG copy)>]
+<images/reglas_detector.png, id=1102, 919.435pt x 461.725pt>
+File: images/reglas_detector.png Graphic file (type png)
+<use images/reglas_detector.png>
+Package pdftex.def Info: images/reglas_detector.png  used on input line 1736.
+(pdftex.def)             Requested size: 394.35326pt x 198.03766pt.
+<images/reglas_monitor.png, id=1104, 1068.99374pt x 524.96124pt>
+File: images/reglas_monitor.png Graphic file (type png)
+<use images/reglas_monitor.png>
+Package pdftex.def Info: images/reglas_monitor.png  used on input line 1740.
+(pdftex.def)             Requested size: 394.34706pt x 193.65588pt.
+
+
+LaTeX Info: Redefining \. on input line 1741.
+LaTeX Info: Redefining \% on input line 1741.
+[67 <./images/reglas_promocion.png (PNG copy)> <./images/reglas_detector.png (PNG copy)>]
+<images/rdp_intentos.png, id=1116, 714.67pt x 205.76875pt>
+File: images/rdp_intentos.png Graphic file (type png)
+<use images/rdp_intentos.png>
+Package pdftex.def Info: images/rdp_intentos.png  used on input line 1755.
+(pdftex.def)             Requested size: 394.35649pt x 113.54364pt.
+
+
+LaTeX Info: Redefining \. on input line 1758.
+LaTeX Info: Redefining \% on input line 1758.
+[68 <./images/reglas_monitor.png (PNG copy)> <./images/rdp_intentos.png (PNG copy)>]
+<images/rdp_hallazgos.png, id=1129, 1063.975pt x 516.93124pt>
+File: images/rdp_hallazgos.png Graphic file (type png)
+<use images/rdp_hallazgos.png>
+Package pdftex.def Info: images/rdp_hallazgos.png  used on input line 1759.
+(pdftex.def)             Requested size: 394.34645pt x 191.59285pt.
+<images/rdp_alerta.png, id=1130, 1055.945pt x 291.0875pt>
+File: images/rdp_alerta.png Graphic file (type png)
+<use images/rdp_alerta.png>
+Package pdftex.def Info: images/rdp_alerta.png  used on input line 1761.
+(pdftex.def)             Requested size: 394.35104pt x 108.70892pt.
+
+
+LaTeX Info: Redefining \. on input line 1774.
+LaTeX Info: Redefining \% on input line 1774.
+[69 <./images/rdp_hallazgos.png (PNG copy)> <./images/rdp_alerta.png (PNG copy)>]
+
+LaTeX Info: Redefining \. on input line 1802.
+LaTeX Info: Redefining \% on input line 1802.
+[70]
+Underfull \hbox (badness 10000) in alignment at lines 1826--1826
+[][][][][][] 
+ []
+
+
+
+LaTeX Info: Redefining \. on input line 1883.
+LaTeX Info: Redefining \% on input line 1883.
+[71]
+
+LaTeX Info: Redefining \. on input line 1908.
+LaTeX Info: Redefining \% on input line 1908.
+[72]
+
+LaTeX Info: Redefining \. on input line 1950.
+LaTeX Info: Redefining \% on input line 1950.
+[73]
+
+LaTeX Info: Redefining \. on input line 1978.
+LaTeX Info: Redefining \% on input line 1978.
+[74]
+
+LaTeX Info: Redefining \. on input line 2018.
+LaTeX Info: Redefining \% on input line 2018.
+[75]
+
+LaTeX Info: Redefining \. on input line 2045.
+LaTeX Info: Redefining \% on input line 2045.
+[76]
+
+LaTeX Info: Redefining \. on input line 2056.
+LaTeX Info: Redefining \% on input line 2056.
+[77]
+
+LaTeX Info: Redefining \. on input line 2061.
+LaTeX Info: Redefining \% on input line 2061.
+[78]
 Cap\'{\i }tulo 3.
 
 
-[16
+[79
 
 ]
 
-LaTeX Info: Redefining \. on input line 782.
-LaTeX Info: Redefining \% on input line 782.
-[17]
+LaTeX Info: Redefining \. on input line 2095.
+LaTeX Info: Redefining \% on input line 2095.
+[80]
 
-LaTeX Info: Redefining \. on input line 805.
-LaTeX Info: Redefining \% on input line 805.
-[18]
+LaTeX Info: Redefining \. on input line 2118.
+LaTeX Info: Redefining \% on input line 2118.
+[81]
 
-LaTeX Info: Redefining \. on input line 834.
-LaTeX Info: Redefining \% on input line 834.
-[19]
+LaTeX Info: Redefining \. on input line 2147.
+LaTeX Info: Redefining \% on input line 2147.
+[82]
 Cap\'{\i }tulo 4.
 
 
-[20
+[83
 
 ]
 
-[21
+[84
 
 ]
 Cap\'{\i }tulo 5.
 
 
-[22
+[85
 
 ]
 
-LaTeX Info: Redefining \. on input line 874.
-LaTeX Info: Redefining \% on input line 874.
-[23]
+LaTeX Info: Redefining \. on input line 2190.
+LaTeX Info: Redefining \% on input line 2190.
+[86]
+LaTeX Font Info:    Font shape `TS1/plxSans-TLF/m/it' will be
+(Font)              scaled to size 10.95pt on input line 2193.
+
+
+LaTeX Info: Redefining \. on input line 2198.
+LaTeX Info: Redefining \% on input line 2198.
+[87]
 Anexo A.
 
 
-[24
+[88
 
 ]
 Anexo B.
+LaTeX Font Info:    Font shape `T1/plxMono-TLF/m/it' will be
+(Font)              scaled to size 10.07397pt on input line 2204.
 
 
-[25
+[89
 
 ]
 Anexo C.
 
 
-[26
+[90
 
 ]
 Anexo D.
 
 
-[27
+[91
+
+]
+LaTeX Font Info:    Font shape `TS1/plxSans-TLF/b/n' will be
+(Font)              scaled to size 12.0pt on input line 2254.
+
+
+LaTeX Info: Redefining \. on input line 2283.
+LaTeX Info: Redefining \% on input line 2283.
+[92
+
+]
+
+LaTeX Info: Redefining \. on input line 2324.
+LaTeX Info: Redefining \% on input line 2324.
+[93
+
+]
+
+LaTeX Info: Redefining \. on input line 2366.
+LaTeX Info: Redefining \% on input line 2366.
+[94
 
 ]
 Anexo E.
 
 
-[28
+[95
 
 ]
 Anexo F.
 
 
-[29
+[96
 
 ]
 Anexo G.
 
 
-[30
+[97
 
-] (c:\Users\danie\Desktop\Proyecto final\build\build\main.aux
+] (c:\Users\danie\Desktop\Proyecto_Final_Incidentes\build\build\main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1000,20 +1796,20 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-10-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 48187F66BB8C948E7ECE8DDF608B3ADA;11920.
+(rerunfilecheck)             Checksum: B8AC8954B48CFDC5DC95B503B0AC3A2E;12290.
  ) 
 Here is how much of TeX's memory you used:
- 28958 strings out of 468080
- 552274 string characters out of 5425772
- 2117209 words of memory out of 5000000
- 56527 multiletter control sequences out of 15000+600000
- 958235 words of font info for 436 fonts, out of 8000000 for 9000
+ 30456 strings out of 468080
+ 589144 string characters out of 5425772
+ 2129283 words of memory out of 5000000
+ 57569 multiletter control sequences out of 15000+600000
+ 1037971 words of font info for 594 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,13n,117p,1041b,1193s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxMono-Bold.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxMono.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans-Bold.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans-Italic.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans.pfb>
-Output written on "c:\Users\danie\Desktop\Proyecto final\build\build\main.pdf" (34 pages, 416150 bytes).
+ 84i,16n,117p,1063b,1193s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxMono-Bold.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxMono-Italic.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxMono.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans-Bold.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans-BoldItalic.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans-Italic.pfb><C:/Users/danie/AppData/Local/Programs/MiKTeX/fonts/type1/ibm/plex/plxSans.pfb>
+Output written on c:\Users\danie\Desktop\Proyecto_Final_Incidentes\build\build\main.pdf (101 pages, 7554928 bytes).
 PDF statistics:
- 656 PDF objects out of 1000 (max. 8388607)
- 119 named destinations out of 1000 (max. 500000)
- 134155 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 1454 PDF objects out of 1728 (max. 8388607)
+ 345 named destinations out of 1000 (max. 500000)
+ 161192 words of extra memory for PDF output out of 184870 (max. 10000000)
 
